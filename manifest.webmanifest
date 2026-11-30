@@ -2,7 +2,7 @@
   "id": "/market-dashboard/",
   "name": "시장 대시보드 · QQQ·TQQQ·SOXL·VIX·공포탐욕",
   "short_name": "시장대시보드",
-  "description": "나스닥100·반도체 ETF(QQQ·QLD·TQQQ·SOXL·SOXX) 3개월 추이와 RSI, VIX, CNN 공포탐욕지수를 매일 한눈에",
+  "description": "나스닥100·반도체 ETF(QQQ·QLD·TQQQ·SOXL·SOXX) 3개월 추이와 RSI, VIX, CNN 공포탐욕지수 + 내 종목 담기(내 휴대폰에만 저장)",
   "lang": "ko-KR",
   "dir": "ltr",
   "start_url": "./",

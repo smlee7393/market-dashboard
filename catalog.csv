@@ -1,0 +1,172 @@
+# 지인용 화면에서 '⭐ 내 종목 담기'로 고를 수 있는 종목 목록
+# 한 줄에 한 종목: 시장(US/KR),코드,이름,설명,종류(etf/stock),별칭(검색용, 띄어쓰기로 여러 개 · 비워도 됨)
+# - 미국은 티커(예: AAPL), 한국은 6자리 종목코드(예: 005930)
+# - 이 파일에 줄을 추가하고 저장하면 다음 자동 갱신부터 목록에 나타납니다
+# - QQQ·QLD·TQQQ·SOXL·SOXX는 '시장 기준'에 항상 나오므로 여기 넣지 않습니다
+시장,코드,이름,설명,종류,별칭
+US,AAPL,애플,Apple,stock,아이폰
+US,MSFT,마이크로소프트,Microsoft,stock,마소 MS
+US,NVDA,엔비디아,NVIDIA,stock,엔비
+US,AMZN,아마존,Amazon,stock,
+US,GOOGL,알파벳(구글),Alphabet A,stock,구글
+US,META,메타,Meta Platforms,stock,페이스북
+US,TSLA,테슬라,Tesla,stock,
+US,AVGO,브로드컴,Broadcom,stock,브로드컴
+US,AMD,AMD,Advanced Micro Devices,stock,
+US,TSM,TSMC,Taiwan Semiconductor (ADR),stock,대만반도체 타이완
+US,MU,마이크론,Micron Technology,stock,마이크론
+US,INTC,인텔,Intel,stock,
+US,QCOM,퀄컴,Qualcomm,stock,
+US,ARM,ARM,Arm Holdings,stock,
+US,ASML,ASML,ASML Holding,stock,
+US,MRVL,마벨,Marvell Technology,stock,
+US,SMCI,슈퍼마이크로,Super Micro Computer,stock,
+US,DELL,델,Dell Technologies,stock,
+US,PLTR,팔란티어,Palantir,stock,팔란
+US,NFLX,넷플릭스,Netflix,stock,
+US,ORCL,오라클,Oracle,stock,
+US,CRM,세일즈포스,Salesforce,stock,
+US,CRWD,크라우드스트라이크,CrowdStrike,stock,
+US,COIN,코인베이스,Coinbase,stock,
+US,MSTR,스트래티지,Strategy (MicroStrategy),stock,마이크로스트래티지 비트코인
+US,HOOD,로빈후드,Robinhood,stock,
+US,SOFI,소파이,SoFi Technologies,stock,
+US,CRCL,서클,Circle Internet,stock,
+US,UBER,우버,Uber,stock,
+US,IONQ,아이온큐,IonQ — 양자컴퓨터,stock,양자
+US,RGTI,리게티,Rigetti Computing — 양자컴퓨터,stock,양자
+US,QBTS,디웨이브,D-Wave Quantum — 양자컴퓨터,stock,양자
+US,LAES,실SQ,SEALSQ — 보안반도체·양자내성암호,stock,씰sq 실에스큐 sealsq 양자
+US,RKLB,로켓랩,Rocket Lab,stock,
+US,ASTS,AST스페이스모바일,AST SpaceMobile,stock,
+US,OKLO,오클로,Oklo — 소형원전,stock,
+US,SMR,뉴스케일파워,NuScale Power — 소형원전,stock,
+US,CEG,컨스텔레이션에너지,Constellation Energy,stock,
+US,VST,비스트라,Vistra,stock,
+US,GEV,GE버노바,GE Vernova — 전력·가스터빈,stock,버노바 전력
+US,VRT,버티브,Vertiv — 데이터센터 전력·냉각,stock,버티브 전력
+US,JPM,JP모건,JPMorgan Chase,stock,
+US,BRK.B,버크셔해서웨이 B,Berkshire Hathaway B,stock,버크셔 버핏
+US,KO,코카콜라,Coca-Cola,stock,
+US,PEP,펩시코,PepsiCo,stock,
+US,JNJ,존슨앤드존슨,Johnson & Johnson,stock,
+US,LLY,일라이릴리,Eli Lilly,stock,
+US,NVO,노보노디스크,Novo Nordisk (ADR),stock,
+US,UNH,유나이티드헬스,UnitedHealth,stock,
+US,O,리얼티인컴,Realty Income — 월배당 리츠,stock,리얼티 배당 리츠
+US,WMT,월마트,Walmart,stock,
+US,COST,코스트코,Costco,stock,
+US,DIS,디즈니,Walt Disney,stock,
+US,BA,보잉,Boeing,stock,
+US,SPY,SPY,S&P500 (SPDR),etf,S&P500 에스앤피
+US,VOO,VOO,S&P500 (Vanguard),etf,S&P500 에스앤피 뱅가드
+US,VTI,VTI,미국 전체 시장 (Vanguard),etf,
+US,VT,VT,전 세계 주식 (Vanguard),etf,
+US,DIA,DIA,다우존스 30 (SPDR),etf,
+US,IWM,IWM,러셀2000 소형주 (iShares),etf,
+US,QQQM,QQQM,나스닥100 (Invesco QQQM),etf,나스닥100
+US,SQQQ,SQQQ,나스닥100 -3배 인버스,etf,나스닥 인버스
+US,SMH,SMH,반도체 (VanEck),etf,
+US,SOXS,SOXS,반도체 -3배 인버스,etf,반도체 인버스
+US,TSLL,TSLL,테슬라 2배 (Direxion),etf,테슬라2배
+US,NVDL,NVDL,엔비디아 2배 (GraniteShares),etf,엔비디아2배
+US,SCHD,SCHD,미국 배당 성장 (Schwab),etf,슈드 배당
+US,JEPI,JEPI,S&P500 월배당 커버드콜 (JPMorgan),etf,제피 배당
+US,JEPQ,JEPQ,나스닥 월배당 커버드콜 (JPMorgan),etf,제피큐 배당
+US,SPYI,SPYI,S&P500 월배당 커버드콜 (NEOS),etf,배당
+US,QQQI,QQQI,나스닥100 월배당 커버드콜 (NEOS),etf,배당
+US,DIVO,DIVO,배당+커버드콜 (Amplify),etf,배당
+US,KNG,KNG,배당귀족 커버드콜 (FT Vest),etf,배당
+US,XYLD,XYLD,S&P500 커버드콜 (Global X),etf,배당
+US,QYLD,QYLD,나스닥100 커버드콜 (Global X),etf,배당
+US,ULTY,ULTY,고배당 옵션 인컴 (YieldMax),etf,배당
+US,TLT,TLT,미국 장기국채 20년+ (iShares),etf,국채 채권
+US,TMF,TMF,미국 장기국채 3배 (Direxion),etf,국채 채권
+US,SGOV,SGOV,미국 초단기국채 0~3개월 (iShares),etf,국채 채권 파킹
+US,BIL,BIL,미국 초단기국채 1~3개월 (SPDR),etf,국채 채권 파킹
+US,GLD,GLD,금 (SPDR),etf,금 골드
+US,IAU,IAU,금 (iShares),etf,금 골드
+US,SLV,SLV,은 (iShares),etf,은 실버
+US,IBIT,IBIT,비트코인 현물 (iShares),etf,비트코인
+US,ETHA,ETHA,이더리움 현물 (iShares),etf,이더리움
+US,ARKK,ARKK,혁신기업 (ARK),etf,
+US,GRID,GRID,전력망 인프라 (First Trust),etf,
+US,VNQ,VNQ,미국 리츠 (Vanguard),etf,
+KR,005930,삼성전자,삼성전자 (005930),stock,삼전
+KR,000660,SK하이닉스,SK하이닉스 (000660),stock,하이닉스 하닉
+KR,373220,LG에너지솔루션,LG에너지솔루션 (373220),stock,엘지엔솔 엔솔
+KR,207940,삼성바이오로직스,삼성바이오로직스 (207940),stock,삼바
+KR,005380,현대차,현대차 (005380),stock,현대자동차
+KR,000270,기아,기아 (000270),stock,
+KR,012330,현대모비스,현대모비스 (012330),stock,
+KR,068270,셀트리온,셀트리온 (068270),stock,
+KR,035420,NAVER,NAVER (035420),stock,
+KR,035720,카카오,카카오 (035720),stock,
+KR,323410,카카오뱅크,카카오뱅크 (323410),stock,
+KR,105560,KB금융,KB금융 (105560),stock,
+KR,055550,신한지주,신한지주 (055550),stock,
+KR,086790,하나금융지주,하나금융지주 (086790),stock,
+KR,316140,우리금융지주,우리금융지주 (316140),stock,
+KR,032830,삼성생명,삼성생명 (032830),stock,
+KR,000810,삼성화재,삼성화재 (000810),stock,
+KR,005490,POSCO홀딩스,POSCO홀딩스 (005490),stock,
+KR,003670,포스코퓨처엠,포스코퓨처엠 (003670),stock,
+KR,006400,삼성SDI,삼성SDI (006400),stock,
+KR,051910,LG화학,LG화학 (051910),stock,
+KR,247540,에코프로비엠,에코프로비엠 (247540),stock,
+KR,086520,에코프로,에코프로 (086520),stock,
+KR,066570,LG전자,LG전자 (066570),stock,
+KR,009150,삼성전기,삼성전기 (009150),stock,
+KR,018260,삼성에스디에스,삼성에스디에스 (018260),stock,
+KR,042700,한미반도체,한미반도체 (042700),stock,
+KR,028260,삼성물산,삼성물산 (028260),stock,
+KR,012450,한화에어로스페이스,한화에어로스페이스 (012450),stock,한화에어로
+KR,079550,LIG디펜스앤에어로스페이스,LIG디펜스앤에어로스페이스 (079550),stock,LIG넥스원 넥스원 방산
+KR,064350,현대로템,현대로템 (064350),stock,
+KR,034020,두산에너빌리티,두산에너빌리티 (034020),stock,두산중공업
+KR,267260,HD현대일렉트릭,HD현대일렉트릭 (267260),stock,
+KR,298040,효성중공업,효성중공업 (298040),stock,
+KR,015760,한국전력,한국전력 (015760),stock,
+KR,329180,HD현대중공업,HD현대중공업 (329180),stock,현대중공업
+KR,009540,HD한국조선해양,HD한국조선해양 (009540),stock,조선
+KR,042660,한화오션,한화오션 (042660),stock,조선 대우조선
+KR,010140,삼성중공업,삼성중공업 (010140),stock,조선
+KR,011200,HMM,HMM (011200),stock,
+KR,010130,고려아연,고려아연 (010130),stock,
+KR,196170,알테오젠,알테오젠 (196170),stock,
+KR,000100,유한양행,유한양행 (000100),stock,
+KR,454910,두산로보틱스,두산로보틱스 (454910),stock,
+KR,277810,레인보우로보틱스,레인보우로보틱스 (277810),stock,
+KR,259960,크래프톤,크래프톤 (259960),stock,
+KR,352820,하이브,하이브 (352820),stock,
+KR,033780,KT&G,KT&G (033780),stock,
+KR,017670,SK텔레콤,SK텔레콤 (017670),stock,
+KR,030200,KT,KT (030200),stock,
+KR,069500,KODEX 200,KODEX 200 (069500),etf,코스피200 코덱스200
+KR,122630,KODEX 레버리지,KODEX 레버리지 (122630),etf,코스피 레버리지
+KR,114800,KODEX 인버스,KODEX 인버스 (114800),etf,코스피 인버스
+KR,252670,KODEX 200선물인버스2X,KODEX 200선물인버스2X (252670),etf,곱버스 인버스
+KR,360750,TIGER 미국S&P500,TIGER 미국S&P500 (360750),etf,S&P500 에스앤피
+KR,133690,TIGER 미국나스닥100,TIGER 미국나스닥100 (133690),etf,나스닥100
+KR,379800,KODEX 미국S&P500,KODEX 미국S&P500 (379800),etf,S&P500 에스앤피
+KR,379810,KODEX 미국나스닥100,KODEX 미국나스닥100 (379810),etf,나스닥100
+KR,381170,TIGER 미국테크TOP10,TIGER 미국테크TOP10 INDXX (381170),etf,
+KR,381180,TIGER 미국필라델피아반도체,TIGER 미국필라델피아반도체나스닥 (381180),etf,필라델피아 반도체
+KR,465580,ACE 미국빅테크TOP7 Plus,ACE 미국빅테크TOP7 Plus (465580),etf,
+KR,458730,TIGER 미국배당다우존스,TIGER 미국배당다우존스 (458730),etf,슈드 배당
+KR,446720,SOL 미국배당다우존스,SOL 미국배당다우존스 (446720),etf,슈드 배당
+KR,396500,TIGER 반도체TOP10,TIGER 반도체TOP10 (396500),etf,
+KR,091160,KODEX 반도체,KODEX 반도체 (091160),etf,
+KR,305720,KODEX 2차전지산업,KODEX 2차전지산업 (305720),etf,
+KR,364980,TIGER 2차전지TOP10,TIGER 2차전지TOP10 (364980),etf,
+KR,472150,TIGER 배당CC,TIGER 배당커버드콜액티브 (472150),etf,배당 커버드콜
+KR,0177R0,TIGER 반도체CC,TIGER 반도체TOP10커버드콜액티브 (0177R0),etf,반도체 커버드콜
+KR,486290,TIGER 나스닥CC,TIGER 미국나스닥100타겟데일리커버드콜 (486290),etf,나스닥 커버드콜
+KR,441680,TIGER 나스닥100커버드콜,TIGER 미국나스닥100커버드콜(합성) (441680),etf,나스닥 커버드콜
+KR,482730,TIGER S&P500CC,TIGER 미국S&P500타겟데일리커버드콜 (482730),etf,S&P500 커버드콜
+KR,480040,ACE 미국반도체CC,ACE 미국반도체데일리타겟커버드콜(합성) (480040),etf,반도체 커버드콜
+KR,490590,RISE 미국AI CC,RISE 미국AI밸류체인데일리고정커버드콜 (490590),etf,AI 커버드콜
+KR,459580,KODEX CD금리액티브,KODEX CD금리액티브(합성) (459580),etf,파킹 금리
+KR,449170,TIGER KOFR금리액티브,TIGER KOFR금리액티브(합성) (449170),etf,파킹 금리
+KR,411060,ACE KRX금현물,ACE KRX금현물 (411060),etf,금 골드
+KR,132030,KODEX 골드선물(H),KODEX 골드선물(H) (132030),etf,금 골드

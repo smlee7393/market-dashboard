@@ -3,12 +3,18 @@ name: 시세 데이터 갱신
 # 평일 두 번의 장 시간대에 자동 실행 + Actions 탭에서 수동 실행(Run workflow)
 #   - 한국장: UTC 00:00~07:30 = 한국시간 09:00~16:30, 30분 간격 (현대차·두산로보틱스·ISA·연금 ETF)
 #   - 미국장: UTC 13:00~21:45 = 한국시간 22:00~06:45, 15분 간격
+#   - 지인용 '내 종목 담기' 목록(catalog.csv, 160여 종목)은 매번이 아니라 장중 약 1시간마다 + 장 마감 뒤 한 번만 새로 받음
 # ※ GitHub Pages는 한 시간에 10번 정도까지 다시 배포하는 것이 안전해서 이 간격으로 둡니다.
 on:
   schedule:
     - cron: '*/30 0-7 * * 1-5'
     - cron: '*/15 13-21 * * 1-5'
   workflow_dispatch:
+    inputs:
+      catalog:
+        description: '지인용 종목 목록(catalog.csv)도 지금 모두 다시 받기'
+        type: boolean
+        default: true
 
 permissions:
   contents: write   # data.json·index.html 커밋
@@ -31,8 +37,15 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: 데이터 수집 (지인 공유용 + 내 전용 data.json·내장 스냅샷)
-        run: python3 update_dashboard.py
+      - name: 데이터 수집 (지인 공유용 + 내 전용 data.json·내장 스냅샷 + 지인용 종목 목록)
+        env:
+          CATALOG_FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.catalog }}
+        run: |
+          if [ "$CATALOG_FORCE" = "true" ]; then
+            python3 update_dashboard.py --catalog-force
+          else
+            python3 update_dashboard.py
+          fi
 
       - name: 변경분 커밋
         id: commit
@@ -40,6 +53,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.json index.html
+          git add catalog.json 2>/dev/null || true
           # 내 전용 화면(숨은 주소)도 함께
           git add my-e9i7uz/data.json my-e9i7uz/index.html 2>/dev/null || true
           if git diff --cached --quiet; then
