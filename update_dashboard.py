@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import html
 import json
 import os
 import re
@@ -129,7 +130,7 @@ FG_RATING_KO = {
 # HTTP
 # ----------------------------------------------------------------------------
 def http_get(url: str, *, headers: dict | None = None, retries: int = 3,
-             timeout: int = 25) -> str:
+             timeout: int = 25, encoding: str = "utf-8") -> str:
     hdrs = {
         "User-Agent": UA,
         "Accept": "application/json, text/plain, */*",
@@ -142,7 +143,7 @@ def http_get(url: str, *, headers: dict | None = None, retries: int = 3,
         try:
             req = urllib.request.Request(url, headers=hdrs)
             with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return resp.read().decode("utf-8", "replace")
+                return resp.read().decode(encoding, "replace")
         except Exception as exc:  # noqa: BLE001 - network errors of any kind
             last_err = exc
             if attempt < retries - 1:
@@ -347,8 +348,9 @@ def fetch_naver_daily(code: str, count: int = 150, offline: bool = False) -> dic
         url = (f"https://fchart.stock.naver.com/sise.nhn?symbol={urllib.parse.quote(code)}"
                f"&timeframe=day&count={count}&requestType=0")
         try:
+            # 네이버 차트 응답은 EUC-KR(한글 종목 이름) → cp949로 읽어야 이름이 깨지지 않음
             raw = http_get(url, headers={"Referer": "https://finance.naver.com/", "Accept": "*/*"},
-                           retries=2, timeout=20)
+                           retries=2, timeout=20, encoding="cp949")
             write_cache(fname, raw)
         except RuntimeError as exc:
             print(f"  ! {code} 네이버 실패: {exc}", file=sys.stderr)
@@ -381,7 +383,7 @@ def fetch_naver_daily(code: str, count: int = 150, offline: bool = False) -> dic
         "meta": {"currency": "KRW", "exchange": "KRX",
                  "regularMarketPrice": cvals[-1], "previousClose": cvals[-2],
                  "regularMarketTime": None, "marketState": None,
-                 "name": (m_name.group(1).strip() if m_name else None)},
+                 "name": (html.unescape(m_name.group(1)).strip() if m_name else None)},
         "dates": dates, "closes": cvals, "volumes": vvals,
         "source": "네이버 금융 (fchart.stock.naver.com)",
     }
