@@ -50,12 +50,27 @@ ET = ZoneInfo("America/New_York")
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 
-# 화면에 보여 줄 종목
+# 화면은 두 개입니다.
+#   1) 지인 공유용(공개):  index.html + data.json            → PUBLIC_SYMBOLS (원래 구성, 개인 정보 없음)
+#   2) 내 전용(숨은 주소): my-e9i7uz/index.html + data.json  → MY_SYMBOLS (내 보유 종목)
+MY_DIR = os.path.join(ROOT, "my-e9i7uz")
+MY_INDEX_PATH = os.path.join(MY_DIR, "index.html")
+MY_DATA_JSON_PATH = os.path.join(MY_DIR, "data.json")
+
+PUBLIC_SYMBOLS = [
+    dict(sym="QQQ",  name="QQQ",  desc="나스닥100 (Invesco QQQ Trust)",            market="US", kind="etf", group="market", account="", color="#3b82f6"),
+    dict(sym="QLD",  name="QLD",  desc="나스닥100 2배 (ProShares Ultra QQQ)",       market="US", kind="etf", group="market", account="", color="#8b5cf6"),
+    dict(sym="TQQQ", name="TQQQ", desc="나스닥100 3배 (ProShares UltraPro QQQ)",    market="US", kind="etf", group="market", account="", color="#ec4899"),
+    dict(sym="SOXL", name="SOXL", desc="반도체 3배 (Direxion Daily Semi Bull 3X)",  market="US", kind="etf", group="market", account="", color="#f59e0b"),
+    dict(sym="SOXX", name="SOXX", desc="반도체 (iShares Semiconductor ETF)",        market="US", kind="etf", group="market", account="", color="#10b981"),
+]
+
+# 내 전용 화면의 종목
 #   group : market(시장 기준) / us(내 미국 종목) / kr(내 한국 종목)
 #   market: US(달러, stockanalysis·나스닥) / KR(원화, 네이버 금융)
 #   kind  : etf / stock  (미국은 조회 주소가 달라서 구분)
 #   ※ 보유 수량·평단은 여기 넣지 않습니다. 휴대폰 앱에서 입력하면 그 휴대폰에만 저장됩니다.
-SYMBOLS = [
+MY_SYMBOLS = [
     # ---- 시장 기준 ----
     dict(sym="QQQ",  name="QQQ",  desc="나스닥100 (Invesco QQQ Trust)",            market="US", kind="etf",   group="market", account="",        color="#3b82f6"),
     dict(sym="TQQQ", name="TQQQ", desc="나스닥100 3배 (ProShares UltraPro QQQ)",    market="US", kind="etf",   group="market", account="",        color="#ec4899"),
@@ -695,68 +710,76 @@ def build_series(spec: dict, raw: dict) -> dict:
 # ----------------------------------------------------------------------------
 # 조립
 # ----------------------------------------------------------------------------
-def build_payload(offline: bool = False) -> dict:
+def _read_prev(path: str) -> tuple[dict, dict | None]:
+    """지난번 data.json — 이번에 어떤 종목 조회가 실패하면 직전 값을 대신 보여 주기 위해."""
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            old = json.load(fh)
+        return {e.get("symbol"): e for e in (old.get("etfs") or []) if e.get("symbol")}, old.get("fx")
+    except Exception:  # noqa: BLE001 - 첫 실행이거나 형식이 달라도 괜찮음
+        return {}, None
+
+
+def _items_for(specs: list[dict], raws: dict, fail: dict, prev_items: dict) -> tuple[list, list, dict]:
+    items, errors, used = [], [], {}
+    for spec in specs:
+        sym = spec["sym"]
+        raw = raws.get(sym)
+        if raw is not None:
+            item = build_series(spec, raw)
+            item["source"] = raw.get("source")
+            item["quote_check"] = raw.get("quote_check")
+            items.append(item)
+            used[sym] = raw.get("source", "?")
+            continue
+        errors.append(f"{spec['name']}: {fail.get(sym, '조회 실패')}")
+        old_item = prev_items.get(sym)
+        if old_item and old_item.get("series"):
+            # 직전 값으로 대신 표시 (화면에 '직전 값' 표시)
+            old_item = dict(old_item)
+            old_item.update({k: spec[k] for k in ("name", "desc", "color", "account", "group")})
+            old_item["stale"] = True
+            items.append(old_item)
+    return items, errors, used
+
+
+def build_payloads(offline: bool = False) -> tuple[dict, dict]:
+    """(지인 공유용 공개 payload, 내 전용 payload)를 만든다. 같은 종목은 한 번만 조회."""
     now_kst = dt.datetime.now(KST)
     now_et = dt.datetime.now(ET)
-    errors: list[str] = []
+    common_errors: list[str] = []
 
-    # 지난번 data.json — 이번에 어떤 종목 조회가 실패하면 직전 값을 대신 보여 주기 위해
-    prev_items: dict[str, dict] = {}
-    prev_fx = None
-    try:
-        with open(DATA_JSON_PATH, "r", encoding="utf-8") as fh:
-            old = json.load(fh)
-        prev_items = {e.get("symbol"): e for e in (old.get("etfs") or []) if e.get("symbol")}
-        prev_fx = old.get("fx")
-    except Exception:  # noqa: BLE001 - 첫 실행이거나 형식이 달라도 괜찮음
-        pass
-
-    etfs = []
-    sources_used: dict[str, str] = {}
-    for spec in SYMBOLS:
-        sym = spec["sym"]
+    # ---- 종목 일봉: 두 화면의 종목을 합쳐 한 번씩만 조회 ----
+    specs_by_sym: dict[str, dict] = {}
+    for spec in PUBLIC_SYMBOLS + MY_SYMBOLS:
+        specs_by_sym.setdefault(spec["sym"], spec)
+    raws: dict[str, dict] = {}
+    fail: dict[str, str] = {}
+    for sym, spec in specs_by_sym.items():
         try:
             raw = fetch_daily(sym, offline=offline, market=spec["market"], kind=spec["kind"])
             if spec["market"] == "US":
                 raw = reconcile_last_bar(raw, sym, offline=offline, kind=spec["kind"])
-            sources_used[sym] = raw.get("source", "?")
-            item = build_series(spec, raw)
-            item["source"] = raw.get("source")
-            item["quote_check"] = raw.get("quote_check")
-            etfs.append(item)
-            print(f"  ✓ {sym} {spec['name']}: {item['last']} ({item['change_pct']:+.2f}%) "
-                  f"RSI {item['rsi']} 3M {item['ret3m']:+.1f}% [{raw.get('source')}]")
+            raws[sym] = raw
+            last = raw["closes"][-1]
+            print(f"  ✓ {sym} {spec['name']}: {last:,.2f} [{raw.get('source')}]")
         except Exception as exc:  # noqa: BLE001
-            errors.append(f"{spec['name']}: {exc}")
+            fail[sym] = str(exc)
             print(f"  ✗ {sym}: {exc}", file=sys.stderr)
-            old_item = prev_items.get(sym)
-            if old_item and old_item.get("series"):
-                # 직전 값으로 대신 표시 (화면에 '이전 값' 표시)
-                old_item = dict(old_item)
-                old_item.update({k: spec[k] for k in ("name", "desc", "color", "account", "group")})
-                old_item["stale"] = True
-                etfs.append(old_item)
-                print(f"  · {sym}: 직전 값으로 대신 표시", file=sys.stderr)
 
-    fx = fetch_usdkrw(offline=offline)
-    if fx:
-        print(f"  ✓ 환율: {fx['usdkrw']}원 ({fx.get('asof')}) [{fx.get('source')}]")
-    else:
-        errors.append("환율: 조회 실패")
-        if prev_fx:
-            fx = dict(prev_fx, stale=True)
-
+    # ---- 공통 지표: VIX · 공포탐욕 · 환율 ----
     vix = None
+    vix_source = None
     try:
         raw = fetch_daily(VIX_SYMBOL, offline=offline)
-        sources_used["^VIX"] = raw.get("source", "?")
+        vix_source = raw.get("source", "?")
         vix = build_series(dict(sym=VIX_SYMBOL, name="VIX", desc="CBOE 변동성 지수", color="#ef4444",
                                 market="US", kind="index", group="vix"), raw)
         vix["symbol"] = "^VIX"
         vix["source"] = raw.get("source")
         print(f"  ✓ VIX: {vix['last']} ({vix['change_pct']:+.2f}%) RSI {vix['rsi']} [{raw.get('source')}]")
     except Exception as exc:  # noqa: BLE001
-        errors.append(f"VIX: {exc}")
+        common_errors.append(f"VIX: {exc}")
         print(f"  ✗ VIX: {exc}", file=sys.stderr)
 
     fg = None
@@ -765,13 +788,12 @@ def build_payload(offline: bool = False) -> dict:
         fg = fetch_fear_greed(offline=offline)
         print(f"  ✓ Fear&Greed: {fg['score']} ({fg['rating_ko']}) as of {fg['asof']}")
     except Exception as exc:  # noqa: BLE001
-        errors.append(f"Fear&Greed: {exc}")
+        common_errors.append(f"Fear&Greed: {exc}")
         print(f"  ✗ Fear&Greed: {exc}", file=sys.stderr)
     try:
         fg_hist = fetch_fear_greed_history(offline=offline)
     except Exception as exc:  # noqa: BLE001
-        errors.append(f"Fear&Greed history: {exc}")
-
+        common_errors.append(f"Fear&Greed history: {exc}")
     # 공포탐욕 최근 3개월 구간만 남기기 (달력 기준 92일)
     if fg_hist:
         cutoff = (dt.date.fromisoformat(fg_hist[-1]["d"]) - dt.timedelta(days=92)).isoformat()
@@ -786,45 +808,65 @@ def build_payload(offline: bool = False) -> dict:
     if fg and fg.get("prev_close") is not None:
         fg["change1d"] = round(fg["score"] - fg["prev_close"], 1)
 
-    # 기준 거래일: 미국 종목·VIX의 마지막 일봉 날짜 중 가장 최근 / 한국은 따로
-    asof_candidates = [e["series"][-1]["d"] for e in etfs if e.get("market", "US") == "US"]
-    if vix:
-        asof_candidates.append(vix["series"][-1]["d"])
-    data_asof = max(asof_candidates) if asof_candidates else None
-    kr_dates = [e["series"][-1]["d"] for e in etfs if e.get("market") == "KR"]
-    kr_asof = max(kr_dates) if kr_dates else None
+    def make(specs: list[dict], prev_path: str, with_fx: bool, sources: list[str]) -> dict:
+        prev_items, prev_fx = _read_prev(prev_path)
+        items, errors, used = _items_for(specs, raws, fail, prev_items)
+        if vix_source:
+            used["^VIX"] = vix_source
+        fx = None
+        if with_fx:
+            fx = FX_CACHE.get("fx")
+            if fx is None:
+                errors.append("환율: 조회 실패")
+                if prev_fx:
+                    fx = dict(prev_fx, stale=True)
+        # 기준 거래일: 미국 종목·VIX의 마지막 일봉 날짜 중 가장 최근 / 한국은 따로
+        us_dates = [e["series"][-1]["d"] for e in items if e.get("market", "US") == "US"]
+        if vix:
+            us_dates.append(vix["series"][-1]["d"])
+        kr_dates = [e["series"][-1]["d"] for e in items if e.get("market") == "KR"]
+        return {
+            "schema": 2,
+            "generated_at_kst": now_kst.strftime("%Y-%m-%d %H:%M:%S"),
+            "generated_at_et": now_et.strftime("%Y-%m-%d %H:%M:%S %Z"),
+            "data_asof": max(us_dates) if us_dates else None,
+            "kr_asof": max(kr_dates) if kr_dates else None,
+            "rsi_period": RSI_PERIOD,
+            "window_sessions": WINDOW_SESSIONS,
+            "fx": fx,
+            "fear_greed": fg,
+            "fear_greed_history": fg_hist,
+            "vix": vix,
+            "etfs": items,
+            "errors": errors + common_errors,
+            "sources_used": used,
+            "sources": sources,
+            "method": {
+                "rsi": f"{RSI_PERIOD}일 RSI, Wilder 평활 방식(일봉 종가 기준)",
+                "ret3m": f"최근 {WINDOW_SESSIONS}거래일(기준일 포함) 종가 기준 누적 수익률",
+                "fg_scale": "0=극단적 공포, 50=중립, 100=극단적 탐욕",
+            },
+        }
 
-    payload = {
-        "schema": 2,
-        "generated_at_kst": now_kst.strftime("%Y-%m-%d %H:%M:%S"),
-        "generated_at_et": now_et.strftime("%Y-%m-%d %H:%M:%S %Z"),
-        "data_asof": data_asof,
-        "kr_asof": kr_asof,
-        "rsi_period": RSI_PERIOD,
-        "window_sessions": WINDOW_SESSIONS,
-        "fx": fx,
-        "fear_greed": fg,
-        "fear_greed_history": fg_hist,
-        "vix": vix,
-        "etfs": etfs,
-        "errors": errors,
-        "sources_used": sources_used,
-        "sources": [
-            "Yahoo Finance chart API (query1.finance.yahoo.com/v8/finance/chart) - 일봉 종가",
-            "stockanalysis.com 공개 JSON - 야후 차단 시 미국 ETF·주식 일봉 대체 출처",
-            "네이버 금융 차트 (fchart.stock.naver.com) - 한국 주식·ETF 일봉",
-            "CBOE 공식 VIX 일별 종가 (cdn.cboe.com) - 야후 차단 시 VIX 대체 출처",
-            "Nasdaq 공식 마지막 체결가 (api.nasdaq.com) - 장 마감 후 마지막 봉 종가 검증",
-            "CNN Fear & Greed (production.dataviz.cnn.io/index/fearandgreed/graphdata)",
-            "원/달러 환율 - 네이버 금융 또는 Frankfurter(유럽중앙은행 고시) (참고용)",
-        ],
-        "method": {
-            "rsi": f"{RSI_PERIOD}일 RSI, Wilder 평활 방식(일봉 종가 기준)",
-            "ret3m": f"최근 {WINDOW_SESSIONS}거래일(기준일 포함) 종가 기준 누적 수익률",
-            "fg_scale": "0=극단적 공포, 50=중립, 100=극단적 탐욕",
-        },
-    }
-    return payload
+    base_sources = [
+        "Yahoo Finance chart API (query1.finance.yahoo.com/v8/finance/chart) - 일봉 종가",
+        "stockanalysis.com 공개 JSON - 야후 차단 시 미국 ETF·주식 일봉 대체 출처",
+        "CBOE 공식 VIX 일별 종가 (cdn.cboe.com) - 야후 차단 시 VIX 대체 출처",
+        "Nasdaq 공식 마지막 체결가 (api.nasdaq.com) - 장 마감 후 마지막 봉 종가 검증",
+        "CNN Fear & Greed (production.dataviz.cnn.io/index/fearandgreed/graphdata)",
+    ]
+    FX_CACHE: dict = {}
+    if os.path.isdir(MY_DIR):
+        fx = fetch_usdkrw(offline=offline)
+        FX_CACHE["fx"] = fx
+        if fx:
+            print(f"  ✓ 환율: {fx['usdkrw']}원 ({fx.get('asof')}) [{fx.get('source')}]")
+    public = make(PUBLIC_SYMBOLS, DATA_JSON_PATH, False, base_sources)
+    mine = make(MY_SYMBOLS, MY_DATA_JSON_PATH, True, base_sources + [
+        "네이버 금융 차트 (fchart.stock.naver.com) - 한국 주식·ETF 일봉",
+        "원/달러 환율 - 네이버 금융 또는 Frankfurter(유럽중앙은행 고시) (참고용)",
+    ])
+    return public, mine
 
 
 def _inject_one(path: str, blob: str) -> int:
@@ -841,24 +883,27 @@ def _inject_one(path: str, blob: str) -> int:
     return len(new_html)
 
 
-def inject_into_html(payload: dict) -> None:
-    """data.json을 쓰고, index.html / market-dashboard.html의 내장 스냅샷을 같은 값으로 교체."""
-    blob = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-    blob = blob.replace("</", "<\\/")
-    with open(DATA_JSON_PATH, "w", encoding="utf-8") as fh:
+def write_outputs(payload: dict, json_path: str, html_targets: list[str], inject: bool = True) -> None:
+    """data.json을 쓰고, 해당 페이지의 내장 스냅샷을 같은 값으로 교체."""
+    with open(json_path, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, ensure_ascii=False, indent=2)
-    print(f"  → 저장: {DATA_JSON_PATH} ({os.path.getsize(DATA_JSON_PATH):,} bytes)")
-    for target in HTML_TARGETS:
+    print(f"  → 저장: {os.path.relpath(json_path, ROOT)} ({os.path.getsize(json_path):,} bytes)")
+    if not inject:
+        return
+    blob = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    for target in html_targets:
         if not os.path.exists(target):
-            print(f"  · 건너뜀(없음): {os.path.basename(target)}")
+            print(f"  · 건너뜀(없음): {os.path.relpath(target, ROOT)}")
             continue
         size = _inject_one(target, blob)
-        print(f"  → 내장 스냅샷 교체: {os.path.basename(target)} ({size:,} bytes)")
+        print(f"  → 내장 스냅샷 교체: {os.path.relpath(target, ROOT)} ({size:,} bytes)")
 
 
-def print_summary(payload: dict) -> None:
-    print("\n=== 요약 ===")
-    print(f"기준 거래일: {payload.get('data_asof')} / 생성: {payload['generated_at_kst']} KST")
+def print_summary(payload: dict, title: str = "") -> None:
+    print(f"\n=== 요약{(' — ' + title) if title else ''} ===")
+    print(f"미국 기준일: {payload.get('data_asof')} / 생성: {payload['generated_at_kst']} KST")
+    if payload.get("kr_asof"):
+        print(f"한국 기준일: {payload['kr_asof']}")
     fg = payload.get("fear_greed")
     if fg:
         print(f"공포탐욕: {fg['score']} ({fg['rating_ko']}) as of {fg.get('asof')}")
@@ -868,8 +913,6 @@ def print_summary(payload: dict) -> None:
     fx = payload.get("fx")
     if fx:
         print(f"환율: {fx.get('usdkrw')}원 ({fx.get('asof')}) [{fx.get('source')}]")
-    if payload.get("kr_asof"):
-        print(f"한국 기준일: {payload['kr_asof']}")
     print(f"{'종목':8}{'현재가':>12}{'전일%':>9}{'3M%':>9}{'RSI':>7}  상태")
     for e in payload.get("etfs", []):
         last = e['last']
@@ -880,29 +923,28 @@ def print_summary(payload: dict) -> None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="시장 대시보드 데이터 갱신")
+    ap = argparse.ArgumentParser(description="시장 대시보드 데이터 갱신 (지인 공유용 + 내 전용)")
     ap.add_argument("--offline", action="store_true", help="캐시된 응답만 사용")
-    ap.add_argument("--check", action="store_true", help="HTML에 쓰지 않고 수치만 출력")
-    ap.add_argument("--no-inject", action="store_true", help="data.json만 저장")
+    ap.add_argument("--check", action="store_true", help="파일에 쓰지 않고 수치만 출력")
+    ap.add_argument("--no-inject", action="store_true", help="data.json만 저장 (HTML 내장 스냅샷은 그대로)")
     args = ap.parse_args()
 
     print(f"데이터 수집 시작 ({'offline' if args.offline else 'live'})")
-    payload = build_payload(offline=args.offline)
+    public, mine = build_payloads(offline=args.offline)
 
-    if not payload["etfs"] and not payload["vix"]:
-        print("모든 지표 조회 실패 — HTML을 갱신하지 않습니다.", file=sys.stderr)
-        print_summary(payload)
+    if not public["etfs"] and not mine["etfs"] and not public["vix"]:
+        print("모든 지표 조회 실패 — 파일을 갱신하지 않습니다.", file=sys.stderr)
+        print_summary(public, "지인 공유용")
         return 1
 
-    print_summary(payload)
+    print_summary(public, "지인 공유용")
+    if os.path.isdir(MY_DIR):
+        print_summary(mine, "내 전용")
     if args.check:
         return 0
-    if args.no_inject:
-        with open(DATA_JSON_PATH, "w", encoding="utf-8") as fh:
-            json.dump(payload, fh, ensure_ascii=False, indent=2)
-        print(f"  → 저장: {DATA_JSON_PATH} ({os.path.getsize(DATA_JSON_PATH):,} bytes) — HTML은 건드리지 않음")
-    else:
-        inject_into_html(payload)
+    write_outputs(public, DATA_JSON_PATH, HTML_TARGETS, inject=not args.no_inject)
+    if os.path.isdir(MY_DIR):
+        write_outputs(mine, MY_DATA_JSON_PATH, [MY_INDEX_PATH], inject=not args.no_inject)
     return 0
 
 

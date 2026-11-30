@@ -7,6 +7,13 @@
 - **https://smlee7393.github.io/market-dashboard/**
 - 페이지 상단 **🔗 링크 복사** 버튼으로 카카오톡 등 메신저에 붙여넣으면 미리보기 카드(제목·설명·이미지)까지 함께 표시됩니다.
 
+## 화면은 두 개입니다
+
+| 화면 | 내용 |
+| --- | --- |
+| 지인 공유용 (위 주소) | QQQ·QLD·TQQQ·SOXL·SOXX 3개월 추이·RSI, VIX, 공포탐욕 — 개인 정보 없음 |
+| 개인용 (따로 알려 준 주소) | 보유 종목(미국·한국) 시세·추이와 내 수익률 — 수량·평단은 **각자 휴대폰에만 저장**되고 이 저장소에는 올라가지 않음 |
+
 ## 휴대폰 앱으로 설치하기
 
 | 휴대폰 | 방법 |
@@ -31,8 +38,8 @@
 
 ## 갱신은 두 단계로 동작합니다
 
-1. **GitHub Actions(데이터 쪽) — 미국 정규장 시간대 15분마다**
-   - `.github/workflows/update.yml`이 평일 UTC 13:00~21:45(한국시간 22:00~06:45)에 15분 간격으로 실행되어 `data.json`과 `index.html`의 내장 스냅샷을 새로 만들고 커밋한 뒤, 사이트(GitHub Pages) 재배포를 요청합니다.
+1. **GitHub Actions(데이터 쪽) — 한국장 30분마다 · 미국장 15분마다**
+   - `.github/workflows/update.yml`이 평일 한국시간 09:00~16:30(30분 간격)과 22:00~06:45(15분 간격)에 실행되어 두 화면의 `data.json`과 내장 스냅샷을 새로 만들고 커밋한 뒤, 사이트(GitHub Pages) 재배포를 요청합니다.
    - 장 마감 뒤에는 값이 바뀌지 않으므로 커밋이 생기지 않습니다(빈 커밋 방지).
    - 저장소 → **Actions** 탭 → 「시세 데이터 갱신」 → **Run workflow** 버튼으로 수동 실행할 수 있습니다.
 
@@ -50,7 +57,8 @@
 | --- | --- |
 | `index.html` | 배포 페이지. 3분 자동 갱신·일시정지·링크 복사·앱 설치·OG 메타 포함. 데이터는 `data.json`을 우선 읽고, 실패 시 내장 스냅샷 사용 |
 | `data.json` | 시세·RSI·VIX·공포탐욕 스냅샷 (스크립트가 생성) |
-| `update_dashboard.py` | 데이터 수집 + `data.json` 및 HTML 내장 스냅샷 갱신 |
+| `update_dashboard.py` | 데이터 수집 + 두 화면의 `data.json` 및 HTML 내장 스냅샷 갱신 (종목 목록은 파일 위쪽 `PUBLIC_SYMBOLS`·`MY_SYMBOLS`) |
+| `my-…/` | 개인용 화면 (같은 구조: `index.html`·`data.json`·`manifest`·`sw.js`·`icons/`) |
 | `.github/workflows/update.yml` | 정규장 시간대 자동 갱신 + 사이트 재배포 요청 |
 | `manifest.webmanifest` | 앱 이름·아이콘·전체 화면 설정 (홈 화면 설치용) |
 | `sw.js` | 서비스워커: 열 때마다 최신 값 우선, 인터넷이 없으면 저장본 |
@@ -76,6 +84,8 @@ python3 update_dashboard.py --offline  # cache/ 에 저장된 마지막 응답�
 - Yahoo Finance chart API (일봉 종가) — 차단/429 시 자동으로 대체 출처 사용
 - stockanalysis.com 공개 JSON — ETF 일봉 대체 출처
 - CBOE 공식 VIX 일별 종가 (cdn.cboe.com)
+- 네이버 금융 차트 (fchart.stock.naver.com) — 한국 주식·ETF 일봉 (개인용 화면)
+- 원/달러 환율 — 네이버 금융 또는 Frankfurter(유럽중앙은행 고시), 참고용 (개인용 화면)
 - Nasdaq 공식 마지막 체결가 — 장 마감 후 마지막 봉 종가 검증
 - CNN Fear & Greed (`production.dataviz.cnn.io`)
 

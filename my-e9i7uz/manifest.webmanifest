@@ -1,0 +1,20 @@
+{
+  "id": "/market-dashboard/my-e9i7uz/",
+  "name": "내 투자 대시보드",
+  "short_name": "내대시보드",
+  "description": "내 보유 종목(미국·한국) 수익률과 시장 분위기를 한눈에 — 수량·평단은 이 휴대폰에만 저장",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0f1c",
+  "theme_color": "#0b1020",
+  "categories": ["finance"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
