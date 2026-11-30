@@ -1,0 +1,60 @@
+name: 시세 데이터 갱신
+
+# 미국 정규장 전후(UTC 13:00~21:45 = 한국시간 22:00~06:45) 평일 15분 간격
+# + Actions 탭에서 수동 실행(Run workflow)
+# ※ GitHub Pages는 한 시간에 10번 정도까지 다시 배포하는 것이 안전해서 15분 간격으로 둡니다.
+on:
+  schedule:
+    - cron: '*/15 13-21 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # data.json·index.html 커밋
+  pages: write      # 사이트(GitHub Pages) 다시 배포 요청
+
+concurrency:
+  group: update-market-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v4
+
+      - name: 파이썬 준비
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 데이터 수집 (data.json + index.html 내장 스냅샷)
+        run: python3 update_dashboard.py
+
+      - name: 변경분 커밋
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json index.html
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋 생략 (장 마감 등)"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore: 시세 데이터 자동 갱신 $(date -u '+%Y-%m-%d %H:%M UTC')"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # GITHUB_TOKEN으로 올린 커밋은 GitHub Pages 재배포를 자동으로 깨우지 않으므로 직접 요청합니다.
+      - name: 사이트(GitHub Pages) 다시 배포
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent; then
+            echo "Pages 다시 배포 요청 완료"
+          else
+            echo "::warning::Pages 다시 배포 요청 실패 — 저장소 Settings → Pages 설정을 확인하세요"
+          fi
