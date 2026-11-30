@@ -758,6 +758,8 @@
   /* ---- 주식 모으기 자동 반영 (추정) ----
      줄마다 { a:계좌, q:수량, p:평단, d:매일 모으기 금액(원), s:기준일 } 을 저장.
      q·p는 '기준일(s)까지' 산 것이고, 그 다음 거래일부터는 매일 d원어치를 그날 종가(미국은 그날 환율로 달러 환산)에 산 것으로 더함. */
+  // 토스 모으기 실제 체결을 보면 기준 환율보다 약 1% 비싸게 환전됨(환전 차이·수수료) → 추정에 반영
+  var MOA_FX_MARKUP = 1.01;
   function fxOn(day) {
     var h = (DATA && DATA.fx_hist) || [], v = null;
     for (var i = 0; i < h.length; i++) { if (h[i].d <= day) v = h[i].v; else break; }
@@ -771,7 +773,7 @@
     var kr = isKR(e), q = 0, cost = 0, n = 0;
     series.forEach(function (pt) {
       if (pt.d <= l.s || !(pt.c > 0)) return;
-      var rate = kr ? 1 : fxOn(pt.d);
+      var rate = kr ? 1 : fxOn(pt.d) * MOA_FX_MARKUP;
       if (!rate) return;
       var spend = kr ? d : d / rate;      // 원화 그대로, 미국은 달러로 환산
       q += spend / pt.c; cost += spend; n++;
