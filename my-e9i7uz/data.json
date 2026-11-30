@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-11-30 16:11:29",
-  "generated_at_et": "2026-11-30 02:11:29 EST",
+  "generated_at_kst": "2026-11-30 16:22:24",
+  "generated_at_et": "2026-11-30 02:22:24 EST",
   "data_asof": "2026-11-27",
   "kr_asof": "2026-11-30",
   "rsi_period": 14,
@@ -6659,7 +6659,7 @@
       "high3m": 403500,
       "low3m": 248500,
       "from_high3m_pct": -30.48,
-      "volume": 693142,
+      "volume": 693249,
       "market_state": null,
       "series": [
         {
@@ -7062,19 +7062,19 @@
       "group": "kr",
       "account": "종합계좌",
       "asof": "2026-11-30",
-      "last": 56600,
+      "last": 56400,
       "prev_close": 54600,
-      "change_pct": 3.66,
-      "ret3m": -22.57,
+      "change_pct": 3.3,
+      "ret3m": -22.85,
       "ret3m_base_date": "2026-08-27",
       "ret3m_base_close": 73100,
-      "rsi": 54.7,
+      "rsi": 54.4,
       "rsi_state": "neutral",
       "rsi_label": "중립",
       "high3m": 75700,
       "low3m": 47250,
-      "from_high3m_pct": -25.23,
-      "volume": 513457,
+      "from_high3m_pct": -25.5,
+      "volume": 514820,
       "market_state": null,
       "series": [
         {
@@ -7457,9 +7457,9 @@
         },
         {
           "d": "2026-11-30",
-          "c": 56600,
-          "r": 54.7,
-          "p": -22.57
+          "c": 56400,
+          "r": 54.4,
+          "p": -22.85
         }
       ],
       "rsi_series_first": 50.4,
@@ -9570,10 +9570,10 @@
   "sources": [
     "Yahoo Finance chart API (query1.finance.yahoo.com/v8/finance/chart) - 일봉 종가",
     "stockanalysis.com 공개 JSON - 야후 차단 시 미국 ETF·주식 일봉 대체 출처",
-    "네이버 금융 차트 (fchart.stock.naver.com) - 한국 주식·ETF 일봉",
     "CBOE 공식 VIX 일별 종가 (cdn.cboe.com) - 야후 차단 시 VIX 대체 출처",
     "Nasdaq 공식 마지막 체결가 (api.nasdaq.com) - 장 마감 후 마지막 봉 종가 검증",
     "CNN Fear & Greed (production.dataviz.cnn.io/index/fearandgreed/graphdata)",
+    "네이버 금융 차트 (fchart.stock.naver.com) - 한국 주식·ETF 일봉",
     "원/달러 환율 - 네이버 금융 또는 Frankfurter(유럽중앙은행 고시) (참고용)"
   ],
   "method": {
