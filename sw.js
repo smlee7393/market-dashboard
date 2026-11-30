@@ -7,7 +7,7 @@
  *
  * 이 파일을 고칠 때는 VERSION만 바꾸면 휴대폰의 앱이 새 버전으로 바뀝니다.
  */
-var VERSION = 'v1-2026-11-30';
+var VERSION = 'v2-2026-11-30';
 var CACHE = 'mkt-dash-' + VERSION;
 var SCOPE = self.registration.scope;          // 예: https://smlee7393.github.io/market-dashboard/
 var PAGE_KEY = SCOPE;                         // 화면 저장 위치
@@ -88,6 +88,8 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== self.location.origin) return;   // 다른 사이트는 그대로 통과
   if (url.href.indexOf(SCOPE) !== 0) return;         // 이 앱 폴더 밖도 통과
   var clean = url.origin + url.pathname;
+  var rel = clean.slice(SCOPE.length);
+  if (rel.indexOf('/') !== -1 && rel.indexOf('icons/') !== 0) return;   // 하위 폴더(다른 앱)는 건드리지 않음
 
   // 1) 화면(index.html)
   if (req.mode === 'navigate') {
