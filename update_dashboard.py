@@ -25,6 +25,7 @@ Yahoo Finance 차트 API(실제 일봉)와 CNN Fear & Greed API(실제 지수)�
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime as dt
 import json
 import os
@@ -34,6 +35,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -96,6 +98,19 @@ MY_SYMBOLS = [
     dict(sym="0177R0", name="TIGER 반도체CC",   desc="TIGER 반도체TOP10커버드콜액티브 (0177R0)",            market="KR", kind="etf",   group="kr", account="연금저축", color="#f97316"),
     dict(sym="486290", name="TIGER 나스닥CC",   desc="TIGER 미국나스닥100타겟데일리커버드콜 (486290)",      market="KR", kind="etf",   group="kr", account="연금저축", color="#38bdf8"),
 ]
+# 지인용 '⭐ 내 종목 담기' 목록 — catalog.csv(사람이 고치는 목록) → catalog.json(화면이 읽는 시세)
+#   지인마다 고른 종목·수량·평단은 각자 휴대폰에만 저장되고, 여기에는 '고를 수 있는 종목'만 있습니다.
+#   종목이 많아서 매번 다 조회하지 않고, 장중 약 1시간마다 + 장 마감 뒤 한 번만 새로 받습니다.
+CATALOG_CSV_PATH = os.path.join(ROOT, "catalog.csv")
+CATALOG_JSON_PATH = os.path.join(ROOT, "catalog.json")
+CATALOG_REFRESH_MIN = 50       # 장중 이 시간(분)이 지나면 다시 조회
+CATALOG_WORKERS = 6            # 동시에 조회하는 개수 (너무 많으면 조회처가 막을 수 있음)
+# 시장별 (시간대, 장 시작 분, 마감 뒤 '최종 갱신' 분) — 최종 갱신 시각이 지나면 그날 종가로 한 번 더 받음
+CATALOG_SESSIONS = {
+    "US": (ET, 9 * 60 + 30, 16 * 60 + 40),
+    "KR": (KST, 9 * 60, 15 * 60 + 50),
+}
+
 VIX_SYMBOL = "^VIX"
 RSI_PERIOD = 14
 WINDOW_SESSIONS = 64          # 3개월 ≈ 63거래일의 변동, 기준점 포함 64개 종가
@@ -360,11 +375,13 @@ def fetch_naver_daily(code: str, count: int = 150, offline: bool = False) -> dic
             vvals.append(0)
     if len(cvals) < 20:
         raise RuntimeError(f"{code}: 네이버 일봉 부족({len(cvals)}개)")
+    m_name = re.search(r'<chartdata[^>]*\bname="([^"]*)"', raw)
     return {
         "symbol": code,
         "meta": {"currency": "KRW", "exchange": "KRX",
                  "regularMarketPrice": cvals[-1], "previousClose": cvals[-2],
-                 "regularMarketTime": None, "marketState": None},
+                 "regularMarketTime": None, "marketState": None,
+                 "name": (m_name.group(1).strip() if m_name else None)},
         "dates": dates, "closes": cvals, "volumes": vvals,
         "source": "네이버 금융 (fchart.stock.naver.com)",
     }
@@ -764,8 +781,8 @@ def _items_for(specs: list[dict], raws: dict, fail: dict, prev_items: dict) -> t
     return items, errors, used
 
 
-def build_payloads(offline: bool = False) -> tuple[dict, dict]:
-    """(지인 공유용 공개 payload, 내 전용 payload)를 만든다. 같은 종목은 한 번만 조회."""
+def build_payloads(offline: bool = False) -> tuple[dict, dict, dict]:
+    """(지인 공유용 공개 payload, 내 전용 payload, 이번에 받은 일봉들)을 만든다. 같은 종목은 한 번만 조회."""
     now_kst = dt.datetime.now(KST)
     now_et = dt.datetime.now(ET)
     common_errors: list[str] = []
@@ -885,22 +902,292 @@ def build_payloads(offline: bool = False) -> tuple[dict, dict]:
         "Nasdaq 공식 마지막 체결가 (api.nasdaq.com) - 장 마감 후 마지막 봉 종가 검증",
         "CNN Fear & Greed (production.dataviz.cnn.io/index/fearandgreed/graphdata)",
     ]
+    # 환율: 내 전용 화면과, 지인용 화면의 '내 종목'(미국 종목 원화 환산·모으기 추정)에 씀
     FX_CACHE: dict = {}
-    if os.path.isdir(MY_DIR):
-        fx = fetch_usdkrw(offline=offline)
-        FX_CACHE["fx"] = fx
-        if fx:
-            print(f"  ✓ 환율: {fx['usdkrw']}원 ({fx.get('asof')}) [{fx.get('source')}]")
-        FX_CACHE["hist"] = fetch_usdkrw_history(offline=offline)
-        if FX_CACHE["hist"]:
-            h = FX_CACHE["hist"]
-            print(f"  ✓ 환율 기록: {len(h)}일 ({h[0]['d']} ~ {h[-1]['d']})")
-    public = make(PUBLIC_SYMBOLS, DATA_JSON_PATH, False, base_sources)
-    mine = make(MY_SYMBOLS, MY_DATA_JSON_PATH, True, base_sources + [
+    fx = fetch_usdkrw(offline=offline)
+    FX_CACHE["fx"] = fx
+    if fx:
+        print(f"  ✓ 환율: {fx['usdkrw']}원 ({fx.get('asof')}) [{fx.get('source')}]")
+    FX_CACHE["hist"] = fetch_usdkrw_history(offline=offline)
+    if FX_CACHE["hist"]:
+        h = FX_CACHE["hist"]
+        print(f"  ✓ 환율 기록: {len(h)}일 ({h[0]['d']} ~ {h[-1]['d']})")
+    fx_sources = [
         "네이버 금융 차트 (fchart.stock.naver.com) - 한국 주식·ETF 일봉",
         "원/달러 환율 - 네이버 금융 또는 Frankfurter(유럽중앙은행 고시) (참고용)",
-    ])
-    return public, mine
+    ]
+    public = make(PUBLIC_SYMBOLS, DATA_JSON_PATH, True, base_sources + fx_sources)
+    mine = make(MY_SYMBOLS, MY_DATA_JSON_PATH, True, base_sources + fx_sources)
+    return public, mine, raws
+
+
+# ----------------------------------------------------------------------------
+# 지인용 '⭐ 내 종목 담기' 목록 (catalog.csv → catalog.json)
+# ----------------------------------------------------------------------------
+_US_SYM = re.compile(r"^[A-Z][A-Z0-9.\-]{0,9}$")
+_KR_SYM = re.compile(r"^[0-9][0-9A-Z]{5}$")
+
+
+def load_catalog_specs(path: str = CATALOG_CSV_PATH) -> list[dict]:
+    """catalog.csv → 종목 목록. 잘못된 줄은 건너뛰고 이유를 로그에 남긴다."""
+    if not os.path.exists(path):
+        return []
+    market_syms = {s["sym"] for s in PUBLIC_SYMBOLS}
+    with open(path, "r", encoding="utf-8-sig", newline="") as fh:
+        lines = [ln for ln in fh if ln.strip() and not ln.lstrip().startswith("#")]
+    specs, seen = [], set()
+    for row in csv.reader(lines):
+        row = [c.strip() for c in row]
+        if not row or row[0] in ("시장", "market"):
+            continue
+        market = row[0].upper()
+        sym = (row[1] if len(row) > 1 else "").upper()
+        ok_sym = (_US_SYM if market == "US" else _KR_SYM).match(sym) if market in ("US", "KR") else None
+        if not ok_sym:
+            print(f"  ! catalog.csv: 시장/코드가 올바르지 않아 건너뜀 → {','.join(row)}", file=sys.stderr)
+            continue
+        if sym in market_syms:
+            continue   # 시장 기준(QQQ 등)은 data.json에 이미 있음
+        if (market, sym) in seen:
+            print(f"  ! catalog.csv: 중복 건너뜀 → {market},{sym}", file=sys.stderr)
+            continue
+        seen.add((market, sym))
+        kind = (row[4].lower() if len(row) > 4 else "") or "stock"
+        if kind not in ("etf", "stock"):
+            kind = "stock"
+        name = (row[2] if len(row) > 2 else "") or sym
+        specs.append(dict(sym=sym, name=name, desc=(row[3] if len(row) > 3 else "") or name,
+                          market=market, kind=kind, group=("kr" if market == "KR" else "us"),
+                          account="", color="", alias=(row[5] if len(row) > 5 else "")))
+    return specs
+
+
+def _parse_iso(s) -> dt.datetime | None:
+    try:
+        t = dt.datetime.fromisoformat(str(s))
+    except (TypeError, ValueError):
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc)
+
+
+def _last_final_mark(now_utc: dt.datetime, tz, final_min: int) -> dt.datetime:
+    """가장 최근 평일의 '마감 뒤 최종 갱신' 시각."""
+    local = now_utc.astimezone(tz)
+    mark = local.replace(hour=final_min // 60, minute=final_min % 60, second=0, microsecond=0)
+    if mark > local:
+        mark -= dt.timedelta(days=1)
+    while mark.weekday() >= 5:
+        mark -= dt.timedelta(days=1)
+    return mark
+
+
+def catalog_due_markets(refreshed: dict, now_utc: dt.datetime, force: bool = False) -> set:
+    """이번 실행에서 목록 종목을 새로 받을 시장: 처음 / 마감 뒤 최종 갱신 전 / 장중 50분 경과."""
+    due = set()
+    for m, (tz, open_min, final_min) in CATALOG_SESSIONS.items():
+        last = _parse_iso((refreshed or {}).get(m))
+        if force or last is None or last < _last_final_mark(now_utc, tz, final_min):
+            due.add(m)
+            continue
+        local = now_utc.astimezone(tz)
+        t = local.hour * 60 + local.minute
+        if (local.weekday() < 5 and open_min <= t <= final_min
+                and now_utc - last >= dt.timedelta(minutes=CATALOG_REFRESH_MIN)):
+            due.add(m)
+    return due
+
+
+def _catalog_fetch(spec: dict, offline: bool):
+    """(일봉, 실제 종류, 오류). 미국은 종류(etf/stock)를 잘못 적었어도 반대쪽으로 한 번 더 시도."""
+    sym, market, kind = spec["sym"], spec["market"], spec["kind"]
+    try:
+        return fetch_daily(sym, offline=offline, market=market, kind=kind), kind, None
+    except Exception as exc:  # noqa: BLE001
+        err = str(exc)
+    if market == "US":
+        other = "stock" if kind == "etf" else "etf"
+        try:
+            return fetch_stockanalysis_daily(sym, offline=offline, kind=other), other, None
+        except Exception as exc:  # noqa: BLE001
+            err += " | " + str(exc)
+    return None, kind, err
+
+
+def _norm_name(s: str) -> str:
+    s = re.sub(r"\([0-9A-Z]{6}\)\s*$", "", str(s or ""))
+    return re.sub(r"[\s()·\-_.]", "", s).upper()
+
+
+def _cat_item(spec: dict, raw: dict, kind: str) -> dict:
+    item = build_series(dict(spec, kind=kind), raw)
+    pts = item["series"]
+    desc = spec["desc"]
+    real = (raw.get("meta") or {}).get("name")
+    if spec["market"] == "KR" and real:
+        desc = f"{real} ({spec['sym']})"     # 한국은 네이버의 정식 이름을 설명으로
+    out = {"s": spec["sym"], "n": spec["name"], "de": desc, "m": spec["market"], "k": kind}
+    if spec.get("alias"):
+        out["al"] = spec["alias"]
+    out["d"] = [p["d"] for p in pts]
+    out["c"] = [p["c"] for p in pts]
+    out["r"] = [p["r"] for p in pts]
+    return out
+
+
+def _cat_unpack(j: dict) -> dict:
+    """catalog.json → {코드: 항목(날짜 목록 포함)}"""
+    axis = j.get("axis") or {}
+    out = {}
+    for it in j.get("items") or []:
+        it = dict(it)
+        n = len(it.get("c") or [])
+        if not it.get("d"):
+            ax = axis.get(it.get("m")) or []
+            it["d"] = ax[len(ax) - n:] if n and len(ax) >= n else []
+        if it.get("s") and n and len(it["d"]) == n:
+            out[it["s"]] = it
+    return out
+
+
+def _cat_pack(items: list[dict]) -> tuple[dict, list[dict]]:
+    """시장마다 공통 날짜 축을 하나 두고, 그 축과 같은 종목은 날짜 목록을 생략해 파일을 작게."""
+    axis = {}
+    for m in ("US", "KR"):
+        cands = [it["d"] for it in items if it.get("m") == m and it.get("d")]
+        if cands:
+            axis[m] = max(cands, key=lambda d: (d[-1], len(d)))
+    packed = []
+    for it in items:
+        p = dict(it)
+        ax, d = axis.get(it.get("m")), it.get("d") or []
+        if ax and d and len(d) <= len(ax) and ax[len(ax) - len(d):] == d:
+            p.pop("d", None)
+        packed.append(p)
+    return axis, packed
+
+
+def build_catalog(main_raws: dict, offline: bool = False, force: bool = False,
+                  now_utc: dt.datetime | None = None) -> dict | None:
+    specs = load_catalog_specs()
+    if not specs:
+        return None
+    now_utc = now_utc or dt.datetime.now(dt.timezone.utc)
+    prev: dict = {}
+    try:
+        with open(CATALOG_JSON_PATH, "r", encoding="utf-8") as fh:
+            prev = json.load(fh) or {}
+    except Exception:  # noqa: BLE001 - 처음이거나 깨졌으면 새로 만듦
+        prev = {}
+    prev_items = _cat_unpack(prev) if prev else {}
+    prev_err = prev.get("errors") if isinstance(prev.get("errors"), dict) else {}
+    prev_missing = set(prev.get("missing") or [])
+    refreshed = dict(prev.get("refreshed") or {})
+    due = catalog_due_markets(refreshed, now_utc, force=force)
+    # 새로 받을 종목: 그 시장 차례인 종목 + 목록에 새로 추가된 종목(조회에 실패했던 종목은 그 시장 차례에만 다시 시도)
+    todo = [s for s in specs if s["market"] in due
+            or (s["sym"] not in prev_items and s["sym"] not in prev_missing)]
+    print(f"\n지인용 종목 목록: {len(specs)}개 · 이번에 새로 받을 시장 {sorted(due) or '없음'} · 조회 {len(todo)}개")
+
+    got: dict = {}
+    fail: dict = {}
+    need = []
+    for s in todo:   # 이번 실행에서 이미 받은 종목(두 화면과 겹치는 종목)은 다시 조회하지 않음
+        r = main_raws.get(s["sym"])
+        if r is not None:
+            got[s["sym"]] = (r, s["kind"])
+        else:
+            need.append(s)
+    us = [s for s in need if s["market"] == "US"]
+    kr = [s for s in need if s["market"] == "KR"]
+    mixed = []
+    for i in range(max(len(us), len(kr))):   # 미국·한국을 번갈아 → 한 조회처에 몰리지 않게
+        mixed += ([us[i]] if i < len(us) else []) + ([kr[i]] if i < len(kr) else [])
+    t0 = time.time()
+    if mixed:
+        with ThreadPoolExecutor(max_workers=CATALOG_WORKERS) as ex:
+            for spec, (raw, kind, err) in zip(mixed, ex.map(lambda s: _catalog_fetch(s, offline), mixed)):
+                if raw is not None:
+                    got[spec["sym"]] = (raw, kind)
+                    if kind != spec["kind"]:
+                        print(f"  ! {spec['sym']}: catalog.csv 종류 '{spec['kind']}' → 실제 '{kind}'로 받음 (목록 고치기 권장)")
+                else:
+                    fail[spec["sym"]] = err or "조회 실패"
+        print(f"  · 목록 조회 {len(mixed)}개 {time.time() - t0:.1f}초")
+
+    items, errors = [], {}
+    n_new = n_keep = n_stale = 0
+    for s in specs:
+        sym = s["sym"]
+        if sym in got:
+            raw, kind = got[sym]
+            try:
+                it = _cat_item(s, raw, kind)
+                real = (raw.get("meta") or {}).get("name")
+                if s["market"] == "KR" and real and _norm_name(real) != _norm_name(s["desc"]):
+                    print(f"  ? 이름 확인 {sym}: 목록 '{s['desc']}' / 네이버 '{real}'")
+                items.append(it)
+                n_new += 1
+                continue
+            except Exception as exc:  # noqa: BLE001
+                fail[sym] = str(exc)
+        old = prev_items.get(sym)
+        if old:
+            old = dict(old)
+            old["n"] = s["name"]
+            if s.get("alias"):
+                old["al"] = s["alias"]
+            else:
+                old.pop("al", None)
+            if sym in fail:
+                old["st"] = 1
+                n_stale += 1
+            else:
+                n_keep += 1
+            items.append(old)
+        if sym in fail:
+            errors[sym] = f"{s['name']}: {fail[sym][:160]}"
+            print(f"  ✗ 목록 {sym} {s['name']}: {fail[sym][:160]}", file=sys.stderr)
+        elif sym not in got and sym in prev_err:
+            errors[sym] = prev_err[sym]          # 이번에는 시도하지 않음 → 지난 오류 유지
+    fetched = bool(todo)
+    for m in due:
+        refreshed[m] = now_utc.isoformat(timespec="seconds")
+    have = {it["s"] for it in items}
+    missing = [s["sym"] for s in specs if s["sym"] not in have]
+    axis, packed = _cat_pack(items)
+    print(f"  ✓ 목록 종목: 새 값 {n_new} · 그대로 {n_keep} · 직전 값 {n_stale} · 빠짐 {len(missing)}"
+          + (f" ({', '.join(missing)})" if missing else ""))
+    return {
+        "schema": 1,
+        "generated_at_kst": (now_utc.astimezone(KST).strftime("%Y-%m-%d %H:%M:%S") if fetched
+                             else prev.get("generated_at_kst")),
+        "refreshed": refreshed,
+        "note": "지인용 '내 종목 담기' 목록 시세. 장중 약 1시간마다 + 장 마감 뒤 한 번 갱신. 개인 정보 없음.",
+        "count": len(packed),
+        "axis": axis,
+        "errors": errors,
+        "missing": missing,
+        "items": packed,
+    }
+
+
+def write_catalog(cat: dict, path: str = CATALOG_JSON_PATH) -> bool:
+    """한 종목당 한 줄 — 바뀐 종목만 눈에 보이게. 내용이 같으면 파일을 건드리지 않음."""
+    head = {k: v for k, v in cat.items() if k != "items"}
+    text = json.dumps(head, ensure_ascii=False, separators=(",", ":"))[:-1]
+    text += ',"items":[\n' + ",\n".join(json.dumps(it, ensure_ascii=False, separators=(",", ":"))
+                                        for it in cat["items"]) + "\n]}\n"
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            if fh.read() == text:
+                print("  · catalog.json 변경 없음")
+                return False
+    except OSError:
+        pass
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    print(f"  → 저장: {os.path.relpath(path, ROOT)} ({len(text.encode('utf-8')):,} bytes, {cat['count']}개)")
+    return True
 
 
 def _inject_one(path: str, blob: str) -> int:
@@ -961,10 +1248,18 @@ def main() -> int:
     ap.add_argument("--offline", action="store_true", help="캐시된 응답만 사용")
     ap.add_argument("--check", action="store_true", help="파일에 쓰지 않고 수치만 출력")
     ap.add_argument("--no-inject", action="store_true", help="data.json만 저장 (HTML 내장 스냅샷은 그대로)")
+    ap.add_argument("--catalog-force", action="store_true", help="지인용 종목 목록을 시간과 관계없이 지금 모두 다시 조회")
+    ap.add_argument("--no-catalog", action="store_true", help="지인용 종목 목록(catalog.json)은 건너뜀")
     args = ap.parse_args()
 
     print(f"데이터 수집 시작 ({'offline' if args.offline else 'live'})")
-    public, mine = build_payloads(offline=args.offline)
+    public, mine, raws = build_payloads(offline=args.offline)
+    cat = None
+    if not args.no_catalog:
+        try:
+            cat = build_catalog(raws, offline=args.offline, force=args.catalog_force)
+        except Exception as exc:  # noqa: BLE001 - 목록이 실패해도 두 화면은 그대로 갱신
+            print(f"  ✗ 지인용 종목 목록 실패: {exc}", file=sys.stderr)
 
     if not public["etfs"] and not mine["etfs"] and not public["vix"]:
         print("모든 지표 조회 실패 — 파일을 갱신하지 않습니다.", file=sys.stderr)
@@ -979,6 +1274,8 @@ def main() -> int:
     write_outputs(public, DATA_JSON_PATH, HTML_TARGETS, inject=not args.no_inject)
     if os.path.isdir(MY_DIR):
         write_outputs(mine, MY_DATA_JSON_PATH, [MY_INDEX_PATH], inject=not args.no_inject)
+    if cat:
+        write_catalog(cat)
     return 0
 
 
