@@ -50,13 +50,36 @@ ET = ZoneInfo("America/New_York")
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
 
-# (야후 심볼, 표시 이름, 한 줄 설명, 색상)
-ETF_SYMBOLS = [
-    ("QQQ",  "QQQ",  "나스닥100 (Invesco QQQ Trust)",             "#3b82f6"),
-    ("QLD",  "QLD",  "나스닥100 2배 (ProShares Ultra QQQ)",        "#8b5cf6"),
-    ("TQQQ", "TQQQ", "나스닥100 3배 (ProShares UltraPro QQQ)",     "#ec4899"),
-    ("SOXL", "SOXL", "반도체 3배 (Direxion Daily Semi Bull 3X)",    "#f59e0b"),
-    ("SOXX", "SOXX", "반도체 (iShares Semiconductor ETF)",         "#10b981"),
+# 화면에 보여 줄 종목
+#   group : market(시장 기준) / us(내 미국 종목) / kr(내 한국 종목)
+#   market: US(달러, stockanalysis·나스닥) / KR(원화, 네이버 금융)
+#   kind  : etf / stock  (미국은 조회 주소가 달라서 구분)
+#   ※ 보유 수량·평단은 여기 넣지 않습니다. 휴대폰 앱에서 입력하면 그 휴대폰에만 저장됩니다.
+SYMBOLS = [
+    # ---- 시장 기준 ----
+    dict(sym="QQQ",  name="QQQ",  desc="나스닥100 (Invesco QQQ Trust)",            market="US", kind="etf",   group="market", account="",        color="#3b82f6"),
+    dict(sym="TQQQ", name="TQQQ", desc="나스닥100 3배 (ProShares UltraPro QQQ)",    market="US", kind="etf",   group="market", account="",        color="#ec4899"),
+    dict(sym="SOXX", name="SOXX", desc="반도체 (iShares Semiconductor ETF)",        market="US", kind="etf",   group="market", account="",        color="#10b981"),
+    # ---- 내 미국 종목 ----
+    dict(sym="SOXL", name="SOXL", desc="반도체 3배 (Direxion Daily Semi Bull 3X)",  market="US", kind="etf",   group="us", account="삼성·토스",     color="#f59e0b"),
+    dict(sym="LAES", name="LAES", desc="실SQ(SEALSQ) — 보안반도체·양자내성암호",     market="US", kind="stock", group="us", account="삼성",          color="#06b6d4"),
+    dict(sym="TSLL", name="TSLL", desc="테슬라 2배 (Direxion Daily TSLA Bull 2X)",  market="US", kind="etf",   group="us", account="해외계좌",      color="#ef4444"),
+    dict(sym="IONQ", name="IONQ", desc="아이온큐 — 양자컴퓨터",                      market="US", kind="stock", group="us", account="토스 모으기",   color="#a855f7"),
+    dict(sym="GEV",  name="GEV",  desc="GE 버노바 — 전력·가스터빈",                  market="US", kind="stock", group="us", account="토스 모으기",   color="#14b8a6"),
+    dict(sym="GRID", name="GRID", desc="전력망 인프라 ETF (First Trust)",           market="US", kind="etf",   group="us", account="토스 모으기",   color="#84cc16"),
+    dict(sym="QQQM", name="QQQM", desc="나스닥100 (Invesco QQQM)",                  market="US", kind="etf",   group="us", account="토스 모으기",   color="#60a5fa"),
+    dict(sym="SGOV", name="SGOV", desc="미국 초단기국채 0~3개월 (iShares)",          market="US", kind="etf",   group="us", account="토스 모으기",   color="#94a3b8"),
+    dict(sym="SPYI", name="SPYI", desc="S&P500 월배당 커버드콜 (NEOS)",              market="US", kind="etf",   group="us", account="토스 모으기",   color="#fb923c"),
+    dict(sym="JEPQ", name="JEPQ", desc="나스닥 월배당 커버드콜 (JPMorgan)",          market="US", kind="etf",   group="us", account="토스 모으기",   color="#0ea5e9"),
+    dict(sym="KNG",  name="KNG",  desc="배당귀족 커버드콜 (FT Vest)",                market="US", kind="etf",   group="us", account="토스 모으기",   color="#e879f9"),
+    # ---- 내 한국 종목 (종목코드) ----
+    dict(sym="005380", name="현대차",          desc="현대자동차 (005380)",                                market="KR", kind="stock", group="kr", account="종합계좌", color="#2563eb"),
+    dict(sym="454910", name="두산로보틱스",     desc="두산로보틱스 (454910)",                              market="KR", kind="stock", group="kr", account="종합계좌", color="#db2777"),
+    dict(sym="480040", name="ACE 미국반도체CC", desc="ACE 미국반도체데일리타겟커버드콜(합성) (480040)",     market="KR", kind="etf",   group="kr", account="ISA",      color="#f59e0b"),
+    dict(sym="490590", name="RISE 미국AI CC",   desc="RISE 미국AI밸류체인데일리고정커버드콜 (490590)",       market="KR", kind="etf",   group="kr", account="ISA",      color="#8b5cf6"),
+    dict(sym="472150", name="TIGER 배당CC",     desc="TIGER 배당커버드콜액티브 (472150)",                    market="KR", kind="etf",   group="kr", account="연금저축", color="#22c55e"),
+    dict(sym="0177R0", name="TIGER 반도체CC",   desc="TIGER 반도체TOP10커버드콜액티브 (0177R0)",            market="KR", kind="etf",   group="kr", account="연금저축", color="#f97316"),
+    dict(sym="486290", name="TIGER 나스닥CC",   desc="TIGER 미국나스닥100타겟데일리커버드콜 (486290)",      market="KR", kind="etf",   group="kr", account="연금저축", color="#38bdf8"),
 ]
 VIX_SYMBOL = "^VIX"
 RSI_PERIOD = 14
@@ -118,11 +141,15 @@ def write_cache(name: str, text: str) -> None:
 # ----------------------------------------------------------------------------
 # Yahoo Finance 일봉
 # ----------------------------------------------------------------------------
+_YAHOO_BLOCKED = False   # 한 번 429(요청 과다)를 받으면 이번 실행에서는 야후를 건너뜀
+
+
 def fetch_yahoo_daily(symbol: str, rng: str = "6mo", offline: bool = False) -> dict:
     """{'symbol','meta','dates':[date iso],'closes':[float],'volumes':[...]}"""
+    global _YAHOO_BLOCKED
     fname = "yahoo_" + re.sub(r"[^A-Za-z0-9]+", "_", symbol) + f".json"
     raw = None
-    if not offline:
+    if not offline and not _YAHOO_BLOCKED:
         quoted = urllib.parse.quote(symbol)
         for host in ("query1", "query2"):
             url = (f"https://{host}.finance.yahoo.com/v8/finance/chart/{quoted}"
@@ -134,6 +161,10 @@ def fetch_yahoo_daily(symbol: str, rng: str = "6mo", offline: bool = False) -> d
                 break
             except RuntimeError as exc:
                 print(f"  ! {symbol} {host} 실패: {exc}", file=sys.stderr)
+                if "429" in str(exc):
+                    _YAHOO_BLOCKED = True
+                    print("  · 야후가 요청을 막아 이번 실행에서는 대체 출처만 씁니다", file=sys.stderr)
+                    break
     if raw is None:
         raw = read_cache(fname)
         if raw is None:
@@ -182,12 +213,14 @@ def fetch_yahoo_daily(symbol: str, rng: str = "6mo", offline: bool = False) -> d
 # ----------------------------------------------------------------------------
 # 대체 공개 출처 (야후가 429/차단일 때)
 # ----------------------------------------------------------------------------
-def fetch_stockanalysis_daily(symbol: str, rng: str = "6M", offline: bool = False) -> dict:
-    """stockanalysis.com 공개 JSON (ETF 일봉). 응답은 최신순 정렬."""
-    fname = "sa_" + re.sub(r"[^A-Za-z0-9]+", "_", symbol) + ".json"
+def fetch_stockanalysis_daily(symbol: str, rng: str = "6M", offline: bool = False,
+                              kind: str = "etf") -> dict:
+    """stockanalysis.com 공개 JSON (ETF는 /e/, 개별주는 /s/ 일봉). 응답은 최신순 정렬."""
+    path = "s" if kind == "stock" else "e"
+    fname = f"sa_{path}_" + re.sub(r"[^A-Za-z0-9]+", "_", symbol) + ".json"
     raw = None
     if not offline:
-        url = (f"https://stockanalysis.com/api/symbol/e/{urllib.parse.quote(symbol)}"
+        url = (f"https://stockanalysis.com/api/symbol/{path}/{urllib.parse.quote(symbol)}"
                f"/history?range={rng}&period=Daily")
         try:
             raw = http_get(url, headers={"Referer": "https://stockanalysis.com/"},
@@ -275,9 +308,108 @@ def fetch_cboe_vix(offline: bool = False) -> dict:
     }
 
 
-def fetch_daily(symbol: str, offline: bool = False) -> dict:
+def fetch_naver_daily(code: str, count: int = 150, offline: bool = False) -> dict:
+    """네이버 금융 차트 일봉 (한국 주식·ETF). 응답: <item data="YYYYMMDD|시가|고가|저가|종가|거래량" />
+    장중에는 마지막 줄이 오늘 현재가입니다."""
+    fname = "naver_" + re.sub(r"[^A-Za-z0-9]+", "_", code) + ".xml"
+    raw = None
+    if not offline:
+        url = (f"https://fchart.stock.naver.com/sise.nhn?symbol={urllib.parse.quote(code)}"
+               f"&timeframe=day&count={count}&requestType=0")
+        try:
+            raw = http_get(url, headers={"Referer": "https://finance.naver.com/", "Accept": "*/*"},
+                           retries=2, timeout=20)
+            write_cache(fname, raw)
+        except RuntimeError as exc:
+            print(f"  ! {code} 네이버 실패: {exc}", file=sys.stderr)
+    if raw is None:
+        raw = read_cache(fname)
+        if raw is None:
+            raise RuntimeError(f"{code}: 네이버 조회 실패, 캐시 없음")
+        print(f"  · {code}: 네이버 캐시 사용", file=sys.stderr)
+
+    rows = re.findall(r'data="(\d{8})\|([^|"]*)\|([^|"]*)\|([^|"]*)\|([^|"]*)\|([^"]*)"', raw)
+    dates, cvals, vvals = [], [], []
+    for d8, _o, _h, _l, c, v in rows:
+        try:
+            close = float(c)
+        except ValueError:
+            continue
+        if close <= 0:
+            continue
+        dates.append(f"{d8[:4]}-{d8[4:6]}-{d8[6:]}")
+        cvals.append(close)
+        try:
+            vvals.append(int(float(v or 0)))
+        except ValueError:
+            vvals.append(0)
+    if len(cvals) < 20:
+        raise RuntimeError(f"{code}: 네이버 일봉 부족({len(cvals)}개)")
+    return {
+        "symbol": code,
+        "meta": {"currency": "KRW", "exchange": "KRX",
+                 "regularMarketPrice": cvals[-1], "previousClose": cvals[-2],
+                 "regularMarketTime": None, "marketState": None},
+        "dates": dates, "closes": cvals, "volumes": vvals,
+        "source": "네이버 금융 (fchart.stock.naver.com)",
+    }
+
+
+def fetch_usdkrw(offline: bool = False) -> dict | None:
+    """원/달러 환율(참고용). 네이버 → Frankfurter(유럽중앙은행 고시) → open.er-api 순서."""
+    if offline:
+        raw = read_cache("fx_usdkrw.json")
+        return json.loads(raw) if raw else None
+    # 1) 네이버 차트 (서울 외환시장 기준) — 되면 가장 실제에 가까움
+    try:
+        raw = http_get("https://fchart.stock.naver.com/sise.nhn?symbol=FX_USDKRW&timeframe=day&count=5&requestType=0",
+                       headers={"Referer": "https://finance.naver.com/", "Accept": "*/*"}, retries=1, timeout=15)
+        rows = re.findall(r'data="(\d{8})\|([^|"]*)\|([^|"]*)\|([^|"]*)\|([^|"]*)\|', raw)
+        if rows:
+            d8, _o, _h, _l, c = rows[-1]
+            rate = float(c)
+            if 500 < rate < 3000:
+                out = {"usdkrw": round(rate, 2), "asof": f"{d8[:4]}-{d8[4:6]}-{d8[6:]}",
+                       "source": "네이버 금융 (서울 외환시장)"}
+                write_cache("fx_usdkrw.json", json.dumps(out))
+                return out
+    except Exception as exc:  # noqa: BLE001
+        print(f"  ! 환율 네이버 실패: {exc}", file=sys.stderr)
+    # 2) 유럽중앙은행 고시 환율 / 3) open.er-api
+    for url, label in (
+        ("https://api.frankfurter.dev/v1/latest?base=USD&symbols=KRW", "Frankfurter (유럽중앙은행 고시)"),
+        ("https://api.frankfurter.app/latest?from=USD&to=KRW", "Frankfurter (유럽중앙은행 고시)"),
+        ("https://open.er-api.com/v6/latest/USD", "open.er-api.com"),
+    ):
+        try:
+            j = json.loads(http_get(url, retries=1, timeout=15))
+            rate = float(j["rates"]["KRW"])
+            day = j.get("date")
+            if not day and j.get("time_last_update_unix"):
+                day = dt.datetime.fromtimestamp(int(j["time_last_update_unix"]), KST).date().isoformat()
+            out = {"usdkrw": round(rate, 2), "asof": day, "source": label}
+            write_cache("fx_usdkrw.json", json.dumps(out))
+            return out
+        except Exception as exc:  # noqa: BLE001
+            print(f"  ! 환율 {label} 실패: {exc}", file=sys.stderr)
+    return None
+
+
+def fetch_daily(symbol: str, offline: bool = False, market: str = "US", kind: str = "etf") -> dict:
     """야후 → 대체 출처 순서로 일봉 확보. 실패는 예외로 올린다."""
     errors = []
+    if market == "KR":
+        try:
+            return fetch_naver_daily(symbol, offline=offline)
+        except Exception as exc:  # noqa: BLE001
+            errors.append(str(exc))
+        try:
+            data = fetch_yahoo_daily(symbol + ".KS", offline=offline)
+            data["source"] = "Yahoo Finance"
+            return data
+        except Exception as exc:  # noqa: BLE001
+            errors.append(str(exc))
+        raise RuntimeError(" | ".join(errors))
     try:
         data = fetch_yahoo_daily(symbol, offline=offline)
         data["source"] = "Yahoo Finance"
@@ -291,7 +423,7 @@ def fetch_daily(symbol: str, offline: bool = False) -> dict:
             errors.append(str(exc))
     else:
         try:
-            return fetch_stockanalysis_daily(symbol, offline=offline)
+            return fetch_stockanalysis_daily(symbol, offline=offline, kind=kind)
         except Exception as exc:  # noqa: BLE001
             errors.append(str(exc))
     raise RuntimeError(" | ".join(errors))
@@ -307,15 +439,16 @@ def _money(s):
         return None
 
 
-def fetch_nasdaq_quote(symbol: str, offline: bool = False):
+def fetch_nasdaq_quote(symbol: str, offline: bool = False, kind: str = "etf"):
     """{'price','date','status','is_real_time'} 또는 None. 실패는 조용히 무시."""
     if symbol.startswith("^"):
         return None
     fname = "nasdaq_" + re.sub(r"[^A-Za-z0-9]+", "_", symbol) + ".json"
     raw = None
     if not offline:
+        assetclass = "stocks" if kind == "stock" else "etf"
         url = (f"https://api.nasdaq.com/api/quote/{urllib.parse.quote(symbol)}"
-               f"/info?assetclass=etf")
+               f"/info?assetclass={assetclass}")
         try:
             raw = http_get(url, headers={"Accept": "application/json",
                                          "Referer": "https://www.nasdaq.com/"},
@@ -346,9 +479,9 @@ def fetch_nasdaq_quote(symbol: str, offline: bool = False):
         return None
 
 
-def reconcile_last_bar(raw: dict, symbol: str, offline: bool = False) -> dict:
+def reconcile_last_bar(raw: dict, symbol: str, offline: bool = False, kind: str = "etf") -> dict:
     """장 마감(Closed) 상태이고 같은 날짜면 나스닥 공식 체결가로 마지막 종가를 보정."""
-    q = fetch_nasdaq_quote(symbol, offline=offline)
+    q = fetch_nasdaq_quote(symbol, offline=offline, kind=kind)
     raw["quote_check"] = None
     if not q or not raw.get("dates"):
         return raw
@@ -497,7 +630,15 @@ def rsi_state(rsi: float | None) -> tuple[str, str]:
     return "neutral", "중립"
 
 
-def build_series(sym: str, name: str, desc: str, color: str, raw: dict) -> dict:
+def _px(v: float, market: str):
+    """가격 반올림: 한국(원)은 정수, 미국(달러)은 소수 둘째 자리 (5달러 미만은 셋째 자리)."""
+    if market == "KR":
+        return int(round(v))
+    return round(v, 3 if abs(v) < 5 else 2)
+
+
+def build_series(spec: dict, raw: dict) -> dict:
+    market = spec.get("market", "US")
     dates, closes = raw["dates"], raw["closes"]
     rsis = rsi_wilder(closes)
     last = closes[-1]
@@ -514,7 +655,7 @@ def build_series(sym: str, name: str, desc: str, color: str, raw: dict) -> dict:
     for i in range(start_idx, len(closes)):
         points.append({
             "d": dates[i],
-            "c": round(closes[i], 2),
+            "c": _px(closes[i], market),
             "r": (round(rsis[i], 1) if rsis[i] is not None else None),
             "p": round((closes[i] / base - 1.0) * 100.0, 2) if base else 0.0,
         })
@@ -522,21 +663,27 @@ def build_series(sym: str, name: str, desc: str, color: str, raw: dict) -> dict:
     rsi_now = rsis[-1]
     code, label = rsi_state(rsi_now)
     return {
-        "symbol": sym,
-        "name": name,
-        "desc": desc,
-        "color": color,
-        "last": round(last, 2),
-        "prev_close": round(prev, 2),
+        "symbol": spec["sym"],
+        "name": spec.get("name", spec["sym"]),
+        "desc": spec.get("desc", ""),
+        "color": spec.get("color", "#4f8cff"),
+        "market": market,
+        "currency": "KRW" if market == "KR" else "USD",
+        "kind": spec.get("kind", "etf"),
+        "group": spec.get("group", "market"),
+        "account": spec.get("account", ""),
+        "asof": dates[-1],
+        "last": _px(last, market),
+        "prev_close": _px(prev, market),
         "change_pct": round(change_pct, 2),
         "ret3m": round(ret3m, 2),
         "ret3m_base_date": dates[start_idx],
-        "ret3m_base_close": round(base, 2),
+        "ret3m_base_close": _px(base, market),
         "rsi": (round(rsi_now, 1) if rsi_now is not None else None),
         "rsi_state": code,
         "rsi_label": label,
-        "high3m": round(max(window_closes), 2),
-        "low3m": round(min(window_closes), 2),
+        "high3m": _px(max(window_closes), market),
+        "low3m": _px(min(window_closes), market),
         "from_high3m_pct": round((last / max(window_closes) - 1.0) * 100.0, 2),
         "volume": raw["volumes"][-1] if raw.get("volumes") else None,
         "market_state": raw["meta"].get("marketState"),
@@ -553,28 +700,58 @@ def build_payload(offline: bool = False) -> dict:
     now_et = dt.datetime.now(ET)
     errors: list[str] = []
 
+    # 지난번 data.json — 이번에 어떤 종목 조회가 실패하면 직전 값을 대신 보여 주기 위해
+    prev_items: dict[str, dict] = {}
+    prev_fx = None
+    try:
+        with open(DATA_JSON_PATH, "r", encoding="utf-8") as fh:
+            old = json.load(fh)
+        prev_items = {e.get("symbol"): e for e in (old.get("etfs") or []) if e.get("symbol")}
+        prev_fx = old.get("fx")
+    except Exception:  # noqa: BLE001 - 첫 실행이거나 형식이 달라도 괜찮음
+        pass
+
     etfs = []
     sources_used: dict[str, str] = {}
-    for sym, name, desc, color in ETF_SYMBOLS:
+    for spec in SYMBOLS:
+        sym = spec["sym"]
         try:
-            raw = fetch_daily(sym, offline=offline)
-            raw = reconcile_last_bar(raw, sym, offline=offline)
+            raw = fetch_daily(sym, offline=offline, market=spec["market"], kind=spec["kind"])
+            if spec["market"] == "US":
+                raw = reconcile_last_bar(raw, sym, offline=offline, kind=spec["kind"])
             sources_used[sym] = raw.get("source", "?")
-            item = build_series(sym, name, desc, color, raw)
+            item = build_series(spec, raw)
             item["source"] = raw.get("source")
             item["quote_check"] = raw.get("quote_check")
             etfs.append(item)
-            print(f"  ✓ {sym}: {etfs[-1]['last']} ({etfs[-1]['change_pct']:+.2f}%) "
-                  f"RSI {etfs[-1]['rsi']} 3M {etfs[-1]['ret3m']:+.1f}% [{raw.get('source')}]")
+            print(f"  ✓ {sym} {spec['name']}: {item['last']} ({item['change_pct']:+.2f}%) "
+                  f"RSI {item['rsi']} 3M {item['ret3m']:+.1f}% [{raw.get('source')}]")
         except Exception as exc:  # noqa: BLE001
-            errors.append(f"{sym}: {exc}")
+            errors.append(f"{spec['name']}: {exc}")
             print(f"  ✗ {sym}: {exc}", file=sys.stderr)
+            old_item = prev_items.get(sym)
+            if old_item and old_item.get("series"):
+                # 직전 값으로 대신 표시 (화면에 '이전 값' 표시)
+                old_item = dict(old_item)
+                old_item.update({k: spec[k] for k in ("name", "desc", "color", "account", "group")})
+                old_item["stale"] = True
+                etfs.append(old_item)
+                print(f"  · {sym}: 직전 값으로 대신 표시", file=sys.stderr)
+
+    fx = fetch_usdkrw(offline=offline)
+    if fx:
+        print(f"  ✓ 환율: {fx['usdkrw']}원 ({fx.get('asof')}) [{fx.get('source')}]")
+    else:
+        errors.append("환율: 조회 실패")
+        if prev_fx:
+            fx = dict(prev_fx, stale=True)
 
     vix = None
     try:
         raw = fetch_daily(VIX_SYMBOL, offline=offline)
         sources_used["^VIX"] = raw.get("source", "?")
-        vix = build_series(VIX_SYMBOL, "VIX", "CBOE 변동성 지수", "#ef4444", raw)
+        vix = build_series(dict(sym=VIX_SYMBOL, name="VIX", desc="CBOE 변동성 지수", color="#ef4444",
+                                market="US", kind="index", group="vix"), raw)
         vix["symbol"] = "^VIX"
         vix["source"] = raw.get("source")
         print(f"  ✓ VIX: {vix['last']} ({vix['change_pct']:+.2f}%) RSI {vix['rsi']} [{raw.get('source')}]")
@@ -609,19 +786,23 @@ def build_payload(offline: bool = False) -> dict:
     if fg and fg.get("prev_close") is not None:
         fg["change1d"] = round(fg["score"] - fg["prev_close"], 1)
 
-    # 기준 거래일: ETF들의 마지막 일봉 날짜 중 최빈값(= 가장 흔한 최신일)
-    asof_candidates = [e["series"][-1]["d"] for e in etfs]
+    # 기준 거래일: 미국 종목·VIX의 마지막 일봉 날짜 중 가장 최근 / 한국은 따로
+    asof_candidates = [e["series"][-1]["d"] for e in etfs if e.get("market", "US") == "US"]
     if vix:
         asof_candidates.append(vix["series"][-1]["d"])
     data_asof = max(asof_candidates) if asof_candidates else None
+    kr_dates = [e["series"][-1]["d"] for e in etfs if e.get("market") == "KR"]
+    kr_asof = max(kr_dates) if kr_dates else None
 
     payload = {
-        "schema": 1,
+        "schema": 2,
         "generated_at_kst": now_kst.strftime("%Y-%m-%d %H:%M:%S"),
         "generated_at_et": now_et.strftime("%Y-%m-%d %H:%M:%S %Z"),
         "data_asof": data_asof,
+        "kr_asof": kr_asof,
         "rsi_period": RSI_PERIOD,
         "window_sessions": WINDOW_SESSIONS,
+        "fx": fx,
         "fear_greed": fg,
         "fear_greed_history": fg_hist,
         "vix": vix,
@@ -630,10 +811,12 @@ def build_payload(offline: bool = False) -> dict:
         "sources_used": sources_used,
         "sources": [
             "Yahoo Finance chart API (query1.finance.yahoo.com/v8/finance/chart) - 일봉 종가",
-            "stockanalysis.com 공개 JSON - 야후 차단 시 ETF 일봉 대체 출처",
+            "stockanalysis.com 공개 JSON - 야후 차단 시 미국 ETF·주식 일봉 대체 출처",
+            "네이버 금융 차트 (fchart.stock.naver.com) - 한국 주식·ETF 일봉",
             "CBOE 공식 VIX 일별 종가 (cdn.cboe.com) - 야후 차단 시 VIX 대체 출처",
             "Nasdaq 공식 마지막 체결가 (api.nasdaq.com) - 장 마감 후 마지막 봉 종가 검증",
             "CNN Fear & Greed (production.dataviz.cnn.io/index/fearandgreed/graphdata)",
+            "원/달러 환율 - 네이버 금융 또는 Frankfurter(유럽중앙은행 고시) (참고용)",
         ],
         "method": {
             "rsi": f"{RSI_PERIOD}일 RSI, Wilder 평활 방식(일봉 종가 기준)",
@@ -682,10 +865,18 @@ def print_summary(payload: dict) -> None:
     vix = payload.get("vix")
     if vix:
         print(f"VIX: {vix['last']} ({vix['change_pct']:+.2f}%) 3M {vix['ret3m']:+.1f}% RSI {vix['rsi']} ({vix['rsi_label']})")
-    print(f"{'종목':6}{'현재가':>10}{'전일%':>9}{'3M%':>9}{'RSI':>7}  상태")
+    fx = payload.get("fx")
+    if fx:
+        print(f"환율: {fx.get('usdkrw')}원 ({fx.get('asof')}) [{fx.get('source')}]")
+    if payload.get("kr_asof"):
+        print(f"한국 기준일: {payload['kr_asof']}")
+    print(f"{'종목':8}{'현재가':>12}{'전일%':>9}{'3M%':>9}{'RSI':>7}  상태")
     for e in payload.get("etfs", []):
-        print(f"{e['symbol']:6}{e['last']:>10.2f}{e['change_pct']:>9.2f}{e['ret3m']:>9.2f}"
-              f"{str(e['rsi']):>7}  {e['rsi_label']}")
+        last = e['last']
+        last_s = f"{last:,.0f}" if e.get('market') == 'KR' else f"{last:,.2f}"
+        stale = " (직전 값)" if e.get("stale") else ""
+        print(f"{e['symbol']:8}{last_s:>12}{e['change_pct']:>9.2f}{e['ret3m']:>9.2f}"
+              f"{str(e['rsi']):>7}  {e['rsi_label']} {e.get('name', '')}{stale}")
 
 
 def main() -> int:
