@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-11-30 18:21:21",
-  "generated_at_et": "2026-11-30 04:21:21 EST",
+  "generated_at_kst": "2026-11-30 23:20:57",
+  "generated_at_et": "2026-11-30 09:20:57 EST",
   "data_asof": "2026-11-27",
   "kr_asof": null,
   "rsi_period": 14,
@@ -382,18 +382,18 @@
     }
   ],
   "fear_greed": {
-    "score": 24.9,
-    "rating": "extreme fear",
-    "rating_ko": "극단적 공포",
+    "score": 28.8,
+    "rating": "fear",
+    "rating_ko": "공포",
     "asof": "2026-11-30",
     "prev_close": 24.9,
     "prev_week": 14.9,
     "prev_month": 26.3,
     "prev_year": 21.8,
     "base3m": 49.2,
-    "change3m": -24.3,
+    "change3m": -20.4,
     "base3m_date": "2026-08-30",
-    "change1d": 0.0
+    "change1d": 3.9
   },
   "fear_greed_history": [
     {
@@ -713,18 +713,18 @@
     },
     {
       "d": "2026-11-26",
-      "v": 24.9,
-      "r": "extreme fear"
+      "v": 28.9,
+      "r": "fear"
     },
     {
       "d": "2026-11-29",
-      "v": 24.9,
-      "r": "extreme fear"
+      "v": 28.8,
+      "r": "fear"
     },
     {
       "d": "2026-11-30",
-      "v": 24.9,
-      "r": "extreme fear"
+      "v": 28.8,
+      "r": "fear"
     }
   ],
   "vix": {
