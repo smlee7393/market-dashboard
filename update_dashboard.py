@@ -410,6 +410,27 @@ def fetch_usdkrw(offline: bool = False) -> dict | None:
     return None
 
 
+def fetch_usdkrw_history(offline: bool = False, days: int = 130) -> list[dict]:
+    """최근 몇 달 원/달러 환율(유럽중앙은행 고시, 거래일별) — 주식 모으기 자동 반영 계산용(참고)."""
+    if offline:
+        raw = read_cache("fx_usdkrw_hist.json")
+        return json.loads(raw) if raw else []
+    start = (dt.date.today() - dt.timedelta(days=days)).isoformat()
+    for url in (f"https://api.frankfurter.dev/v1/{start}..?base=USD&symbols=KRW",
+                f"https://api.frankfurter.app/{start}..?from=USD&to=KRW"):
+        try:
+            j = json.loads(http_get(url, retries=1, timeout=20))
+            rates = j.get("rates") or {}
+            out = [{"d": d, "v": round(float(v["KRW"]), 2)}
+                   for d, v in sorted(rates.items()) if isinstance(v, dict) and v.get("KRW")]
+            if len(out) >= 10:
+                write_cache("fx_usdkrw_hist.json", json.dumps(out))
+                return out
+        except Exception as exc:  # noqa: BLE001
+            print(f"  ! 환율 기록 실패({url.split('/')[2]}): {exc}", file=sys.stderr)
+    return []
+
+
 def fetch_daily(symbol: str, offline: bool = False, market: str = "US", kind: str = "etf") -> dict:
     """야후 → 대체 출처 순서로 일봉 확보. 실패는 예외로 올린다."""
     errors = []
@@ -814,12 +835,20 @@ def build_payloads(offline: bool = False) -> tuple[dict, dict]:
         if vix_source:
             used["^VIX"] = vix_source
         fx = None
+        fx_hist: list[dict] = []
         if with_fx:
             fx = FX_CACHE.get("fx")
             if fx is None:
                 errors.append("환율: 조회 실패")
                 if prev_fx:
                     fx = dict(prev_fx, stale=True)
+            fx_hist = FX_CACHE.get("hist") or []
+            if not fx_hist:   # 실패하면 지난번 기록을 그대로 씀
+                try:
+                    with open(prev_path, "r", encoding="utf-8") as fh:
+                        fx_hist = json.load(fh).get("fx_hist") or []
+                except Exception:  # noqa: BLE001
+                    fx_hist = []
         # 기준 거래일: 미국 종목·VIX의 마지막 일봉 날짜 중 가장 최근 / 한국은 따로
         us_dates = [e["series"][-1]["d"] for e in items if e.get("market", "US") == "US"]
         if vix:
@@ -834,6 +863,7 @@ def build_payloads(offline: bool = False) -> tuple[dict, dict]:
             "rsi_period": RSI_PERIOD,
             "window_sessions": WINDOW_SESSIONS,
             "fx": fx,
+            **({"fx_hist": fx_hist} if with_fx else {}),
             "fear_greed": fg,
             "fear_greed_history": fg_hist,
             "vix": vix,
@@ -861,6 +891,10 @@ def build_payloads(offline: bool = False) -> tuple[dict, dict]:
         FX_CACHE["fx"] = fx
         if fx:
             print(f"  ✓ 환율: {fx['usdkrw']}원 ({fx.get('asof')}) [{fx.get('source')}]")
+        FX_CACHE["hist"] = fetch_usdkrw_history(offline=offline)
+        if FX_CACHE["hist"]:
+            h = FX_CACHE["hist"]
+            print(f"  ✓ 환율 기록: {len(h)}일 ({h[0]['d']} ~ {h[-1]['d']})")
     public = make(PUBLIC_SYMBOLS, DATA_JSON_PATH, False, base_sources)
     mine = make(MY_SYMBOLS, MY_DATA_JSON_PATH, True, base_sources + [
         "네이버 금융 차트 (fchart.stock.naver.com) - 한국 주식·ETF 일봉",
