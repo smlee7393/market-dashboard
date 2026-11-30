@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-11-30 16:35:40",
-  "generated_at_et": "2026-11-30 02:35:40 EST",
+  "generated_at_kst": "2026-11-30 17:04:19",
+  "generated_at_et": "2026-11-30 03:04:19 EST",
   "data_asof": "2026-11-27",
   "kr_asof": "2026-11-30",
   "rsi_period": 14,
@@ -7017,19 +7017,19 @@
       "group": "kr",
       "account": "종합계좌",
       "asof": "2026-11-30",
-      "last": 281000,
+      "last": 280500,
       "prev_close": 270500,
-      "change_pct": 3.88,
-      "ret3m": -29.4,
+      "change_pct": 3.7,
+      "ret3m": -29.52,
       "ret3m_base_date": "2026-08-27",
       "ret3m_base_close": 398000,
-      "rsi": 50.9,
+      "rsi": 50.6,
       "rsi_state": "neutral",
       "rsi_label": "중립",
       "high3m": 403500,
       "low3m": 248500,
-      "from_high3m_pct": -30.36,
-      "volume": 693428,
+      "from_high3m_pct": -30.48,
+      "volume": 694735,
       "market_state": null,
       "series": [
         {
@@ -7412,9 +7412,9 @@
         },
         {
           "d": "2026-11-30",
-          "c": 281000,
-          "r": 50.9,
-          "p": -29.4
+          "c": 280500,
+          "r": 50.6,
+          "p": -29.52
         }
       ],
       "rsi_series_first": 42.4,
@@ -7444,7 +7444,7 @@
       "high3m": 75700,
       "low3m": 47250,
       "from_high3m_pct": -25.63,
-      "volume": 515741,
+      "volume": 518333,
       "market_state": null,
       "series": [
         {
