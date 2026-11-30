@@ -1,17 +1,18 @@
 /* 시장 대시보드 — 앱(PWA) 서비스워커
  *
- * - 화면(index.html)과 data.json : 인터넷 먼저 → 실패하면 마지막으로 저장한 것
+ * - 화면(index.html)·data.json·catalog.json(⭐ 내 종목 시세) : 인터넷 먼저 → 실패하면 마지막으로 저장한 것
  *   (그래서 앱을 열 때마다 최신 값이 우선이고, 인터넷이 끊겨도 빈 화면이 나오지 않음)
  * - 아이콘·manifest           : 저장본으로 바로 열고, 뒤에서 새로 받아 둠
  * - CNN·시세 프록시·차트 라이브러리 등 다른 사이트 요청은 건드리지 않음
  *
  * 이 파일을 고칠 때는 VERSION만 바꾸면 휴대폰의 앱이 새 버전으로 바뀝니다.
  */
-var VERSION = 'v2-2026-11-30';
+var VERSION = 'v3-2026-11-30';
 var CACHE = 'mkt-dash-' + VERSION;
 var SCOPE = self.registration.scope;          // 예: https://smlee7393.github.io/market-dashboard/
 var PAGE_KEY = SCOPE;                         // 화면 저장 위치
 var DATA_KEY = SCOPE + 'data.json';           // data.json 저장 위치(?t= 꼬리표 없이)
+var CAT_KEY = SCOPE + 'catalog.json';         // ⭐ 내 종목 목록 시세
 var PAGE_TIMEOUT_MS = 4000;                   // 인터넷이 너무 느리면 4초 뒤 저장본부터 보여 줌
 var PRECACHE = [
   './',
@@ -102,12 +103,13 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  // 2) data.json (?t= 꼬리표가 붙어 와도 하나로 저장)
-  if (clean === DATA_KEY) {
+  // 2) data.json · catalog.json (?t= 꼬리표가 붙어 와도 하나로 저장)
+  if (clean === DATA_KEY || clean === CAT_KEY) {
+    var key = clean;
     var dataP = fetch(req).then(function (res) {
-      return (res && res.ok) ? saveCopy(DATA_KEY, res).then(function () { return res; }) : res;
+      return (res && res.ok) ? saveCopy(key, res).then(function () { return res; }) : res;
     });
-    event.respondWith(networkFirst(dataP, DATA_KEY, 0, function () {
+    event.respondWith(networkFirst(dataP, key, 0, function () {
       return new Response('{"error":"offline"}', {
         status: 503, headers: { 'Content-Type': 'application/json; charset=utf-8' }
       });

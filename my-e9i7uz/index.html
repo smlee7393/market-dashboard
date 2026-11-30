@@ -910,7 +910,9 @@
     var info = '';
     if (x && x.add && x.add.n > 0) info = '기준 ' + dstr(l.s).slice(5) + ' 이후 ' + x.add.n + '일 자동 반영(+' + qtyStr(Math.round(x.add.q * 10000) / 10000) + '주)';
     else if (x && num(x.d) > 0 && x.s) info = '기준 ' + dstr(x.s).slice(5) + ' · 다음 거래일부터 자동 반영';
-    return '<div class="h-lotw"><div class="h-lot">' +
+    // 이 줄의 값이 '며칠 기준'인지 기억 (창을 연 사이 새 거래일 시세가 들어와도 모으기 하루치를 빠뜨리지 않게)
+    var asOf = l && num(l.d) > 0 ? ((e && e.series && e.series.length) ? latestDate(e) : l.s) : '';
+    return '<div class="h-lotw" data-s="' + esc(asOf || '') + '"><div class="h-lot">' +
       '<input class="h-a" type="text" maxlength="12" placeholder="계좌" value="' + esc(l && l.a !== undefined ? l.a : (e.account || '').split('·')[0]) + '">' +
       '<input class="h-q" type="text" inputmode="decimal" placeholder="수량" value="' + esc(x && num(x.q) > 0 ? roundQ(num(x.q)) : '') + '">' +
       '<input class="h-p" type="text" inputmode="decimal" placeholder="' + (kr ? '평단(원)' : '평단($)') + '" value="' + esc(x && num(x.p) > 0 ? roundP(num(x.p), kr) : '') + '">' +
@@ -950,7 +952,7 @@
         var a = String(w.querySelector('.h-a').value || '').trim();
         if (!(q > 0) && !(d > 0)) return;
         var lot = { a: a, q: q > 0 ? q : 0, p: p > 0 ? p : 0 };
-        if (d > 0) { lot.d = Math.round(d); lot.s = latestDate(e) || (old[i] && old[i].s) || null; }
+        if (d > 0) { lot.d = Math.round(d); lot.s = w.getAttribute('data-s') || latestDate(e) || (old[i] && old[i].s) || null; }
         arr.push(lot);
       });
       if (arr.length) lots[sym] = arr;
