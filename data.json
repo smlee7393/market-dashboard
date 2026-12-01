@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-02 05:56:33",
-  "generated_at_et": "2026-12-01 15:56:33 EST",
+  "generated_at_kst": "2026-12-02 07:32:51",
+  "generated_at_et": "2026-12-01 17:32:51 EST",
   "data_asof": "2026-12-01",
   "kr_asof": null,
   "rsi_period": 14,
@@ -386,7 +386,7 @@
     }
   ],
   "fear_greed": {
-    "score": 35.2,
+    "score": 35.0,
     "rating": "fear",
     "rating_ko": "공포",
     "asof": "2026-12-01",
@@ -395,9 +395,9 @@
     "prev_month": 26.3,
     "prev_year": 22.1,
     "base3m": 44.9,
-    "change3m": -9.7,
+    "change3m": -9.9,
     "base3m_date": "2026-08-31",
-    "change1d": 6.1
+    "change1d": 5.9
   },
   "fear_greed_history": [
     {
@@ -722,12 +722,12 @@
     },
     {
       "d": "2026-11-30",
-      "v": 35.2,
+      "v": 35.0,
       "r": "fear"
     },
     {
       "d": "2026-12-01",
-      "v": 35.2,
+      "v": 35.0,
       "r": "fear"
     }
   ],
@@ -1157,19 +1157,19 @@
       "group": "market",
       "account": "",
       "asof": "2026-12-01",
-      "last": 663.28,
+      "last": 670.01,
       "prev_close": 658.15,
-      "change_pct": 0.78,
-      "ret3m": -6.27,
+      "change_pct": 1.8,
+      "ret3m": -5.32,
       "ret3m_base_date": "2026-09-01",
       "ret3m_base_close": 707.64,
-      "rsi": 47.7,
+      "rsi": 49.6,
       "rsi_state": "neutral",
       "rsi_label": "중립",
       "high3m": 759.66,
       "low3m": 608.45,
-      "from_high3m_pct": -12.69,
-      "volume": 8331526,
+      "from_high3m_pct": -11.8,
+      "volume": 49453171,
       "market_state": null,
       "series": [
         {
@@ -1552,15 +1552,15 @@
         },
         {
           "d": "2026-12-01",
-          "c": 663.28,
-          "r": 47.7,
-          "p": -6.27
+          "c": 670.01,
+          "r": 49.6,
+          "p": -5.32
         }
       ],
       "rsi_series_first": 46.2,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Open",
+        "status": "After-Hours",
         "used": false
       }
     },
@@ -1575,19 +1575,19 @@
       "group": "market",
       "account": "",
       "asof": "2026-12-01",
-      "last": 75.84,
+      "last": 75.98,
       "prev_close": 73.35,
-      "change_pct": 3.39,
-      "ret3m": -13.74,
+      "change_pct": 3.59,
+      "ret3m": -13.58,
       "ret3m_base_date": "2026-09-01",
       "ret3m_base_close": 87.92,
-      "rsi": 47.8,
+      "rsi": 48.0,
       "rsi_state": "neutral",
       "rsi_label": "중립",
       "high3m": 100.77,
       "low3m": 63.52,
-      "from_high3m_pct": -24.74,
-      "volume": 4902588,
+      "from_high3m_pct": -24.6,
+      "volume": 5359206,
       "market_state": null,
       "series": [
         {
@@ -1970,15 +1970,15 @@
         },
         {
           "d": "2026-12-01",
-          "c": 75.84,
-          "r": 47.8,
-          "p": -13.74
+          "c": 75.98,
+          "r": 48.0,
+          "p": -13.58
         }
       ],
       "rsi_series_first": 45.2,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Open",
+        "status": "After-Hours",
         "used": false
       }
     },
@@ -1993,10 +1993,10 @@
       "group": "market",
       "account": "",
       "asof": "2026-12-01",
-      "last": 53.12,
+      "last": 53.13,
       "prev_close": 50.37,
-      "change_pct": 5.45,
-      "ret3m": -23.19,
+      "change_pct": 5.48,
+      "ret3m": -23.17,
       "ret3m_base_date": "2026-09-01",
       "ret3m_base_close": 69.15,
       "rsi": 46.4,
@@ -2004,8 +2004,8 @@
       "rsi_label": "중립",
       "high3m": 84.25,
       "low3m": 41.2,
-      "from_high3m_pct": -36.96,
-      "volume": 90052487,
+      "from_high3m_pct": -36.94,
+      "volume": 94233649,
       "market_state": null,
       "series": [
         {
@@ -2388,15 +2388,15 @@
         },
         {
           "d": "2026-12-01",
-          "c": 53.12,
+          "c": 53.13,
           "r": 46.4,
-          "p": -23.19
+          "p": -23.17
         }
       ],
       "rsi_series_first": 44.5,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Open",
+        "status": "After-Hours",
         "used": false
       }
     },
@@ -2411,10 +2411,10 @@
       "group": "market",
       "account": "",
       "asof": "2026-12-01",
-      "last": 45.64,
+      "last": 45.67,
       "prev_close": 39.6,
-      "change_pct": 15.25,
-      "ret3m": -56.91,
+      "change_pct": 15.33,
+      "ret3m": -56.88,
       "ret3m_base_date": "2026-09-01",
       "ret3m_base_close": 105.91,
       "rsi": 41.9,
@@ -2422,8 +2422,8 @@
       "rsi_label": "중립",
       "high3m": 164.27,
       "low3m": 30.88,
-      "from_high3m_pct": -72.22,
-      "volume": 246634112,
+      "from_high3m_pct": -72.2,
+      "volume": 261564131,
       "market_state": null,
       "series": [
         {
@@ -2806,15 +2806,15 @@
         },
         {
           "d": "2026-12-01",
-          "c": 45.64,
+          "c": 45.67,
           "r": 41.9,
-          "p": -56.91
+          "p": -56.88
         }
       ],
       "rsi_series_first": 38.9,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Open",
+        "status": "After-Hours",
         "used": false
       }
     },
@@ -2829,10 +2829,10 @@
       "group": "market",
       "account": "",
       "asof": "2026-12-01",
-      "last": 144.84,
+      "last": 144.86,
       "prev_close": 137.91,
-      "change_pct": 5.03,
-      "ret3m": -13.15,
+      "change_pct": 5.04,
+      "ret3m": -13.14,
       "ret3m_base_date": "2026-09-01",
       "ret3m_base_close": 166.77,
       "rsi": 48.8,
@@ -2840,8 +2840,8 @@
       "rsi_label": "중립",
       "high3m": 196.5,
       "low3m": 123.4,
-      "from_high3m_pct": -26.29,
-      "volume": 36515025,
+      "from_high3m_pct": -26.28,
+      "volume": 40785001,
       "market_state": null,
       "series": [
         {
@@ -3224,15 +3224,15 @@
         },
         {
           "d": "2026-12-01",
-          "c": 144.84,
+          "c": 144.86,
           "r": 48.8,
-          "p": -13.15
+          "p": -13.14
         }
       ],
       "rsi_series_first": 41.0,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Open",
+        "status": "After-Hours",
         "used": false
       }
     }
