@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-01 07:49:20",
-  "generated_at_et": "2026-11-30 17:49:20 EST",
+  "generated_at_kst": "2026-12-01 10:28:47",
+  "generated_at_et": "2026-11-30 20:28:47 EST",
   "data_asof": "2026-11-30",
   "kr_asof": null,
   "rsi_period": 14,
@@ -12,10 +12,6 @@
     "source": "Frankfurter (유럽중앙은행 고시)"
   },
   "fx_hist": [
-    {
-      "d": "2026-07-23",
-      "v": 1472.72
-    },
     {
       "d": "2026-07-24",
       "v": 1461.0
@@ -1169,7 +1165,7 @@
       "high3m": 759.66,
       "low3m": 608.45,
       "from_high3m_pct": -13.36,
-      "volume": 49667639,
+      "volume": 50143104,
       "market_state": null,
       "series": [
         {
@@ -1587,7 +1583,7 @@
       "high3m": 100.77,
       "low3m": 63.52,
       "from_high3m_pct": -27.21,
-      "volume": 5897020,
+      "volume": 5956617,
       "market_state": null,
       "series": [
         {
@@ -2005,7 +2001,7 @@
       "high3m": 84.25,
       "low3m": 41.2,
       "from_high3m_pct": -40.21,
-      "volume": 97435657,
+      "volume": 99708156,
       "market_state": null,
       "series": [
         {
@@ -2423,7 +2419,7 @@
       "high3m": 164.27,
       "low3m": 30.88,
       "from_high3m_pct": -75.89,
-      "volume": 258800073,
+      "volume": 264369332,
       "market_state": null,
       "series": [
         {
@@ -2841,7 +2837,7 @@
       "high3m": 196.5,
       "low3m": 123.4,
       "from_high3m_pct": -29.82,
-      "volume": 34668295,
+      "volume": 34746330,
       "market_state": null,
       "series": [
         {
