@@ -1,14 +1,14 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-02 18:31:52",
-  "generated_at_et": "2026-12-02 04:31:52 EST",
+  "generated_at_kst": "2026-12-03 00:08:39",
+  "generated_at_et": "2026-12-02 10:08:39 EST",
   "data_asof": "2026-12-01",
   "kr_asof": "2026-12-02",
   "rsi_period": 14,
   "window_sessions": 64,
   "fx": {
-    "usdkrw": 1327.45,
-    "asof": "2026-12-01",
+    "usdkrw": 1327.39,
+    "asof": "2026-12-02",
     "source": "Frankfurter (유럽중앙은행 고시)"
   },
   "fx_hist": [
@@ -383,10 +383,14 @@
     {
       "d": "2026-12-01",
       "v": 1327.45
+    },
+    {
+      "d": "2026-12-02",
+      "v": 1327.39
     }
   ],
   "fear_greed": {
-    "score": 30.8,
+    "score": 32.8,
     "rating": "fear",
     "rating_ko": "공포",
     "asof": "2026-12-02",
@@ -395,9 +399,9 @@
     "prev_month": 19.4,
     "prev_year": 23.3,
     "base3m": 46.1,
-    "change3m": -15.3,
+    "change3m": -13.3,
     "base3m_date": "2026-09-01",
-    "change1d": -4.2
+    "change1d": -2.2
   },
   "fear_greed_history": [
     {
@@ -717,17 +721,17 @@
     },
     {
       "d": "2026-11-30",
-      "v": 30.8,
+      "v": 32.5,
       "r": "fear"
     },
     {
       "d": "2026-12-01",
-      "v": 30.8,
+      "v": 33.7,
       "r": "fear"
     },
     {
       "d": "2026-12-02",
-      "v": 30.8,
+      "v": 32.8,
       "r": "fear"
     }
   ],
@@ -1560,7 +1564,7 @@
       "rsi_series_first": 46.2,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Pre-Market",
+        "status": "Open",
         "used": false
       }
     },
@@ -1978,7 +1982,7 @@
       "rsi_series_first": 44.5,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Pre-Market",
+        "status": "Open",
         "used": false
       }
     },
@@ -2396,7 +2400,7 @@
       "rsi_series_first": 41.0,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Pre-Market",
+        "status": "Open",
         "used": false
       }
     },
@@ -2814,7 +2818,7 @@
       "rsi_series_first": 38.9,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Pre-Market",
+        "status": "Open",
         "used": false
       }
     },
@@ -3232,7 +3236,7 @@
       "rsi_series_first": 41.0,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Pre-Market",
+        "status": "Open",
         "used": false
       }
     },
@@ -3650,7 +3654,7 @@
       "rsi_series_first": 50.9,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Pre-Market",
+        "status": "Open",
         "used": false
       }
     },
@@ -4068,7 +4072,7 @@
       "rsi_series_first": 41.6,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Pre-Market",
+        "status": "Open",
         "used": false
       }
     },
@@ -4486,7 +4490,7 @@
       "rsi_series_first": 35.6,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Pre-Market",
+        "status": "Open",
         "used": false
       }
     },
@@ -4904,7 +4908,7 @@
       "rsi_series_first": 37.5,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Pre-Market",
+        "status": "Open",
         "used": false
       }
     },
@@ -5322,7 +5326,7 @@
       "rsi_series_first": 46.2,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Pre-Market",
+        "status": "Open",
         "used": false
       }
     },
@@ -5740,7 +5744,7 @@
       "rsi_series_first": 32.5,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Pre-Market",
+        "status": "Open",
         "used": false
       }
     },
@@ -6158,7 +6162,7 @@
       "rsi_series_first": 45.6,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Pre-Market",
+        "status": "Open",
         "used": false
       }
     },
@@ -6576,7 +6580,7 @@
       "rsi_series_first": 43.7,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Pre-Market",
+        "status": "Open",
         "used": false
       }
     },
@@ -6994,7 +6998,7 @@
       "rsi_series_first": 42.9,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Pre-Market",
+        "status": "Open",
         "used": false
       }
     },
@@ -7009,19 +7013,19 @@
       "group": "kr",
       "account": "종합계좌",
       "asof": "2026-12-02",
-      "last": 271000,
+      "last": 270500,
       "prev_close": 281000,
-      "change_pct": -3.56,
-      "ret3m": -32.84,
+      "change_pct": -3.74,
+      "ret3m": -32.96,
       "ret3m_base_date": "2026-08-31",
       "ret3m_base_close": 403500,
-      "rsi": 46.0,
+      "rsi": 45.8,
       "rsi_state": "neutral",
       "rsi_label": "중립",
       "high3m": 403500,
       "low3m": 248500,
-      "from_high3m_pct": -32.84,
-      "volume": 570140,
+      "from_high3m_pct": -32.96,
+      "volume": 577083,
       "market_state": null,
       "series": [
         {
@@ -7404,9 +7408,9 @@
         },
         {
           "d": "2026-12-02",
-          "c": 271000,
-          "r": 46.0,
-          "p": -32.84
+          "c": 270500,
+          "r": 45.8,
+          "p": -32.96
         }
       ],
       "rsi_series_first": 44.6,
@@ -7424,19 +7428,19 @@
       "group": "kr",
       "account": "종합계좌",
       "asof": "2026-12-02",
-      "last": 58200,
+      "last": 57300,
       "prev_close": 58900,
-      "change_pct": -1.19,
-      "ret3m": -18.03,
+      "change_pct": -2.72,
+      "ret3m": -19.3,
       "ret3m_base_date": "2026-08-31",
       "ret3m_base_close": 71000,
-      "rsi": 56.6,
+      "rsi": 55.0,
       "rsi_state": "neutral",
       "rsi_label": "중립",
       "high3m": 75700,
       "low3m": 47250,
-      "from_high3m_pct": -23.12,
-      "volume": 504825,
+      "from_high3m_pct": -24.31,
+      "volume": 524474,
       "market_state": null,
       "series": [
         {
@@ -7819,9 +7823,9 @@
         },
         {
           "d": "2026-12-02",
-          "c": 58200,
-          "r": 56.6,
-          "p": -18.03
+          "c": 57300,
+          "r": 55.0,
+          "p": -19.3
         }
       ],
       "rsi_series_first": 47.3,
