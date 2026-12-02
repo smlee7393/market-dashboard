@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-02 07:32:51",
-  "generated_at_et": "2026-12-01 17:32:51 EST",
+  "generated_at_kst": "2026-12-02 10:50:17",
+  "generated_at_et": "2026-12-01 20:50:17 EST",
   "data_asof": "2026-12-01",
   "kr_asof": null,
   "rsi_period": 14,
@@ -1169,7 +1169,7 @@
       "high3m": 759.66,
       "low3m": 608.45,
       "from_high3m_pct": -11.8,
-      "volume": 49453171,
+      "volume": 49833862,
       "market_state": null,
       "series": [
         {
@@ -1575,10 +1575,10 @@
       "group": "market",
       "account": "",
       "asof": "2026-12-01",
-      "last": 75.98,
+      "last": 76.02,
       "prev_close": 73.35,
-      "change_pct": 3.59,
-      "ret3m": -13.58,
+      "change_pct": 3.64,
+      "ret3m": -13.54,
       "ret3m_base_date": "2026-09-01",
       "ret3m_base_close": 87.92,
       "rsi": 48.0,
@@ -1586,8 +1586,8 @@
       "rsi_label": "중립",
       "high3m": 100.77,
       "low3m": 63.52,
-      "from_high3m_pct": -24.6,
-      "volume": 5359206,
+      "from_high3m_pct": -24.56,
+      "volume": 5432738,
       "market_state": null,
       "series": [
         {
@@ -1970,16 +1970,19 @@
         },
         {
           "d": "2026-12-01",
-          "c": 75.98,
+          "c": 76.02,
           "r": 48.0,
-          "p": -13.58
+          "p": -13.54
         }
       ],
       "rsi_series_first": 45.2,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "After-Hours",
-        "used": false
+        "status": "Closed",
+        "used": true,
+        "prev_close": 75.98,
+        "fixed": 76.02,
+        "source": "Nasdaq official last sale"
       }
     },
     {
@@ -2005,7 +2008,7 @@
       "high3m": 84.25,
       "low3m": 41.2,
       "from_high3m_pct": -36.94,
-      "volume": 94233649,
+      "volume": 95694265,
       "market_state": null,
       "series": [
         {
@@ -2423,7 +2426,7 @@
       "high3m": 164.27,
       "low3m": 30.88,
       "from_high3m_pct": -72.2,
-      "volume": 261564131,
+      "volume": 269633256,
       "market_state": null,
       "series": [
         {
@@ -2841,7 +2844,7 @@
       "high3m": 196.5,
       "low3m": 123.4,
       "from_high3m_pct": -26.28,
-      "volume": 40785001,
+      "volume": 39890453,
       "market_state": null,
       "series": [
         {
