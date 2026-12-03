@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-03 16:23:13",
-  "generated_at_et": "2026-12-03 02:23:13 EST",
+  "generated_at_kst": "2026-12-03 19:12:55",
+  "generated_at_et": "2026-12-03 05:12:55 EST",
   "data_asof": "2026-12-02",
   "kr_asof": null,
   "rsi_period": 14,
@@ -390,25 +390,20 @@
     }
   ],
   "fear_greed": {
-    "score": 32.4,
+    "score": 36.6,
     "rating": "fear",
     "rating_ko": "공포",
-    "asof": "2026-12-02",
+    "asof": "2026-12-03",
     "prev_close": 32.4,
     "prev_week": 21.3,
     "prev_month": 23.5,
     "prev_year": 24.8,
-    "base3m": 46.1,
-    "change3m": -13.7,
-    "base3m_date": "2026-09-01",
-    "change1d": 0.0
+    "base3m": 47.5,
+    "change3m": -10.9,
+    "base3m_date": "2026-09-02",
+    "change1d": 4.2
   },
   "fear_greed_history": [
-    {
-      "d": "2026-09-01",
-      "v": 46.1,
-      "r": "neutral"
-    },
     {
       "d": "2026-09-02",
       "v": 47.5,
@@ -726,12 +721,17 @@
     },
     {
       "d": "2026-12-01",
-      "v": 32.4,
+      "v": 36.6,
       "r": "fear"
     },
     {
       "d": "2026-12-02",
-      "v": 32.4,
+      "v": 36.6,
+      "r": "fear"
+    },
+    {
+      "d": "2026-12-03",
+      "v": 36.6,
       "r": "fear"
     }
   ],
@@ -1564,7 +1564,7 @@
       "rsi_series_first": 47.2,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Closed",
+        "status": "Pre-Market",
         "used": false
       }
     },
@@ -1591,7 +1591,7 @@
       "high3m": 100.77,
       "low3m": 63.52,
       "from_high3m_pct": -25.46,
-      "volume": 4890013,
+      "volume": 4975010,
       "market_state": null,
       "series": [
         {
@@ -1982,7 +1982,7 @@
       "rsi_series_first": 46.2,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Closed",
+        "status": "Pre-Market",
         "used": false
       }
     },
@@ -2009,7 +2009,7 @@
       "high3m": 84.25,
       "low3m": 41.2,
       "from_high3m_pct": -37.96,
-      "volume": 76695803,
+      "volume": 78036178,
       "market_state": null,
       "series": [
         {
@@ -2400,7 +2400,7 @@
       "rsi_series_first": 45.5,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Closed",
+        "status": "Pre-Market",
         "used": false
       }
     },
@@ -2427,7 +2427,7 @@
       "high3m": 164.27,
       "low3m": 30.88,
       "from_high3m_pct": -74.37,
-      "volume": 240053598,
+      "volume": 247044297,
       "market_state": null,
       "series": [
         {
@@ -2818,7 +2818,7 @@
       "rsi_series_first": 38.7,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Closed",
+        "status": "Pre-Market",
         "used": false
       }
     },
@@ -3236,7 +3236,7 @@
       "rsi_series_first": 41.2,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Closed",
+        "status": "Pre-Market",
         "used": false
       }
     }
