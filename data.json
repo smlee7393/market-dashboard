@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-03 07:58:13",
-  "generated_at_et": "2026-12-02 17:58:13 EST",
+  "generated_at_kst": "2026-12-03 11:08:30",
+  "generated_at_et": "2026-12-02 21:08:30 EST",
   "data_asof": "2026-12-02",
   "kr_asof": null,
   "rsi_period": 14,
@@ -1173,7 +1173,7 @@
       "high3m": 759.66,
       "low3m": 608.45,
       "from_high3m_pct": -12.29,
-      "volume": 37448036,
+      "volume": 38014339,
       "market_state": null,
       "series": [
         {
@@ -1564,7 +1564,7 @@
       "rsi_series_first": 47.2,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "After-Hours",
+        "status": "Closed",
         "used": false
       }
     },
@@ -1591,7 +1591,7 @@
       "high3m": 100.77,
       "low3m": 63.52,
       "from_high3m_pct": -25.46,
-      "volume": 4843437,
+      "volume": 4780694,
       "market_state": null,
       "series": [
         {
@@ -1982,7 +1982,7 @@
       "rsi_series_first": 46.2,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "After-Hours",
+        "status": "Closed",
         "used": false
       }
     },
@@ -2009,7 +2009,7 @@
       "high3m": 84.25,
       "low3m": 41.2,
       "from_high3m_pct": -37.96,
-      "volume": 75986548,
+      "volume": 75173753,
       "market_state": null,
       "series": [
         {
@@ -2400,7 +2400,7 @@
       "rsi_series_first": 45.5,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "After-Hours",
+        "status": "Closed",
         "used": false
       }
     },
@@ -2427,7 +2427,7 @@
       "high3m": 164.27,
       "low3m": 30.88,
       "from_high3m_pct": -74.37,
-      "volume": 236179703,
+      "volume": 240053598,
       "market_state": null,
       "series": [
         {
@@ -2818,7 +2818,7 @@
       "rsi_series_first": 38.7,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "After-Hours",
+        "status": "Closed",
         "used": false
       }
     },
@@ -2845,7 +2845,7 @@
       "high3m": 196.5,
       "low3m": 123.4,
       "from_high3m_pct": -28.16,
-      "volume": 31993921,
+      "volume": 32057445,
       "market_state": null,
       "series": [
         {
@@ -3236,7 +3236,7 @@
       "rsi_series_first": 41.2,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "After-Hours",
+        "status": "Closed",
         "used": false
       }
     }
