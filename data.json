@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-04 08:05:54",
-  "generated_at_et": "2026-12-03 18:05:54 EST",
+  "generated_at_kst": "2026-12-04 11:06:32",
+  "generated_at_et": "2026-12-03 21:06:32 EST",
   "data_asof": "2026-12-03",
   "kr_asof": null,
   "rsi_period": 14,
@@ -12,10 +12,6 @@
     "source": "Frankfurter (유럽중앙은행 고시)"
   },
   "fx_hist": [
-    {
-      "d": "2026-07-24",
-      "v": 1461.0
-    },
     {
       "d": "2026-07-27",
       "v": 1470.11
@@ -1177,7 +1173,7 @@
       "high3m": 759.66,
       "low3m": 608.45,
       "from_high3m_pct": -11.52,
-      "volume": 39499243,
+      "volume": 37854929,
       "market_state": null,
       "series": [
         {
@@ -1568,7 +1564,7 @@
       "rsi_series_first": 52.4,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "After-Hours",
+        "status": "Closed",
         "used": false
       }
     },
@@ -1595,7 +1591,7 @@
       "high3m": 100.77,
       "low3m": 63.52,
       "from_high3m_pct": -24.13,
-      "volume": 5461266,
+      "volume": 5408794,
       "market_state": null,
       "series": [
         {
@@ -1986,7 +1982,7 @@
       "rsi_series_first": 51.4,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "After-Hours",
+        "status": "Closed",
         "used": false
       }
     },
@@ -2001,19 +1997,19 @@
       "group": "market",
       "account": "",
       "asof": "2026-12-03",
-      "last": 53.67,
+      "last": 53.64,
       "prev_close": 52.27,
-      "change_pct": 2.68,
-      "ret3m": -25.49,
+      "change_pct": 2.62,
+      "ret3m": -25.53,
       "ret3m_base_date": "2026-09-03",
       "ret3m_base_close": 72.03,
-      "rsi": 47.4,
+      "rsi": 47.3,
       "rsi_state": "neutral",
       "rsi_label": "중립",
       "high3m": 84.25,
       "low3m": 41.2,
-      "from_high3m_pct": -36.3,
-      "volume": 81191296,
+      "from_high3m_pct": -36.33,
+      "volume": 80380305,
       "market_state": null,
       "series": [
         {
@@ -2396,16 +2392,19 @@
         },
         {
           "d": "2026-12-03",
-          "c": 53.67,
-          "r": 47.4,
-          "p": -25.49
+          "c": 53.64,
+          "r": 47.3,
+          "p": -25.53
         }
       ],
       "rsi_series_first": 50.7,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "After-Hours",
-        "used": false
+        "status": "Closed",
+        "used": true,
+        "prev_close": 53.67,
+        "fixed": 53.64,
+        "source": "Nasdaq official last sale"
       }
     },
     {
@@ -2419,10 +2418,10 @@
       "group": "market",
       "account": "",
       "asof": "2026-12-03",
-      "last": 47.62,
+      "last": 47.69,
       "prev_close": 42.1,
-      "change_pct": 13.11,
-      "ret3m": -55.39,
+      "change_pct": 13.27,
+      "ret3m": -55.33,
       "ret3m_base_date": "2026-09-03",
       "ret3m_base_close": 106.74,
       "rsi": 43.9,
@@ -2430,8 +2429,8 @@
       "rsi_label": "중립",
       "high3m": 164.27,
       "low3m": 30.88,
-      "from_high3m_pct": -71.01,
-      "volume": 254256323,
+      "from_high3m_pct": -70.97,
+      "volume": 249547906,
       "market_state": null,
       "series": [
         {
@@ -2814,16 +2813,19 @@
         },
         {
           "d": "2026-12-03",
-          "c": 47.62,
+          "c": 47.69,
           "r": 43.9,
-          "p": -55.39
+          "p": -55.33
         }
       ],
       "rsi_series_first": 38.8,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "After-Hours",
-        "used": false
+        "status": "Closed",
+        "used": true,
+        "prev_close": 47.62,
+        "fixed": 47.685,
+        "source": "Nasdaq official last sale"
       }
     },
     {
@@ -2849,7 +2851,7 @@
       "high3m": 196.5,
       "low3m": 123.4,
       "from_high3m_pct": -25.04,
-      "volume": 35442112,
+      "volume": 34498331,
       "market_state": null,
       "series": [
         {
@@ -3240,7 +3242,7 @@
       "rsi_series_first": 41.5,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "After-Hours",
+        "status": "Closed",
         "used": false
       }
     }
