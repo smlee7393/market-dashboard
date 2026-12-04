@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-04 12:54:54",
-  "generated_at_et": "2026-12-03 22:54:54 EST",
+  "generated_at_kst": "2026-12-04 15:30:25",
+  "generated_at_et": "2026-12-04 01:30:25 EST",
   "data_asof": "2026-12-03",
   "kr_asof": null,
   "rsi_period": 14,
@@ -390,18 +390,18 @@
     }
   ],
   "fear_greed": {
-    "score": 47.2,
+    "score": 47.1,
     "rating": "neutral",
     "rating_ko": "중립",
     "asof": "2026-12-03",
-    "prev_close": 32.4,
-    "prev_week": 21.3,
-    "prev_month": 23.5,
-    "prev_year": 24.8,
+    "prev_close": 47.1,
+    "prev_week": 29.5,
+    "prev_month": 34.2,
+    "prev_year": 36.0,
     "base3m": 47.5,
-    "change3m": -0.3,
+    "change3m": -0.4,
     "base3m_date": "2026-09-02",
-    "change1d": 14.8
+    "change1d": 0.0
   },
   "fear_greed_history": [
     {
@@ -726,12 +726,12 @@
     },
     {
       "d": "2026-12-02",
-      "v": 47.2,
+      "v": 47.1,
       "r": "neutral"
     },
     {
       "d": "2026-12-03",
-      "v": 47.2,
+      "v": 47.1,
       "r": "neutral"
     }
   ],
@@ -1173,7 +1173,7 @@
       "high3m": 759.66,
       "low3m": 608.45,
       "from_high3m_pct": -11.52,
-      "volume": 39499243,
+      "volume": 39764914,
       "market_state": null,
       "series": [
         {
@@ -1591,7 +1591,7 @@
       "high3m": 100.77,
       "low3m": 63.52,
       "from_high3m_pct": -24.13,
-      "volume": 5461266,
+      "volume": 5503164,
       "market_state": null,
       "series": [
         {
@@ -2009,7 +2009,7 @@
       "high3m": 84.25,
       "low3m": 41.2,
       "from_high3m_pct": -36.33,
-      "volume": 81191296,
+      "volume": 81542989,
       "market_state": null,
       "series": [
         {
@@ -2430,7 +2430,7 @@
       "high3m": 164.27,
       "low3m": 30.88,
       "from_high3m_pct": -70.97,
-      "volume": 254256323,
+      "volume": 256455081,
       "market_state": null,
       "series": [
         {
@@ -2851,7 +2851,7 @@
       "high3m": 196.5,
       "low3m": 123.4,
       "from_high3m_pct": -25.04,
-      "volume": 35442112,
+      "volume": 35732165,
       "market_state": null,
       "series": [
         {
