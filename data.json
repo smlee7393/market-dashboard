@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-07 09:59:52",
-  "generated_at_et": "2026-12-06 19:59:52 EST",
+  "generated_at_kst": "2026-12-07 11:22:59",
+  "generated_at_et": "2026-12-06 21:22:59 EST",
   "data_asof": "2026-12-04",
   "kr_asof": null,
   "rsi_period": 14,
@@ -1556,7 +1556,7 @@
       "rsi_series_first": 53.2,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Closed",
+        "status": "Global Trading Session",
         "used": false
       }
     },
@@ -1974,7 +1974,7 @@
       "rsi_series_first": 52.1,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Closed",
+        "status": "Global Trading Session",
         "used": false
       }
     },
@@ -2392,7 +2392,7 @@
       "rsi_series_first": 51.5,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Closed",
+        "status": "Global Trading Session",
         "used": false
       }
     },
@@ -2810,7 +2810,7 @@
       "rsi_series_first": 45.1,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Closed",
+        "status": "Global Trading Session",
         "used": false
       }
     },
@@ -3228,7 +3228,7 @@
       "rsi_series_first": 48.7,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Closed",
+        "status": "Global Trading Session",
         "used": false
       }
     }
