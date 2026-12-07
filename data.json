@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-08 00:38:15",
-  "generated_at_et": "2026-12-07 10:38:15 EST",
+  "generated_at_kst": "2026-12-08 01:40:53",
+  "generated_at_et": "2026-12-07 11:40:53 EST",
   "data_asof": "2026-12-07",
   "kr_asof": null,
   "rsi_period": 14,
@@ -386,7 +386,7 @@
     }
   ],
   "fear_greed": {
-    "score": 33.4,
+    "score": 32.5,
     "rating": "fear",
     "rating_ko": "공포",
     "asof": "2026-12-07",
@@ -395,9 +395,9 @@
     "prev_month": 24.4,
     "prev_year": 38.1,
     "base3m": 39.1,
-    "change3m": -5.7,
+    "change3m": -6.6,
     "base3m_date": "2026-09-07",
-    "change1d": -6.4
+    "change1d": -7.3
   },
   "fear_greed_history": [
     {
@@ -722,12 +722,12 @@
     },
     {
       "d": "2026-12-06",
-      "v": 33.4,
+      "v": 32.4,
       "r": "fear"
     },
     {
       "d": "2026-12-07",
-      "v": 33.4,
+      "v": 32.5,
       "r": "fear"
     }
   ],
