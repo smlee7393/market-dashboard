@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-07 15:51:06",
-  "generated_at_et": "2026-12-07 01:51:06 EST",
+  "generated_at_kst": "2026-12-07 17:40:57",
+  "generated_at_et": "2026-12-07 03:40:57 EST",
   "data_asof": "2026-12-04",
   "kr_asof": "2026-12-07",
   "rsi_period": 14,
@@ -385,22 +385,17 @@
     "score": 39.8,
     "rating": "fear",
     "rating_ko": "공포",
-    "asof": "2026-12-04",
-    "prev_close": 47.1,
-    "prev_week": 29.5,
-    "prev_month": 34.2,
-    "prev_year": 36.0,
-    "base3m": 45.2,
-    "change3m": -5.4,
-    "base3m_date": "2026-09-03",
-    "change1d": -7.3
+    "asof": "2026-12-07",
+    "prev_close": 39.8,
+    "prev_week": 30.0,
+    "prev_month": 24.4,
+    "prev_year": 38.1,
+    "base3m": 39.1,
+    "change3m": 0.7,
+    "base3m_date": "2026-09-07",
+    "change1d": 0.0
   },
   "fear_greed_history": [
-    {
-      "d": "2026-09-03",
-      "v": 45.2,
-      "r": "neutral"
-    },
     {
       "d": "2026-09-07",
       "v": 39.1,
@@ -722,7 +717,12 @@
       "r": "fear"
     },
     {
-      "d": "2026-12-04",
+      "d": "2026-12-06",
+      "v": 39.8,
+      "r": "fear"
+    },
+    {
+      "d": "2026-12-07",
       "v": 39.8,
       "r": "fear"
     }
@@ -7017,7 +7017,7 @@
       "high3m": 393000,
       "low3m": 248500,
       "from_high3m_pct": -31.81,
-      "volume": 257095,
+      "volume": 258922,
       "market_state": null,
       "series": [
         {
@@ -7420,19 +7420,19 @@
       "group": "kr",
       "account": "종합계좌",
       "asof": "2026-12-07",
-      "last": 54900,
+      "last": 55500,
       "prev_close": 56500,
-      "change_pct": -2.83,
-      "ret3m": -17.07,
+      "change_pct": -1.77,
+      "ret3m": -16.16,
       "ret3m_base_date": "2026-09-03",
       "ret3m_base_close": 66200,
-      "rsi": 49.9,
+      "rsi": 50.7,
       "rsi_state": "neutral",
       "rsi_label": "중립",
       "high3m": 75700,
       "low3m": 47250,
-      "from_high3m_pct": -27.48,
-      "volume": 357378,
+      "from_high3m_pct": -26.68,
+      "volume": 363082,
       "market_state": null,
       "series": [
         {
@@ -7815,9 +7815,9 @@
         },
         {
           "d": "2026-12-07",
-          "c": 54900,
-          "r": 49.9,
-          "p": -17.07
+          "c": 55500,
+          "r": 50.7,
+          "p": -16.16
         }
       ],
       "rsi_series_first": 40.6,
