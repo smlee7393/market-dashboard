@@ -1,14 +1,14 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-09 23:44:54",
-  "generated_at_et": "2026-12-09 09:44:54 EST",
+  "generated_at_kst": "2026-12-10 01:23:11",
+  "generated_at_et": "2026-12-09 11:23:11 EST",
   "data_asof": "2026-12-09",
   "kr_asof": "2026-12-09",
   "rsi_period": 14,
   "window_sessions": 64,
   "fx": {
-    "usdkrw": 1318.96,
-    "asof": "2026-12-08",
+    "usdkrw": 1319.41,
+    "asof": "2026-12-09",
     "source": "Frankfurter (유럽중앙은행 고시)"
   },
   "fx_hist": [
@@ -383,10 +383,14 @@
     {
       "d": "2026-12-08",
       "v": 1318.96
+    },
+    {
+      "d": "2026-12-09",
+      "v": 1319.41
     }
   ],
   "fear_greed": {
-    "score": 29.2,
+    "score": 29.9,
     "rating": "fear",
     "rating_ko": "공포",
     "asof": "2026-12-09",
@@ -395,9 +399,9 @@
     "prev_month": 31.5,
     "prev_year": 40.9,
     "base3m": 38.2,
-    "change3m": -9.0,
+    "change3m": -8.3,
     "base3m_date": "2026-09-08",
-    "change1d": -1.5
+    "change1d": -0.8
   },
   "fear_greed_history": [
     {
@@ -727,12 +731,12 @@
     },
     {
       "d": "2026-12-08",
-      "v": 29.3,
+      "v": 29.8,
       "r": "fear"
     },
     {
       "d": "2026-12-09",
-      "v": 29.2,
+      "v": 29.9,
       "r": "fear"
     }
   ],
