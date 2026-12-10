@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-11 05:55:19",
-  "generated_at_et": "2026-12-10 15:55:19 EST",
+  "generated_at_kst": "2026-12-11 07:06:56",
+  "generated_at_et": "2026-12-10 17:06:56 EST",
   "data_asof": "2026-12-10",
   "kr_asof": null,
   "rsi_period": 14,
@@ -394,7 +394,7 @@
     }
   ],
   "fear_greed": {
-    "score": 24.9,
+    "score": 24.1,
     "rating": "extreme fear",
     "rating_ko": "극단적 공포",
     "asof": "2026-12-10",
@@ -403,9 +403,9 @@
     "prev_month": 37.4,
     "prev_year": 36.4,
     "base3m": 31.9,
-    "change3m": -7.0,
+    "change3m": -7.8,
     "base3m_date": "2026-09-09",
-    "change1d": -3.9
+    "change1d": -4.7
   },
   "fear_greed_history": [
     {
@@ -735,12 +735,12 @@
     },
     {
       "d": "2026-12-09",
-      "v": 24.8,
+      "v": 24.1,
       "r": "extreme fear"
     },
     {
       "d": "2026-12-10",
-      "v": 24.9,
+      "v": 24.1,
       "r": "extreme fear"
     }
   ],
@@ -1170,19 +1170,19 @@
       "group": "market",
       "account": "",
       "asof": "2026-12-10",
-      "last": 634.47,
+      "last": 636.57,
       "prev_close": 653.69,
-      "change_pct": -2.94,
-      "ret3m": -11.25,
+      "change_pct": -2.62,
+      "ret3m": -10.95,
       "ret3m_base_date": "2026-09-11",
       "ret3m_base_close": 714.88,
-      "rsi": 40.5,
+      "rsi": 41.1,
       "rsi_state": "neutral",
       "rsi_label": "중립",
       "high3m": 759.66,
       "low3m": 608.45,
-      "from_high3m_pct": -16.48,
-      "volume": 46761543,
+      "from_high3m_pct": -16.2,
+      "volume": 38307557,
       "market_state": null,
       "series": [
         {
@@ -1565,15 +1565,15 @@
         },
         {
           "d": "2026-12-10",
-          "c": 634.47,
-          "r": 40.5,
-          "p": -11.25
+          "c": 636.57,
+          "r": 41.1,
+          "p": -10.95
         }
       ],
       "rsi_series_first": 51.2,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "U.S. Trading Session",
+        "status": "Global Trading Session",
         "used": false
       }
     },
@@ -1588,19 +1588,19 @@
       "group": "market",
       "account": "",
       "asof": "2026-12-10",
-      "last": 67.61,
+      "last": 67.44,
       "prev_close": 72.19,
-      "change_pct": -6.34,
-      "ret3m": -24.5,
+      "change_pct": -6.58,
+      "ret3m": -24.69,
       "ret3m_base_date": "2026-09-11",
       "ret3m_base_close": 89.55,
-      "rsi": 39.0,
+      "rsi": 38.8,
       "rsi_state": "weak",
       "rsi_label": "약세",
       "high3m": 100.77,
       "low3m": 63.52,
-      "from_high3m_pct": -32.91,
-      "volume": 6664152,
+      "from_high3m_pct": -33.08,
+      "volume": 8359530,
       "market_state": null,
       "series": [
         {
@@ -1983,15 +1983,15 @@
         },
         {
           "d": "2026-12-10",
-          "c": 67.61,
-          "r": 39.0,
-          "p": -24.5
+          "c": 67.44,
+          "r": 38.8,
+          "p": -24.69
         }
       ],
       "rsi_series_first": 50.1,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "U.S. Trading Session",
+        "status": "Global Trading Session",
         "used": false
       }
     },
@@ -2006,19 +2006,19 @@
       "group": "market",
       "account": "",
       "asof": "2026-12-10",
-      "last": 44.47,
+      "last": 44.38,
       "prev_close": 49.12,
-      "change_pct": -9.47,
-      "ret3m": -37.35,
+      "change_pct": -9.65,
+      "ret3m": -37.48,
       "ret3m_base_date": "2026-09-11",
       "ret3m_base_close": 70.98,
-      "rsi": 38.1,
+      "rsi": 38.0,
       "rsi_state": "weak",
       "rsi_label": "약세",
       "high3m": 84.25,
       "low3m": 41.2,
-      "from_high3m_pct": -47.22,
-      "volume": 137162904,
+      "from_high3m_pct": -47.32,
+      "volume": 150876512,
       "market_state": null,
       "series": [
         {
@@ -2401,15 +2401,15 @@
         },
         {
           "d": "2026-12-10",
-          "c": 44.47,
-          "r": 38.1,
-          "p": -37.35
+          "c": 44.38,
+          "r": 38.0,
+          "p": -37.48
         }
       ],
       "rsi_series_first": 49.5,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "U.S. Trading Session",
+        "status": "Global Trading Session",
         "used": false
       }
     },
@@ -2424,19 +2424,19 @@
       "group": "market",
       "account": "",
       "asof": "2026-12-10",
-      "last": 31.56,
+      "last": 32.16,
       "prev_close": 36.05,
-      "change_pct": -12.45,
-      "ret3m": -74.09,
+      "change_pct": -10.79,
+      "ret3m": -73.6,
       "ret3m_base_date": "2026-09-11",
       "ret3m_base_close": 121.82,
-      "rsi": 37.5,
+      "rsi": 37.8,
       "rsi_state": "weak",
       "rsi_label": "약세",
       "high3m": 164.27,
       "low3m": 30.88,
-      "from_high3m_pct": -80.79,
-      "volume": 284978693,
+      "from_high3m_pct": -80.42,
+      "volume": 259040580,
       "market_state": null,
       "series": [
         {
@@ -2819,15 +2819,15 @@
         },
         {
           "d": "2026-12-10",
-          "c": 31.56,
-          "r": 37.5,
-          "p": -74.09
+          "c": 32.16,
+          "r": 37.8,
+          "p": -73.6
         }
       ],
       "rsi_series_first": 48.9,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "U.S. Trading Session",
+        "status": "Global Trading Session",
         "used": false
       }
     },
@@ -2842,19 +2842,19 @@
       "group": "market",
       "account": "",
       "asof": "2026-12-10",
-      "last": 129.36,
+      "last": 130.72,
       "prev_close": 135.55,
-      "change_pct": -4.57,
-      "ret3m": -26.37,
+      "change_pct": -3.56,
+      "ret3m": -25.6,
       "ret3m_base_date": "2026-09-11",
       "ret3m_base_close": 175.69,
-      "rsi": 41.4,
+      "rsi": 42.1,
       "rsi_state": "neutral",
       "rsi_label": "중립",
       "high3m": 196.5,
       "low3m": 123.4,
-      "from_high3m_pct": -34.17,
-      "volume": 37051870,
+      "from_high3m_pct": -33.48,
+      "volume": 30250774,
       "market_state": null,
       "series": [
         {
@@ -3237,15 +3237,15 @@
         },
         {
           "d": "2026-12-10",
-          "c": 129.36,
-          "r": 41.4,
-          "p": -26.37
+          "c": 130.72,
+          "r": 42.1,
+          "p": -25.6
         }
       ],
       "rsi_series_first": 51.7,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "U.S. Trading Session",
+        "status": "Global Trading Session",
         "used": false
       }
     }
