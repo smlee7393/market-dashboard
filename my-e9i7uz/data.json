@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-11 16:10:07",
-  "generated_at_et": "2026-12-11 02:10:07 EST",
+  "generated_at_kst": "2026-12-11 18:24:55",
+  "generated_at_et": "2026-12-11 04:24:55 EST",
   "data_asof": "2026-12-10",
   "kr_asof": "2026-12-11",
   "rsi_period": 14,
@@ -390,25 +390,20 @@
     }
   ],
   "fear_greed": {
-    "score": 24.1,
+    "score": 23.4,
     "rating": "extreme fear",
     "rating_ko": "극단적 공포",
-    "asof": "2026-12-10",
+    "asof": "2026-12-11",
     "prev_close": 24.1,
     "prev_week": 33.7,
     "prev_month": 35.9,
     "prev_year": 43.7,
-    "base3m": 31.9,
-    "change3m": -7.8,
-    "base3m_date": "2026-09-09",
-    "change1d": 0.0
+    "base3m": 33.1,
+    "change3m": -9.7,
+    "base3m_date": "2026-09-10",
+    "change1d": -0.7
   },
   "fear_greed_history": [
-    {
-      "d": "2026-09-09",
-      "v": 31.9,
-      "r": "fear"
-    },
     {
       "d": "2026-09-10",
       "v": 33.1,
@@ -731,12 +726,17 @@
     },
     {
       "d": "2026-12-09",
-      "v": 24.1,
+      "v": 23.4,
       "r": "extreme fear"
     },
     {
       "d": "2026-12-10",
-      "v": 24.1,
+      "v": 23.4,
+      "r": "extreme fear"
+    },
+    {
+      "d": "2026-12-11",
+      "v": 23.4,
       "r": "extreme fear"
     }
   ],
@@ -1178,7 +1178,7 @@
       "high3m": 759.66,
       "low3m": 608.45,
       "from_high3m_pct": -16.73,
-      "volume": 58104605,
+      "volume": 58733389,
       "market_state": null,
       "series": [
         {
@@ -1596,7 +1596,7 @@
       "high3m": 84.25,
       "low3m": 41.2,
       "from_high3m_pct": -47.32,
-      "volume": 154407961,
+      "volume": 156840726,
       "market_state": null,
       "series": [
         {
@@ -2432,7 +2432,7 @@
       "high3m": 164.27,
       "low3m": 30.56,
       "from_high3m_pct": -81.4,
-      "volume": 344263250,
+      "volume": 354604271,
       "market_state": null,
       "series": [
         {
@@ -2850,7 +2850,7 @@
       "high3m": 3.72,
       "low3m": 0.962,
       "from_high3m_pct": -8.87,
-      "volume": 64915679,
+      "volume": 65575936,
       "market_state": null,
       "series": [
         {
@@ -3268,7 +3268,7 @@
       "high3m": 11.93,
       "low3m": 7.84,
       "from_high3m_pct": -34.28,
-      "volume": 48495373,
+      "volume": 48853035,
       "market_state": null,
       "series": [
         {
@@ -4522,7 +4522,7 @@
       "high3m": 184.31,
       "low3m": 145.44,
       "from_high3m_pct": -17.4,
-      "volume": 609004,
+      "volume": 609184,
       "market_state": null,
       "series": [
         {
@@ -5358,7 +5358,7 @@
       "high3m": 100.73,
       "low3m": 100.4,
       "from_high3m_pct": -0.23,
-      "volume": 26675305,
+      "volume": 26918854,
       "market_state": null,
       "series": [
         {
@@ -5776,7 +5776,7 @@
       "high3m": 54.11,
       "low3m": 47.83,
       "from_high3m_pct": -9.39,
-      "volume": 3955569,
+      "volume": 3980260,
       "market_state": null,
       "series": [
         {
@@ -6194,7 +6194,7 @@
       "high3m": 61.27,
       "low3m": 50.84,
       "from_high3m_pct": -14.79,
-      "volume": 8415933,
+      "volume": 8497709,
       "market_state": null,
       "series": [
         {
@@ -6612,7 +6612,7 @@
       "high3m": 53.37,
       "low3m": 48.13,
       "from_high3m_pct": -3.92,
-      "volume": 303788,
+      "volume": 303791,
       "market_state": null,
       "series": [
         {
@@ -7030,7 +7030,7 @@
       "high3m": 389000,
       "low3m": 248500,
       "from_high3m_pct": -30.33,
-      "volume": 590425,
+      "volume": 595931,
       "market_state": null,
       "series": [
         {
@@ -7433,19 +7433,19 @@
       "group": "kr",
       "account": "종합계좌",
       "asof": "2026-12-11",
-      "last": 59100,
+      "last": 59300,
       "prev_close": 59600,
-      "change_pct": -0.84,
-      "ret3m": -18.37,
+      "change_pct": -0.5,
+      "ret3m": -18.09,
       "ret3m_base_date": "2026-09-09",
       "ret3m_base_close": 72400,
-      "rsi": 55.5,
+      "rsi": 55.9,
       "rsi_state": "neutral",
       "rsi_label": "중립",
       "high3m": 75700,
       "low3m": 47250,
-      "from_high3m_pct": -21.93,
-      "volume": 605350,
+      "from_high3m_pct": -21.66,
+      "volume": 614130,
       "market_state": null,
       "series": [
         {
@@ -7828,9 +7828,9 @@
         },
         {
           "d": "2026-12-11",
-          "c": 59100,
-          "r": 55.5,
-          "p": -18.37
+          "c": 59300,
+          "r": 55.9,
+          "p": -18.09
         }
       ],
       "rsi_series_first": 52.2,
