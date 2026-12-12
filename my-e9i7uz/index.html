@@ -255,6 +255,10 @@
   .r2 .pill{margin-left:auto}
   .r3{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--fg);background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
   .r3 b{font-weight:800}
+  .r3-acct{border-top:1px dashed var(--line);margin-top:4px;padding-top:4px}
+  .r3-acct em{font-style:normal;font-weight:800;margin-right:6px}
+  .r3>.r3-acct:first-child{border-top:0;margin-top:0;padding-top:0}
+  .r3-t{font-weight:800;color:var(--muted);margin-right:4px}
   .stale-tag{font-size:10px;color:#f59e0b;font-weight:800}
   .sym-select{width:100%;margin:0 0 8px;padding:9px 10px;border-radius:10px;border:1px solid var(--line2);
        background:var(--card2);color:var(--fg);font:inherit;font-size:15px;font-weight:700}
@@ -989,16 +993,51 @@
       '<span>3개월 <b class="' + cls(e.ret3m) + '">' + pct(e.ret3m) + '</b></span>' +
       (e.stale ? '<span class="stale-tag">직전 값</span>' : '') +
       '<span class="pill ' + esc(e.rsi_state) + '">RSI ' + (e.rsi === null || e.rsi === undefined ? '—' : Math.round(e.rsi)) + ' ' + esc(e.rsi_label) + '</span></div>');
+    var parts = acctParts(e);
+    var split = parts.length > 1;            // 계좌가 둘 이상이면 계좌별로 나눠서
     if (pos) {
-      h += '<div class="r3">' + qtyStr(pos.q) + '주' +
+      h += '<div class="r3">' + (split ? '<span class="r3-t">합계</span>' : '') + qtyStr(pos.q) + '주' +
         (pos.avg ? ' · 평단 ' + priceStr(e, pos.avg) : ' · 평단 미입력') +
         ' · 평가 ' + money(pos.value, kr) +
         (pos.pnl === null ? '' : ' <b class="' + cls(pos.pnl) + '">' + money(pos.pnl, kr, true) + ' (' + pct(pos.pnlPct) + ')</b>') +
-        (pos.auto ? '<span class="auto-tag">🔁 모으기 자동 반영' + (pos.addQ > 0 ? ' +' + qtyStr(Math.round(pos.addQ * 10000) / 10000) + '주' : '') +
-          (pos.old ? ' · 기준일이 오래돼 토스 숫자로 맞춰 주세요' : '') + '</span>' : '') +
+        (pos.auto && !split ? '<span class="auto-tag">🔁 모으기 자동 반영' + (pos.addQ > 0 ? ' +' + qtyStr(Math.round(pos.addQ * 10000) / 10000) + '주' : '') +
+          (pos.old ? ' · 기준일이 오래돼 증권사 앱 숫자로 맞춰 주세요' : '') + '</span>' : '') +
+        (split ? parts.map(function (x) { return '<div class="r3-acct"><em>' + esc(x.a) + '</em>' + acctText(e, x) + '</div>'; }).join('') : '') +
         '</div>';
+    } else if (parts.length) {               // 아직 산 게 없고 모으기만 설정된 경우 (예: 다음 거래일부터 시작)
+      h += '<div class="r3">' + parts.map(function (x) {
+        return '<div class="r3-acct"><em>' + esc(x.a) + '</em>' + acctText(e, x) + '</div>';
+      }).join('') + '</div>';
     }
     return h + '</button>';
+  }
+  function acctParts(e) {   // 계좌별 합계 (같은 이름 계좌는 하나로)
+    if (!e || e.placeholder) return [];
+    var px = livePx(e), kr = isKR(e), map = {}, order = [];
+    lotsOf(e.symbol).forEach(function (l) {
+      var x = effLot(e, l);
+      var name = String(l.a || '').trim() || (e.account || '').split('·')[0] || (kr ? '국내' : '해외');
+      if (!map[name]) { map[name] = { a: name, q: 0, cost: 0, qKnown: 0, d: 0, addQ: 0, old: false }; order.push(name); }
+      var m = map[name];
+      m.q += x.q;
+      if (x.p > 0) { m.cost += x.q * x.p; m.qKnown += x.q; }
+      if (num(l.d) > 0) { m.d += num(l.d); if (x.add) { m.addQ += x.add.q; if (x.add.old) m.old = true; } }
+    });
+    return order.map(function (k) {
+      var m = map[k];
+      m.avg = m.qKnown > 0 ? m.cost / m.qKnown : null;
+      m.pnlPct = m.avg && px > 0 ? (px / m.avg - 1) * 100 : null;
+      return m;
+    });
+  }
+  function acctText(e, x) {
+    var moa = x.d > 0 ? '🔁 매일 ' + Math.round(x.d).toLocaleString('ko-KR') + '원' : '';
+    if (!(x.q > 0)) return moa + ' 모으기 · 다음 거래일부터 시작';
+    return qtyStr(Math.round(x.q * 10000) / 10000) + '주' +
+      (x.avg ? ' · 평단 ' + priceStr(e, x.avg) : '') +
+      (x.pnlPct === null ? '' : ' <b class="' + cls(x.pnlPct) + '">' + pct(x.pnlPct) + '</b>') +
+      (moa ? ' · ' + moa + (x.addQ > 0 ? ' (+' + qtyStr(Math.round(x.addQ * 10000) / 10000) + '주)' : '') : '') +
+      (x.old ? ' · 기준일이 오래돼 앱 숫자로 맞춰 주세요' : '');
   }
   function renderLists() {
     GROUPS.forEach(function (g) {
@@ -1029,7 +1068,7 @@
       if (!kr && !fx) { noFx = true; rate = 0; }
       pos.lots.forEach(function (l) {
         var lq = num(l.q), lp = num(l.p);
-        var name = String(l.a || e.account || (kr ? '국내' : '해외')).trim() || (kr ? '국내' : '해외');
+        var name = String(l.a || (e.account || '').split('·')[0] || (kr ? '국내' : '해외')).trim() || (kr ? '국내' : '해외');
         if (!accts[name]) { accts[name] = { value: 0, cost: 0, valKnown: 0 }; order.push(name); }
         var A = accts[name], v = lq * pos.px, d = lq * (pos.px - pos.prev);
         var c = lp > 0 ? lq * lp : 0, vk = lp > 0 ? v : 0;
