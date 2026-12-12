@@ -90,7 +90,6 @@ MY_SYMBOLS = [
     dict(sym="SPYI", name="SPYI", desc="S&P500 월배당 커버드콜 (NEOS)",              market="US", kind="etf",   group="us", account="토스 모으기",   color="#fb923c"),
     dict(sym="JEPQ", name="JEPQ", desc="나스닥 월배당 커버드콜 (JPMorgan)",          market="US", kind="etf",   group="us", account="토스 모으기",   color="#0ea5e9"),
     dict(sym="KNG",  name="KNG",  desc="배당귀족 커버드콜 (FT Vest)",                market="US", kind="etf",   group="us", account="토스 모으기",   color="#e879f9"),
-    dict(sym="SCHD", name="SCHD", desc="미국 배당 성장 (Schwab US Dividend Equity)", market="US", kind="etf",   group="us", account="카카오페이증권", color="#16a34a"),
     # ---- 내 한국 종목 (종목코드) ----
     dict(sym="005380", name="현대차",          desc="현대자동차 (005380)",                                market="KR", kind="stock", group="kr", account="삼성증권·카카오페이증권", color="#2563eb"),
     dict(sym="454910", name="두산로보틱스",     desc="두산로보틱스 (454910)",                              market="KR", kind="stock", group="kr", account="종합계좌", color="#db2777"),
@@ -99,6 +98,8 @@ MY_SYMBOLS = [
     dict(sym="472150", name="TIGER 배당CC",     desc="TIGER 배당커버드콜액티브 (472150)",                    market="KR", kind="etf",   group="kr", account="연금저축", color="#22c55e"),
     dict(sym="0177R0", name="TIGER 반도체CC",   desc="TIGER 반도체TOP10커버드콜액티브 (0177R0)",            market="KR", kind="etf",   group="kr", account="연금저축", color="#f97316"),
     dict(sym="486290", name="TIGER 나스닥CC",   desc="TIGER 미국나스닥100타겟데일리커버드콜 (486290)",      market="KR", kind="etf",   group="kr", account="연금저축", color="#38bdf8"),
+    # moa_from: 이 날짜부터 모으기 시작 (그 전에 '매일 ○원'을 적어 둬도 이날부터 계산)
+    dict(sym="458730", name="TIGER 미국배당",   desc="TIGER 미국배당다우존스 (458730) · SCHD와 같은 지수 · 2027년부터 모으기", market="KR", kind="etf", group="kr", account="연금저축", color="#0d9488", moa_from="2027-01-01"),
 ]
 # 지인용 '⭐ 내 종목 담기' 목록 — catalog.csv(사람이 고치는 목록) → catalog.json(화면이 읽는 시세)
 #   지인마다 고른 종목·수량·평단은 각자 휴대폰에만 저장되고, 여기에는 '고를 수 있는 종목'만 있습니다.
@@ -728,6 +729,7 @@ def build_series(spec: dict, raw: dict) -> dict:
         "kind": spec.get("kind", "etf"),
         "group": spec.get("group", "market"),
         "account": spec.get("account", ""),
+        **({"moa_from": spec["moa_from"]} if spec.get("moa_from") else {}),
         "asof": dates[-1],
         "last": _px(last, market),
         "prev_close": _px(prev, market),
