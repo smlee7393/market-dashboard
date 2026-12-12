@@ -7,11 +7,12 @@
  *
  * 이 파일을 고칠 때는 VERSION만 바꾸면 휴대폰의 앱이 새 버전으로 바뀝니다.
  */
-var VERSION = 'v1-2026-11-30';
+var VERSION = 'v2-2026-12-12';
 var CACHE = 'my-dash-' + VERSION;
 var SCOPE = self.registration.scope;          // 예: https://smlee7393.github.io/market-dashboard/my-e9i7uz/
 var PAGE_KEY = SCOPE;                         // 화면 저장 위치
 var DATA_KEY = SCOPE + 'data.json';           // data.json 저장 위치(?t= 꼬리표 없이)
+var CAT_KEY = new URL('../catalog.json', SCOPE).href;   // ＋ 직접 추가한 종목 시세 (한 단계 위 폴더)
 var PAGE_TIMEOUT_MS = 4000;                   // 인터넷이 너무 느리면 4초 뒤 저장본부터 보여 줌
 var PRECACHE = [
   './',
@@ -86,8 +87,20 @@ self.addEventListener('fetch', function (event) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;   // 다른 사이트는 그대로 통과
-  if (url.href.indexOf(SCOPE) !== 0) return;         // 이 앱 폴더 밖도 통과
   var clean = url.origin + url.pathname;
+  // 0) ../catalog.json: 앱 폴더 밖이지만 이 화면이 쓰는 파일 → 인터넷 먼저, 안 되면 저장본
+  if (clean === CAT_KEY) {
+    var catP = fetch(req).then(function (res) {
+      return (res && res.ok) ? saveCopy(CAT_KEY, res).then(function () { return res; }) : res;
+    });
+    event.respondWith(networkFirst(catP, CAT_KEY, 0, function () {
+      return new Response('{"error":"offline"}', {
+        status: 503, headers: { 'Content-Type': 'application/json; charset=utf-8' }
+      });
+    }));
+    return;
+  }
+  if (url.href.indexOf(SCOPE) !== 0) return;         // 이 앱 폴더 밖도 통과
 
   // 1) 화면(index.html)
   if (req.mode === 'navigate') {
