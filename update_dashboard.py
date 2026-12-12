@@ -90,8 +90,9 @@ MY_SYMBOLS = [
     dict(sym="SPYI", name="SPYI", desc="S&P500 월배당 커버드콜 (NEOS)",              market="US", kind="etf",   group="us", account="토스 모으기",   color="#fb923c"),
     dict(sym="JEPQ", name="JEPQ", desc="나스닥 월배당 커버드콜 (JPMorgan)",          market="US", kind="etf",   group="us", account="토스 모으기",   color="#0ea5e9"),
     dict(sym="KNG",  name="KNG",  desc="배당귀족 커버드콜 (FT Vest)",                market="US", kind="etf",   group="us", account="토스 모으기",   color="#e879f9"),
+    dict(sym="SCHD", name="SCHD", desc="미국 배당 성장 (Schwab US Dividend Equity)", market="US", kind="etf",   group="us", account="카카오페이",    color="#16a34a"),
     # ---- 내 한국 종목 (종목코드) ----
-    dict(sym="005380", name="현대차",          desc="현대자동차 (005380)",                                market="KR", kind="stock", group="kr", account="종합계좌", color="#2563eb"),
+    dict(sym="005380", name="현대차",          desc="현대자동차 (005380)",                                market="KR", kind="stock", group="kr", account="종합계좌·카카오페이", color="#2563eb"),
     dict(sym="454910", name="두산로보틱스",     desc="두산로보틱스 (454910)",                              market="KR", kind="stock", group="kr", account="종합계좌", color="#db2777"),
     dict(sym="480040", name="ACE 미국반도체CC", desc="ACE 미국반도체데일리타겟커버드콜(합성) (480040)",     market="KR", kind="etf",   group="kr", account="ISA",      color="#f59e0b"),
     dict(sym="490590", name="RISE 미국AI CC",   desc="RISE 미국AI밸류체인데일리고정커버드콜 (490590)",       market="KR", kind="etf",   group="kr", account="ISA",      color="#8b5cf6"),
