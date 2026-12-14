@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-14 10:25:55",
-  "generated_at_et": "2026-12-13 20:25:55 EST",
+  "generated_at_kst": "2026-12-14 12:14:53",
+  "generated_at_et": "2026-12-13 22:14:53 EST",
   "data_asof": "2026-12-11",
   "kr_asof": null,
   "rsi_period": 14,
@@ -1561,7 +1561,7 @@
       "rsi_series_first": 46.9,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Closed",
+        "status": "Global Trading Session",
         "used": false
       }
     },
@@ -1979,7 +1979,7 @@
       "rsi_series_first": 45.9,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Closed",
+        "status": "Global Trading Session",
         "used": false
       }
     },
@@ -2397,7 +2397,7 @@
       "rsi_series_first": 45.3,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Closed",
+        "status": "Global Trading Session",
         "used": false
       }
     },
@@ -2412,18 +2412,18 @@
       "group": "market",
       "account": "",
       "asof": "2026-12-11",
-      "last": 34.1,
+      "last": 33.73,
       "prev_close": 30.56,
-      "change_pct": 11.59,
-      "ret3m": -66.28,
+      "change_pct": 10.37,
+      "ret3m": -66.65,
       "ret3m_base_date": "2026-09-14",
       "ret3m_base_close": 101.13,
-      "rsi": 39.8,
+      "rsi": 39.6,
       "rsi_state": "weak",
       "rsi_label": "약세",
       "high3m": 164.27,
       "low3m": 30.56,
-      "from_high3m_pct": -79.24,
+      "from_high3m_pct": -79.47,
       "volume": 287480342,
       "market_state": null,
       "series": [
@@ -2807,19 +2807,16 @@
         },
         {
           "d": "2026-12-11",
-          "c": 34.1,
-          "r": 39.8,
-          "p": -66.28
+          "c": 33.73,
+          "r": 39.6,
+          "p": -66.65
         }
       ],
       "rsi_series_first": 39.6,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Closed",
-        "used": true,
-        "prev_close": 33.73,
-        "fixed": 34.1033,
-        "source": "Nasdaq official last sale"
+        "status": "Global Trading Session",
+        "used": false
       }
     },
     {
@@ -3236,7 +3233,7 @@
       "rsi_series_first": 41.8,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Closed",
+        "status": "Global Trading Session",
         "used": false
       }
     }
