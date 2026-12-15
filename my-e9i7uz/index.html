@@ -493,7 +493,7 @@
           <div class="pk-search"><input id="pick-q" type="search" placeholder="🔍 종목 검색 (예: 애플, 삼성전자, 005930)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="종목 검색"></div>
           <div class="pk-list" id="pick-results"></div>
           <button class="pk-more" id="pick-all" type="button">📃 고를 수 있는 종목 전체 보기</button>
-          <p class="pk-hint">추가한 종목은 아래 목록 맨 끝에 생겨요 → 수량·평단을 넣고 <b>💾 저장</b>. 필요 없으면 그 종목 칸의 <b>빼기</b>.
+          <p class="pk-hint">추가한 종목은 아래 목록 맨 끝에 생겨요 → 수량·평단을 넣고 <b>💾 저장</b>. 필요 없는 종목은 (원래 있던 종목도) 그 종목 칸의 <b>빼기</b> — 뺀 종목은 여기서 검색해 <b>↩ 다시 담기</b>.
             시세는 장중 약 1시간마다 바뀌어요. 목록에 없는 종목은 Claude에게 추가를 부탁하세요.</p>
         </div>
       </details>
@@ -728,7 +728,12 @@
     { id: 'kr', list: 'list-kr', sub: 'sub-kr', sec: 'sec-kr', label: '내 한국' },
     { id: 'market', list: 'list-market', sub: 'sub-market', sec: 'sec-market', label: '시장 기준' }
   ];
-  function baseItems() { return (DATA && DATA.etfs) || []; }      // 원래 목록(서버)
+  function hiddenList() { return Array.isArray(HOLD.hidden) ? HOLD.hidden : []; }
+  function isHidden(sym) { return hiddenList().indexOf(sym) !== -1; }
+  function dataOf(sym) { return ((DATA && DATA.etfs) || []).filter(function (x) { return x.symbol === sym; })[0] || null; }
+  function baseItems() {   // 원래 목록(서버) — 이 휴대폰에서 '빼기'한 종목은 숨김
+    return ((DATA && DATA.etfs) || []).filter(function (e) { return !isHidden(e.symbol); });
+  }
   function allItems() { return baseItems().concat(EXTRA); }        // + 직접 추가한 종목
   function itemsOf(g) { return allItems().filter(function (e) { return (e.group || 'market') === g; }); }
   function isKR(e) { return !!e && e.market === 'KR'; }
@@ -789,7 +794,7 @@
      내 보유(수량·평단) — 이 휴대폰에만 저장 (localStorage). 사이트·GitHub에는 올라가지 않음
      ================================================================= */
   var HOLD_KEY = 'mkt-holdings-v1';
-  var HOLD = { v: 1, picks: [], lots: {} };   // picks: 직접 추가한 종목 · lots: { SOXL: [{a:'삼성', q:14, p:74.2679}, ...], ... }
+  var HOLD = { v: 1, picks: [], hidden: [], lots: {} };   // picks: 직접 추가한 종목 · hidden: 뺀 원래 종목 · lots: { SOXL: [{a:'삼성', q:14, p:74.2679}, ...], ... }
   function num(v) {
     if (v === null || v === undefined) return NaN;
     var s = String(v).replace(/[,\s$원₩]/g, '');
@@ -801,6 +806,7 @@
       var j = JSON.parse(localStorage.getItem(HOLD_KEY) || 'null');
       if (j && typeof j === 'object') {
         HOLD = { v: 1, picks: (Array.isArray(j.picks) ? j.picks : []).filter(validSym),
+                 hidden: (Array.isArray(j.hidden) ? j.hidden : []).filter(validSym),
                  lots: (j.lots && typeof j.lots === 'object') ? j.lots : {} };
       }
     } catch (e) {}
@@ -1022,11 +1028,20 @@
     BRAND.forEach(function (b) { s = s.split(b[0]).join(b[1]); });
     return s;
   }
+  function searchPool() {   // 목록(catalog) + 뺀 원래 종목(목록에 없는 QQQ·SOXL 등도)
+    var pool = CAT_LIST.slice(), seen = {};
+    pool.forEach(function (c) { seen[c.s] = 1; });
+    hiddenList().forEach(function (sym) {
+      var e = dataOf(sym);
+      if (e && !seen[sym]) pool.push({ s: sym, n: e.name || sym, de: e.desc || '', m: e.market || 'US', k: e.kind || 'etf', al: '뺀 종목' });
+    });
+    return pool;
+  }
   function searchPicks(q) {
     var nq = normQ(q);
     if (!nq) return [];
     var res = [];
-    CAT_LIST.forEach(function (c, idx) {
+    searchPool().forEach(function (c, idx) {
       var sym = c.s.toLowerCase(), nm = normQ(c.n), hay = normQ(c.n + ' ' + c.de + ' ' + c.al + ' ' + c.s);
       var sc = sym === nq ? 0 : nm === nq ? 1 : sym.indexOf(nq) === 0 ? 2 : nm.indexOf(nq) === 0 ? 3 : hay.indexOf(nq) !== -1 ? 4 : -1;
       if (sc >= 0) res.push({ c: c, sc: sc, i: idx });
@@ -1212,7 +1227,7 @@
         var lots = lotsOf(e.symbol);
         h += '<div class="h-item" data-sym="' + esc(e.symbol) + '">' +
           '<div class="h-name"><i style="background:' + esc(e.color) + '"></i><b>' + esc(nameOf(e)) + '</b><span>' + esc(e.desc || '') + '</span>' +
-          (e.extra ? '<button class="h-rm" type="button" data-rm="' + esc(e.symbol) + '">빼기</button>' : '') + '</div>' +
+          '<button class="h-rm" type="button" data-rm="' + esc(e.symbol) + '">빼기</button></div>' +
           '<div class="h-head"><span>계좌</span><span>수량</span><span>평단</span><span></span></div>' +
           '<div class="h-lots">' + (lots.length ? lots.map(function (l) { return lotRow(e, l); }).join('') : lotRow(e, null)) + '</div>' +
           '<button class="h-add" type="button">+ 계좌 추가</button></div>';
@@ -1251,7 +1266,7 @@
   }
   function pickRow(c) {
     var base = inBase(c.s), on = !base && (HOLD.picks || []).indexOf(c.s) !== -1;
-    var e = base ? baseOf(c.s) : CAT_ITEMS[c.s];
+    var e = base ? baseOf(c.s) : (CAT_ITEMS[c.s] || dataOf(c.s));
     var px = e && e.last ? priceStr(e, livePx(e)) : '';
     var ch = e && e.last ? '<span class="' + cls(liveChg(e)) + '">' + pct(liveChg(e)) + '</span>' : '';
     var de = String(c.de || '').replace(' (' + c.s + ')', '');
@@ -1260,7 +1275,7 @@
       '<div class="pk-r"><span class="pk-px">' + px + '</span>' + ch + '</div>' +
       (base ? '<button class="pk-btn on" type="button" disabled>✓ 있음</button>'
         : on ? '<button class="pk-btn on" type="button" disabled>✓ 담김</button>'
-        : '<button class="pk-btn" type="button" data-pick="' + esc(c.s) + '">＋ 담기</button>') + '</div>';
+        : '<button class="pk-btn" type="button" data-pick="' + esc(c.s) + '">' + (isHidden(c.s) ? '↩ 다시 담기' : '＋ 담기') + '</button>') + '</div>';
   }
   function renderSearch() {
     var box = el('pick-results'), inp = el('pick-q'), more = el('pick-all');
@@ -1268,18 +1283,21 @@
     var q = inp.value || '';
     if (more) more.textContent = state.showAll ? '▲ 전체 목록 접기' : '📃 고를 수 있는 종목 전체 보기';
     if (!normQ(q) && !state.showAll) {
-      box.innerHTML = '<p class="pk-hint">예) <b>애플</b>, <b>삼성전자</b>, <b>SCHD</b>, <b>005930</b> — 이름·티커·종목코드 다 돼요. 이미 있는 종목은 <b>✓ 있음</b>으로 보여요.</p>';
+      var hid = searchPool().filter(function (c) { return isHidden(c.s); });
+      box.innerHTML = '<p class="pk-hint">예) <b>애플</b>, <b>삼성전자</b>, <b>SCHD</b>, <b>005930</b> — 이름·티커·종목코드 다 돼요. 이미 있는 종목은 <b>✓ 있음</b>으로 보여요.</p>' +
+        (hid.length ? '<div class="pk-sub">🗑 뺀 종목 · ' + hid.length + '개 (다시 담을 수 있어요)</div>' + hid.map(pickRow).join('') : '');
       return;
     }
     if (!CAT && (catState.loading || !catState.failed)) { box.innerHTML = '<p class="pk-hint wait">⏳ 종목 목록을 불러오는 중…</p>'; return; }
     if (!CAT) { box.innerHTML = '<p class="pk-hint">⚠ 종목 목록을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 창을 닫았다가 다시 열어 주세요.</p>'; return; }
     if (state.showAll && !normQ(q)) {
       var h = '';
-      [['🇺🇸 미국 주식', function (c) { return c.m === 'US' && c.k === 'stock'; }],
+      [['🗑 뺀 종목 (다시 담기)', function (c) { return isHidden(c.s); }],
+       ['🇺🇸 미국 주식', function (c) { return c.m === 'US' && c.k === 'stock'; }],
        ['🇺🇸 미국 ETF', function (c) { return c.m === 'US' && c.k !== 'stock'; }],
        ['🇰🇷 한국 주식', function (c) { return c.m === 'KR' && c.k === 'stock'; }],
        ['🇰🇷 한국 ETF', function (c) { return c.m === 'KR' && c.k !== 'stock'; }]].forEach(function (g) {
-        var rows = CAT_LIST.filter(g[1]);
+        var rows = searchPool().filter(g[1]);
         if (rows.length) h += '<div class="pk-sub">' + g[0] + ' · ' + rows.length + '개</div>' + rows.map(pickRow).join('');
       });
       box.innerHTML = h;
@@ -1309,7 +1327,33 @@
       });
     }
   }
+  function hideBase(sym) {   // 원래 종목 빼기: 이 휴대폰에서만 숨기고, 적어 둔 수량·평단도 지움
+    HOLD.lots = collectHoldings();
+    if (!Array.isArray(HOLD.hidden)) HOLD.hidden = [];
+    if (HOLD.hidden.indexOf(sym) === -1) HOLD.hidden.push(sym);
+    delete HOLD.lots[sym];
+    if (state.sym === sym) state.sym = null;
+    saveHoldings();
+    rebuildExtra(); renderHoldEditor(); renderSearch(); refreshAfterHold();
+  }
+  function scrollToItem(sym) {
+    var it = document.querySelector('#hold-list .h-item[data-sym="' + sym + '"]');
+    if (!it) return;
+    it.classList.add('flash');
+    setTimeout(function () { try { it.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) { it.scrollIntoView(); } }, 60);
+    setTimeout(function () { it.classList.remove('flash'); }, 2200);
+  }
   function addPick(sym) {
+    if (validSym(sym) && isHidden(sym)) {   // 뺐던 원래 종목 → 다시 보이게
+      HOLD.lots = collectHoldings();
+      HOLD.hidden = hiddenList().filter(function (x) { return x !== sym; });
+      saveHoldings();
+      rebuildExtra(); renderHoldEditor(); renderSearch(); refreshAfterHold();
+      var b = dataOf(sym);
+      toast('↩ ' + (b ? nameOf(b) : sym) + ' 다시 담았어요', 2200);
+      scrollToItem(sym);
+      return;
+    }
     if (!validSym(sym) || inBase(sym) || (HOLD.picks || []).indexOf(sym) !== -1) return;
     HOLD.lots = collectHoldings();      // 지금까지 적은 값도 함께 저장
     HOLD.picks = (HOLD.picks || []).concat([sym]);
@@ -1369,7 +1413,7 @@
         if (mrow) { mrow.hidden = false; t.style.display = 'none'; try { mrow.querySelector('.h-md').focus(); } catch (x) {} }
       } else if (t.classList.contains('h-rm')) {
         var s = t.getAttribute('data-rm');
-        var has = Array.prototype.some.call(t.closest('.h-item').querySelectorAll('.h-q, .h-d'), function (i) { return num(i.value) > 0; });
+        var has = Array.prototype.some.call(t.closest('.h-item').querySelectorAll('.h-q, .h-d, .h-k'), function (i) { return num(i.value) > 0; });
         if (has && !(rmArmed.sym === s && Date.now() - rmArmed.t < 4000)) {   // 수량이 있으면 두 번 눌러야 빠짐
           rmArmed = { sym: s, t: Date.now() };
           t.textContent = '한 번 더 = 빼기'; t.classList.add('arm');
@@ -1377,9 +1421,9 @@
           return;
         }
         rmArmed = { sym: null, t: 0 };
-        var ex = extraOf(s);
-        removePick(s);
-        toast((ex ? nameOf(ex) : s) + ' 뺐어요', 2000);
+        var ex = extraOf(s), bs = dataOf(s);
+        if (ex) removePick(s); else hideBase(s);
+        toast('🗑 ' + (ex ? nameOf(ex) : bs ? nameOf(bs) : s) + ' 뺐어요 · 다시 보려면 위 ＋ 종목 추가하기에서 검색', 3000);
       }
     });
     var rmArmed = { sym: null, t: 0 };
@@ -1410,7 +1454,7 @@
     el('hold-backup').addEventListener('click', function () {
       HOLD.lots = collectHoldings();
       saveHoldings();
-      var code = 'MD1:' + b64enc(JSON.stringify({ v: 1, picks: HOLD.picks || [], lots: HOLD.lots }));
+      var code = 'MD1:' + b64enc(JSON.stringify({ v: 1, picks: HOLD.picks || [], hidden: hiddenList(), lots: HOLD.lots }));
       var ta = el('hold-code');
       ta.value = code;
       copyText(code).then(function (ok) {
@@ -1429,8 +1473,14 @@
         if (!HOLD.lots || typeof HOLD.lots !== 'object') HOLD.lots = {};
         if (!Array.isArray(HOLD.picks)) HOLD.picks = [];
         (Array.isArray(j.picks) ? j.picks : []).concat(Object.keys(j.lots)).forEach(function (s) {
-          if (validSym(s) && !inBase(s) && HOLD.picks.indexOf(s) === -1) HOLD.picks.push(s);
+          if (validSym(s) && !inBase(s) && !dataOf(s) && HOLD.picks.indexOf(s) === -1) HOLD.picks.push(s);
         });
+        // 뺀 종목도 옮기되, 코드에 수량이 들어 있는 종목은 다시 보이게
+        if (!Array.isArray(HOLD.hidden)) HOLD.hidden = [];
+        (Array.isArray(j.hidden) ? j.hidden : []).forEach(function (s) {
+          if (validSym(s) && HOLD.hidden.indexOf(s) === -1) HOLD.hidden.push(s);
+        });
+        HOLD.hidden = HOLD.hidden.filter(function (s) { return !(j.lots[s] && j.lots[s].length); });
         rebuildExtra();
         var n = 0;
         Object.keys(j.lots).forEach(function (sym) {
@@ -1470,7 +1520,7 @@
       }
       clearArmed = 0;
       btn.textContent = '모두 지우기';
-      HOLD = { v: 1, picks: [], lots: {} };
+      HOLD = { v: 1, picks: [], hidden: [], lots: {} };
       saveHoldings();
       rebuildExtra();
       renderHoldEditor();
@@ -1668,7 +1718,7 @@
     if (!DATA || !DATA.etfs || !DATA.etfs.length) return null;
     var all = allItems().filter(function (e) { return !e.placeholder; });
     if (DATA.vix) all = all.concat([DATA.vix]);
-    var first = itemsOf('us')[0] || DATA.etfs[0];
+    var first = itemsOf('us')[0] || all[0] || DATA.etfs[0];
     var s = state.sym || first.symbol;
     for (var i = 0; i < all.length; i++) if (all[i].symbol === s) return all[i];
     return first;
