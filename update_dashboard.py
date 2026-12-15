@@ -93,6 +93,7 @@ MY_SYMBOLS = [
     # ---- 내 한국 종목 (종목코드) ----
     dict(sym="005380", name="현대차",          desc="현대자동차 (005380)",                                market="KR", kind="stock", group="kr", account="삼성증권·카카오페이증권", color="#2563eb"),
     dict(sym="454910", name="두산로보틱스",     desc="두산로보틱스 (454910)",                              market="KR", kind="stock", group="kr", account="종합계좌", color="#db2777"),
+    dict(sym="005935", name="삼성전자우",       desc="삼성전자 우선주 (005935)",                           market="KR", kind="stock", group="kr", account="카카오페이증권", color="#475569"),
     dict(sym="480040", name="ACE 미국반도체CC", desc="ACE 미국반도체데일리타겟커버드콜(합성) (480040)",     market="KR", kind="etf",   group="kr", account="ISA",      color="#f59e0b"),
     dict(sym="490590", name="RISE 미국AI CC",   desc="RISE 미국AI밸류체인데일리고정커버드콜 (490590)",       market="KR", kind="etf",   group="kr", account="ISA",      color="#8b5cf6"),
     dict(sym="472150", name="TIGER 배당CC",     desc="TIGER 배당커버드콜액티브 (472150)",                    market="KR", kind="etf",   group="kr", account="연금저축", color="#22c55e"),

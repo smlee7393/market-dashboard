@@ -286,6 +286,10 @@
   .h-auto{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:5px;font-size:12.5px;color:var(--muted)}
   .h-auto input{width:96px;padding:6px 7px;border-radius:8px;border:1px solid var(--line2);background:var(--card2);color:var(--fg);font:inherit;font-size:16px}
   .h-auto span{flex-basis:100%;font-size:11.5px;color:var(--accent)}
+  .h-mon[hidden]{display:none !important}
+  .h-mon input.h-md{width:72px}
+  .h-mon input.h-k{width:56px}
+  .h-monbtn{border:0;background:transparent;color:var(--accent);font:inherit;font-size:12px;font-weight:700;padding:2px 0;cursor:pointer;text-decoration:underline}
   .auto-tag{display:block;margin-top:2px;font-size:11.5px;color:var(--accent);font-weight:700}
   .h-add{margin-top:6px;border:0;background:transparent;color:var(--accent);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;padding:2px}
   .sheet-actions{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));background:var(--bg);padding:10px 0 4px;
@@ -806,8 +810,38 @@
     HOLD.updated = new Date().toISOString();
     try { localStorage.setItem(HOLD_KEY, JSON.stringify(HOLD)); return true; } catch (e) { return false; }
   }
-  function lotsOf(sym) {  // 수량이 있거나, 매일 모으기 금액이 있는 줄
-    return ((HOLD.lots && HOLD.lots[sym]) || []).filter(function (l) { return l && (num(l.q) > 0 || num(l.d) > 0); });
+  function lotsOf(sym) {  // 수량이 있거나, 모으기(매일 금액 · 매월 날짜·주)가 있는 줄
+    return ((HOLD.lots && HOLD.lots[sym]) || []).filter(function (l) { return l && (num(l.q) > 0 || hasMoa(l)); });
+  }
+  /* ---- 매월 ○일에 ○주씩 모으기 (1주 단위 모으기: 예) 카카오페이증권 매월 5일·20일 1주) ---- */
+  function parseMd(v) {   // '5, 20일' → [5, 20]
+    var out = [];
+    String(v || '').split(/[^0-9]+/).forEach(function (t) {
+      var n = parseInt(t, 10);
+      if (n >= 1 && n <= 31 && out.indexOf(n) === -1) out.push(n);
+    });
+    return out.sort(function (a, b) { return a - b; });
+  }
+  function isMonthly(l) { return !!l && parseMd(l.md).length > 0 && num(l.k) > 0; }
+  function hasMoa(l) { return !!l && (num(l.d) > 0 || isMonthly(l)); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function monthlyTargets(fromYmd, toYmd, days) {   // fromYmd가 있는 달부터 toYmd가 있는 달까지의 지정일들
+    var out = [], y = Number(fromYmd.slice(0, 4)), m = Number(fromYmd.slice(5, 7));
+    var ey = Number(toYmd.slice(0, 4)), em = Number(toYmd.slice(5, 7));
+    while (y < ey || (y === ey && m <= em)) {
+      var dim = new Date(Date.UTC(y, m, 0)).getUTCDate();
+      days.forEach(function (d) { out.push(y + '-' + pad2(m) + '-' + pad2(Math.min(d, dim))); });
+      m++; if (m > 12) { m = 1; y++; }
+    }
+    return out;
+  }
+  function nextBuyLabel(e, l) {   // 다음 매수 예정일 (휴일이면 다음 거래일에 삼)
+    var days = parseMd(l.md);
+    if (!days.length) return '';
+    var from = [l.s || '', latestDate(e) || ''].sort().pop() || new Date().toISOString().slice(0, 10);
+    var y = Number(from.slice(0, 4)), m = Number(from.slice(5, 7)) + 2; if (m > 12) { m -= 12; y++; }
+    var t = monthlyTargets(from, y + '-' + pad2(m) + '-01', days).filter(function (x) { return x > from; })[0];
+    return t ? t.slice(5).replace('-', '/') : '';
   }
   function latestDate(e) {
     var s = (e && e.series) || [];
@@ -838,9 +872,24 @@
   function autoAdd(e, l) {
     var d = num(l.d);
     var series = (e && e.series) || [];
-    if (!(d > 0) || !l.s || !series.length) return null;
+    var monthly = isMonthly(l);
+    if (!(d > 0) && !monthly) return null;
+    if (!l.s || !series.length) return null;
     var kr = isKR(e), q = 0, cost = 0, n = 0;
-    series.forEach(function (pt) {
+    if (monthly) {
+      // 매월 지정일(휴일이면 그다음 거래일)에 k주씩, 그날 종가로 산 것으로 계산
+      var k = num(l.k), last = series[series.length - 1].d;
+      monthlyTargets(l.s, last, parseMd(l.md)).forEach(function (t) {
+        if (t <= l.s) return;
+        for (var i = 0; i < series.length; i++) {
+          var pt = series[i];
+          if (pt.d < t) continue;
+          if (pt.d > l.s && pt.c > 0 && (Date.parse(pt.d) - Date.parse(t)) <= 7 * 864e5) { q += k; cost += k * pt.c; n++; }
+          break;
+        }
+      });
+    }
+    if (d > 0) series.forEach(function (pt) {
       if (pt.d <= l.s || !(pt.c > 0)) return;
       var rate = kr ? 1 : fxOn(pt.d) * MOA_FX_MARKUP;
       if (!rate) return;
@@ -865,7 +914,7 @@
     if (!lots.length) return null;
     var px = livePx(e), prev = livePrev(e);
     var q = 0, cost = 0, valKnown = 0, addQ = 0, old = false;
-    var auto = raw.some(function (l) { return num(l.d) > 0; });
+    var auto = raw.some(function (l) { return hasMoa(l); });
     lots.forEach(function (l) {
       var lq = num(l.q), lp = num(l.p);
       q += lq;
@@ -1032,7 +1081,12 @@
       var m = map[name];
       m.q += x.q;
       if (x.p > 0) { m.cost += x.q * x.p; m.qKnown += x.q; }
-      if (num(l.d) > 0) { m.d += num(l.d); if (l.s && (!m.s || l.s > m.s)) m.s = l.s; if (x.add) { m.addQ += x.add.q; if (x.add.old) m.old = true; } }
+      if (hasMoa(l)) {
+        m.d += num(l.d) > 0 ? num(l.d) : 0;
+        if (isMonthly(l)) { m.md = parseMd(l.md).join('·'); m.k = num(l.k); m.next = nextBuyLabel(e, l); }
+        if (l.s && (!m.s || l.s > m.s)) m.s = l.s;
+        if (x.add) { m.addQ += x.add.q; if (x.add.old) m.old = true; }
+      }
     });
     return order.map(function (k) {
       var m = map[k];
@@ -1042,8 +1096,9 @@
     });
   }
   function acctText(e, x) {
-    var moa = x.d > 0 ? '🔁 매일 ' + Math.round(x.d).toLocaleString('ko-KR') + '원' : '';
-    if (!(x.q > 0)) return moa + ' 모으기 · ' + startLabel(e, x.s);
+    var moa = [x.d > 0 ? '🔁 매일 ' + Math.round(x.d).toLocaleString('ko-KR') + '원' : '', x.md ? '🗓 매월 ' + x.md + '일 ' + qtyStr(x.k) + '주' : '']
+      .filter(Boolean).join(' + ');
+    if (!(x.q > 0)) return moa + ' 모으기 · ' + (x.md && !(x.s > (latestDate(e) || '')) ? '다음 매수 ' + x.next : startLabel(e, x.s));
     return qtyStr(Math.round(x.q * 10000) / 10000) + '주' +
       (x.avg ? ' · 평단 ' + priceStr(e, x.avg) : '') +
       (x.pnlPct === null ? '' : ' <b class="' + cls(x.pnlPct) + '">' + pct(x.pnlPct) + '</b>') +
@@ -1123,13 +1178,16 @@
   function roundP(p, kr) { return kr ? Math.round(p) : Math.round(p * 1e4) / 1e4; }
   function lotRow(e, l) {
     var kr = isKR(e);
-    var x = l && (num(l.q) > 0 || num(l.d) > 0) ? effLot(e, l) : l;   // 모으기 반영분까지 넣어서 보여 줌
+    var x = l && (num(l.q) > 0 || hasMoa(l)) ? effLot(e, l) : l;   // 모으기 반영분까지 넣어서 보여 줌
+    var mon = isMonthly(l);
     var info = '';
-    if (x && x.add && x.add.n > 0) info = '기준 ' + dstr(l.s).slice(5) + ' 이후 ' + x.add.n + '일 자동 반영(+' + qtyStr(Math.round(x.add.q * 10000) / 10000) + '주)';
-    else if (x && num(x.d) > 0 && x.s) info = x.s > (latestDate(e) || '') ? '🗓 ' + startLabel(e, x.s) : '기준 ' + dstr(x.s).slice(5) + ' · 다음 거래일부터 자동 반영';
-    else if (!(l && num(l.d) > 0) && moaBase(e)) info = '🗓 매일 금액을 적어 두면 ' + startLabel(e, moaBase(e)).replace(' 시작 예정', '') + ' 계산해요';
+    if (x && x.add && x.add.n > 0) info = '기준 ' + dstr(l.s).slice(5) + ' 이후 ' + x.add.n + (mon && !(num(l.d) > 0) ? '번' : '일') + ' 자동 반영(+' + qtyStr(Math.round(x.add.q * 10000) / 10000) + '주)' +
+      (mon ? ' · 다음 매수 ' + nextBuyLabel(e, l) : '');
+    else if (x && hasMoa(x) && x.s) info = x.s > (latestDate(e) || '') ? '🗓 ' + startLabel(e, x.s)
+      : mon ? '다음 매수 ' + nextBuyLabel(e, l) + ' (휴일이면 다음 거래일) · 그날 종가로 자동 반영' : '기준 ' + dstr(x.s).slice(5) + ' · 다음 거래일부터 자동 반영';
+    else if (!hasMoa(l) && moaBase(e)) info = '🗓 매일 금액을 적어 두면 ' + startLabel(e, moaBase(e)).replace(' 시작 예정', '') + ' 계산해요';
     // 이 줄의 값이 '며칠 기준'인지 기억 (창을 연 사이 새 거래일 시세가 들어와도 모으기 하루치를 빠뜨리지 않게)
-    var asOf = l && num(l.d) > 0 ? ((e && e.series && e.series.length) ? latestDate(e) : l.s) : '';
+    var asOf = hasMoa(l) ? ((e && e.series && e.series.length) ? latestDate(e) : l.s) : '';
     if (asOf && l && l.s && l.s > asOf) asOf = l.s;   // 시작일이 아직 안 왔으면 그 기준일을 그대로
     return '<div class="h-lotw" data-s="' + esc(asOf || '') + '"><div class="h-lot">' +
       '<input class="h-a" type="text" maxlength="12" placeholder="계좌" value="' + esc(l && l.a !== undefined ? l.a : (e.account || '').split('·')[0]) + '">' +
@@ -1137,7 +1195,10 @@
       '<input class="h-p" type="text" inputmode="decimal" placeholder="' + (kr ? '평단(원)' : '평단($)') + '" value="' + esc(x && num(x.p) > 0 ? roundP(num(x.p), kr) : '') + '">' +
       '<button class="h-del" type="button" aria-label="이 줄 지우기">×</button></div>' +
       '<div class="h-auto">🔁 매일 <input class="h-d" type="text" inputmode="numeric" placeholder="0" value="' + esc(l && num(l.d) > 0 ? num(l.d) : '') + '">원씩 모으기' +
-      (info ? '<span>' + esc(info) + '</span>' : '') + '</div></div>';
+      (mon ? '' : '<button class="h-monbtn" type="button">🗓 날짜·주 단위로</button>') + '</div>' +
+      '<div class="h-auto h-mon"' + (mon ? '' : ' hidden') + '>🗓 매월 <input class="h-md" type="text" inputmode="numeric" placeholder="5,20" value="' + esc(mon ? parseMd(l.md).join(',') : '') + '">일에 ' +
+      '<input class="h-k" type="text" inputmode="decimal" placeholder="1" value="' + esc(mon ? num(l.k) : '') + '">주씩</div>' +
+      (info ? '<div class="h-auto"><span>' + esc(info) + '</span></div>' : '') + '</div>';
   }
   function renderHoldEditor() {
     var box = el('hold-list');
@@ -1169,11 +1230,16 @@
       Array.prototype.forEach.call(it.querySelectorAll('.h-lotw'), function (w, i) {
         var q = num(w.querySelector('.h-q').value), p = num(w.querySelector('.h-p').value);
         var d = num(w.querySelector('.h-d').value);
+        var mdEl = w.querySelector('.h-md'), kEl = w.querySelector('.h-k');
+        var md = mdEl ? parseMd(mdEl.value) : [], k = kEl ? num(kEl.value) : 0;
+        var monthly = md.length > 0 && k > 0;
         var a = String(w.querySelector('.h-a').value || '').trim();
-        if (!(q > 0) && !(d > 0)) return;
+        if (!(q > 0) && !(d > 0) && !monthly) return;
         var lot = { a: a, q: q > 0 ? q : 0, p: p > 0 ? p : 0 };
-        if (d > 0) {
-          lot.d = Math.round(d); lot.s = w.getAttribute('data-s') || latestDate(e) || (old[i] && old[i].s) || null;
+        if (d > 0 || monthly) {
+          if (d > 0) lot.d = Math.round(d);
+          if (monthly) { lot.md = md.join(','); lot.k = k; }
+          lot.s = w.getAttribute('data-s') || latestDate(e) || (old[i] && old[i].s) || null;
           var mb = moaBase(e);
           if (mb && (!lot.s || lot.s < mb)) lot.s = mb;    // 모으기 시작일 전에는 계산하지 않음
         }
@@ -1298,6 +1364,9 @@
         var row = t.closest('.h-lotw'), lotsBox = row.parentNode;
         if (lotsBox.querySelectorAll('.h-lotw').length > 1) row.parentNode.removeChild(row);
         else Array.prototype.forEach.call(row.querySelectorAll('.h-q, .h-p, .h-d'), function (i) { i.value = ''; });
+      } else if (t.classList.contains('h-monbtn')) {
+        var mw = t.closest('.h-lotw'), mrow = mw && mw.querySelector('.h-mon');
+        if (mrow) { mrow.hidden = false; t.style.display = 'none'; try { mrow.querySelector('.h-md').focus(); } catch (x) {} }
       } else if (t.classList.contains('h-rm')) {
         var s = t.getAttribute('data-rm');
         var has = Array.prototype.some.call(t.closest('.h-item').querySelectorAll('.h-q, .h-d'), function (i) { return num(i.value) > 0; });
@@ -1368,8 +1437,10 @@
           var e = allItems().filter(function (x) { return x.symbol === sym; })[0];
           var arr = (j.lots[sym] || []).map(function (l) {
             var lot = { a: l.a || '', q: num(l.q) > 0 ? num(l.q) : 0, p: num(l.p) > 0 ? num(l.p) : 0 };
-            if (num(l.d) > 0) {
-              lot.d = Math.round(num(l.d)); lot.s = l.s || latestDate(e) || null;
+            if (hasMoa(l)) {
+              if (num(l.d) > 0) lot.d = Math.round(num(l.d));
+              if (isMonthly(l)) { lot.md = parseMd(l.md).join(','); lot.k = num(l.k); }
+              lot.s = l.s || latestDate(e) || null;
               var mb = moaBase(e);
               if (mb && (!lot.s || lot.s < mb)) lot.s = mb;
             }
