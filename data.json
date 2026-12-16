@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-16 16:35:17",
-  "generated_at_et": "2026-12-16 02:35:17 EST",
+  "generated_at_kst": "2026-12-16 22:43:51",
+  "generated_at_et": "2026-12-16 08:43:51 EST",
   "data_asof": "2026-12-15",
   "kr_asof": null,
   "rsi_period": 14,
@@ -386,25 +386,20 @@
     }
   ],
   "fear_greed": {
-    "score": 22.1,
+    "score": 23.8,
     "rating": "extreme fear",
     "rating_ko": "극단적 공포",
-    "asof": "2026-12-15",
+    "asof": "2026-12-16",
     "prev_close": 22.1,
     "prev_week": 27.9,
     "prev_month": 31.1,
     "prev_year": 46.4,
-    "base3m": 29.3,
-    "change3m": -7.2,
-    "base3m_date": "2026-09-14",
-    "change1d": 0.0
+    "base3m": 27.0,
+    "change3m": -3.2,
+    "base3m_date": "2026-09-15",
+    "change1d": 1.7
   },
   "fear_greed_history": [
-    {
-      "d": "2026-09-14",
-      "v": 29.3,
-      "r": "fear"
-    },
     {
       "d": "2026-09-15",
       "v": 27.0,
@@ -727,12 +722,17 @@
     },
     {
       "d": "2026-12-14",
-      "v": 22.1,
+      "v": 23.8,
       "r": "extreme fear"
     },
     {
       "d": "2026-12-15",
-      "v": 22.1,
+      "v": 23.8,
+      "r": "extreme fear"
+    },
+    {
+      "d": "2026-12-16",
+      "v": 23.8,
       "r": "extreme fear"
     }
   ],
@@ -1174,7 +1174,7 @@
       "high3m": 759.66,
       "low3m": 608.45,
       "from_high3m_pct": -17.52,
-      "volume": 42917022,
+      "volume": 42917028,
       "market_state": null,
       "series": [
         {
@@ -1592,7 +1592,7 @@
       "high3m": 100.77,
       "low3m": 63.52,
       "from_high3m_pct": -34.43,
-      "volume": 4399913,
+      "volume": 4504828,
       "market_state": null,
       "series": [
         {
@@ -2010,7 +2010,7 @@
       "high3m": 84.25,
       "low3m": 41.2,
       "from_high3m_pct": -49.03,
-      "volume": 100134949,
+      "volume": 102363749,
       "market_state": null,
       "series": [
         {
@@ -2428,7 +2428,7 @@
       "high3m": 164.27,
       "low3m": 30.14,
       "from_high3m_pct": -81.65,
-      "volume": 243281758,
+      "volume": 252518386,
       "market_state": null,
       "series": [
         {
@@ -2846,7 +2846,7 @@
       "high3m": 196.5,
       "low3m": 123.4,
       "from_high3m_pct": -34.66,
-      "volume": 29174917,
+      "volume": 29310083,
       "market_state": null,
       "series": [
         {
