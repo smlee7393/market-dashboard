@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-16 22:43:51",
-  "generated_at_et": "2026-12-16 08:43:51 EST",
+  "generated_at_kst": "2026-12-16 23:31:40",
+  "generated_at_et": "2026-12-16 09:31:40 EST",
   "data_asof": "2026-12-15",
   "kr_asof": null,
   "rsi_period": 14,
@@ -386,7 +386,7 @@
     }
   ],
   "fear_greed": {
-    "score": 23.8,
+    "score": 23.9,
     "rating": "extreme fear",
     "rating_ko": "극단적 공포",
     "asof": "2026-12-16",
@@ -395,9 +395,9 @@
     "prev_month": 31.1,
     "prev_year": 46.4,
     "base3m": 27.0,
-    "change3m": -3.2,
+    "change3m": -3.1,
     "base3m_date": "2026-09-15",
-    "change1d": 1.7
+    "change1d": 1.8
   },
   "fear_greed_history": [
     {
@@ -722,17 +722,17 @@
     },
     {
       "d": "2026-12-14",
-      "v": 23.8,
+      "v": 23.9,
       "r": "extreme fear"
     },
     {
       "d": "2026-12-15",
-      "v": 23.8,
+      "v": 23.9,
       "r": "extreme fear"
     },
     {
       "d": "2026-12-16",
-      "v": 23.8,
+      "v": 23.9,
       "r": "extreme fear"
     }
   ],
@@ -1565,7 +1565,7 @@
       "rsi_series_first": 43.7,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Global Trading Session",
+        "status": "U.S. Trading Session",
         "used": false
       }
     },
@@ -1983,7 +1983,7 @@
       "rsi_series_first": 42.6,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Global Trading Session",
+        "status": "U.S. Trading Session",
         "used": false
       }
     },
@@ -2401,7 +2401,7 @@
       "rsi_series_first": 42.1,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Global Trading Session",
+        "status": "U.S. Trading Session",
         "used": false
       }
     },
@@ -2819,7 +2819,7 @@
       "rsi_series_first": 40.7,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Global Trading Session",
+        "status": "U.S. Trading Session",
         "used": false
       }
     },
@@ -3237,7 +3237,7 @@
       "rsi_series_first": 43.3,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Global Trading Session",
+        "status": "U.S. Trading Session",
         "used": false
       }
     }
