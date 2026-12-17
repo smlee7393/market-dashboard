@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-17 14:39:24",
-  "generated_at_et": "2026-12-17 00:39:24 EST",
+  "generated_at_kst": "2026-12-17 15:49:40",
+  "generated_at_et": "2026-12-17 01:49:40 EST",
   "data_asof": "2026-12-16",
   "kr_asof": null,
   "rsi_period": 14,
@@ -394,14 +394,14 @@
     "rating": "extreme fear",
     "rating_ko": "극단적 공포",
     "asof": "2026-12-16",
-    "prev_close": 22.1,
-    "prev_week": 27.9,
-    "prev_month": 31.1,
-    "prev_year": 46.4,
+    "prev_close": 22.6,
+    "prev_week": 24.5,
+    "prev_month": 26.0,
+    "prev_year": 37.7,
     "base3m": 27.0,
     "change3m": -4.4,
     "base3m_date": "2026-09-15",
-    "change1d": 0.5
+    "change1d": 0.0
   },
   "fear_greed_history": [
     {
@@ -1178,7 +1178,7 @@
       "high3m": 759.66,
       "low3m": 608.45,
       "from_high3m_pct": -15.89,
-      "volume": 49667290,
+      "volume": 49409253,
       "market_state": null,
       "series": [
         {
