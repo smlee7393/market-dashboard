@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-17 11:40:57",
-  "generated_at_et": "2026-12-16 21:40:57 EST",
+  "generated_at_kst": "2026-12-17 12:35:11",
+  "generated_at_et": "2026-12-16 22:35:11 EST",
   "data_asof": "2026-12-16",
   "kr_asof": null,
   "rsi_period": 14,
@@ -1569,7 +1569,7 @@
       "rsi_series_first": 52.8,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Closed",
+        "status": "Global Trading Session",
         "used": false
       }
     },
@@ -1987,7 +1987,7 @@
       "rsi_series_first": 51.8,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Closed",
+        "status": "Global Trading Session",
         "used": false
       }
     },
@@ -2405,7 +2405,7 @@
       "rsi_series_first": 51.2,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Closed",
+        "status": "Global Trading Session",
         "used": false
       }
     },
@@ -2823,7 +2823,7 @@
       "rsi_series_first": 47.2,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Closed",
+        "status": "Global Trading Session",
         "used": false
       }
     },
@@ -2838,18 +2838,18 @@
       "group": "market",
       "account": "",
       "asof": "2026-12-16",
-      "last": 136.68,
+      "last": 136.84,
       "prev_close": 128.4,
-      "change_pct": 6.45,
-      "ret3m": -21.01,
+      "change_pct": 6.57,
+      "ret3m": -20.92,
       "ret3m_base_date": "2026-09-17",
       "ret3m_base_close": 173.03,
-      "rsi": 47.9,
+      "rsi": 48.1,
       "rsi_state": "neutral",
       "rsi_label": "중립",
       "high3m": 196.5,
       "low3m": 123.4,
-      "from_high3m_pct": -30.44,
+      "from_high3m_pct": -30.36,
       "volume": 41884755,
       "market_state": null,
       "series": [
@@ -3233,19 +3233,16 @@
         },
         {
           "d": "2026-12-16",
-          "c": 136.68,
-          "r": 47.9,
-          "p": -21.01
+          "c": 136.84,
+          "r": 48.1,
+          "p": -20.92
         }
       ],
       "rsi_series_first": 50.0,
       "source": "stockanalysis.com",
       "quote_check": {
-        "status": "Closed",
-        "used": true,
-        "prev_close": 136.84,
-        "fixed": 136.68,
-        "source": "Nasdaq official last sale"
+        "status": "Global Trading Session",
+        "used": false
       }
     }
   ],
