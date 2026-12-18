@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-18 16:56:55",
-  "generated_at_et": "2026-12-18 02:56:55 EST",
+  "generated_at_kst": "2026-12-18 22:42:24",
+  "generated_at_et": "2026-12-18 08:42:24 EST",
   "data_asof": "2026-12-17",
   "kr_asof": null,
   "rsi_period": 14,
@@ -390,25 +390,20 @@
     }
   ],
   "fear_greed": {
-    "score": 32.0,
+    "score": 33.8,
     "rating": "fear",
     "rating_ko": "공포",
-    "asof": "2026-12-17",
+    "asof": "2026-12-18",
     "prev_close": 32.0,
     "prev_week": 27.8,
     "prev_month": 29.9,
     "prev_year": 42.4,
-    "base3m": 29.5,
-    "change3m": 2.5,
-    "base3m_date": "2026-09-16",
-    "change1d": 0.0
+    "base3m": 28.5,
+    "change3m": 5.3,
+    "base3m_date": "2026-09-17",
+    "change1d": 1.8
   },
   "fear_greed_history": [
-    {
-      "d": "2026-09-16",
-      "v": 29.5,
-      "r": "fear"
-    },
     {
       "d": "2026-09-17",
       "v": 28.5,
@@ -731,12 +726,17 @@
     },
     {
       "d": "2026-12-16",
-      "v": 32.0,
+      "v": 33.8,
       "r": "fear"
     },
     {
       "d": "2026-12-17",
-      "v": 32.0,
+      "v": 33.8,
+      "r": "fear"
+    },
+    {
+      "d": "2026-12-18",
+      "v": 33.8,
       "r": "fear"
     }
   ],
@@ -1178,7 +1178,7 @@
       "high3m": 759.66,
       "low3m": 608.45,
       "from_high3m_pct": -12.15,
-      "volume": 60190555,
+      "volume": 60298923,
       "market_state": null,
       "series": [
         {
@@ -1593,7 +1593,7 @@
       "high3m": 100.77,
       "low3m": 63.52,
       "from_high3m_pct": -25.79,
-      "volume": 5757525,
+      "volume": 5886473,
       "market_state": null,
       "series": [
         {
@@ -2008,7 +2008,7 @@
       "high3m": 84.25,
       "low3m": 41.2,
       "from_high3m_pct": -38.86,
-      "volume": 80376384,
+      "volume": 81716560,
       "market_state": null,
       "series": [
         {
@@ -2838,7 +2838,7 @@
       "high3m": 196.5,
       "low3m": 123.4,
       "from_high3m_pct": -24.29,
-      "volume": 39961975,
+      "volume": 41630641,
       "market_state": null,
       "series": [
         {
