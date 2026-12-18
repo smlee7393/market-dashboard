@@ -1,14 +1,14 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-19 05:59:57",
-  "generated_at_et": "2026-12-18 15:59:57 EST",
+  "generated_at_kst": "2026-12-19 06:30:30",
+  "generated_at_et": "2026-12-18 16:30:30 EST",
   "data_asof": "2026-12-18",
   "kr_asof": "2026-12-18",
   "rsi_period": 14,
   "window_sessions": 64,
   "fx": {
-    "usdkrw": 1344.58,
-    "asof": "2026-12-17",
+    "usdkrw": 1345.05,
+    "asof": "2026-12-18",
     "source": "Frankfurter (유럽중앙은행 고시)"
   },
   "fx_hist": [
