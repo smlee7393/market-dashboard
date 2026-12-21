@@ -484,7 +484,8 @@
     <div class="sheet-in">
       <div class="sheet-head"><b id="hold-title">✏️ 내 보유 입력</b><button class="x" id="hold-close" type="button" aria-label="닫기">×</button></div>
       <p class="sheet-note">🔒 여기 적은 내용은 <b>이 휴대폰에만</b> 저장돼요. 인터넷(GitHub)에는 올라가지 않아요.
-        평단은 증권사 앱의 <b>평균단가</b>를 그대로 적으세요 (미국은 <b>달러</b>, 한국은 <b>원</b>). 안 가진 종목은 비워 두면 돼요.<br>
+        증권사마다 <b>계좌를 따로</b> 적으세요 (＋ 계좌 추가) — 목록에도 증권사별로 따로 보여요. 안 가진 종목은 비워 두면 돼요.<br>
+        평단은 <b>수익률 계산용(선택)</b>이에요. 적으면 증권사 앱의 평균단가 그대로 쓰고, 모으기로 수량이 늘어도 바꾸지 않아요 (미국은 <b>달러</b>, 한국은 <b>원</b>).<br>
         🔁 <b>주식 모으기</b>를 하는 종목은 '매일 ○원씩 모으기'에 금액을 적어 두세요. 장이 열린 날마다 그날 종가(미국은 그날 환율)로 산 것으로 계산해 <b>수량·평단이 저절로 늘어나요</b>(추정).
         한 달에 한 번쯤 증권사 앱(토스·카카오페이 등)의 실제 수량·평단으로 고쳐 저장하면 다시 정확해져요.</p>
       <details class="pk-box" id="pick-box">
@@ -904,12 +905,10 @@
     });
     return { q: q, cost: cost, n: n, old: l.s < series[0].d };
   }
-  function effLot(e, l) {  // 화면에 쓰는 값 = 저장한 값 + 모으기 자동 반영분
+  function effLot(e, l) {  // 화면에 쓰는 값 = 저장한 값 + 모으기 자동 반영분 (수량만 늘고, 평단은 적어 둔 값 그대로)
     var q = num(l.q) > 0 ? num(l.q) : 0, p = num(l.p) > 0 ? num(l.p) : 0, add = autoAdd(e, l);
     if (add && add.q > 0) {
-      var q2 = q + add.q;
-      var p2 = (p > 0 || q === 0) ? ((q * p) + add.cost) / q2 : 0;
-      return { a: l.a, q: q2, p: p2, d: l.d, s: l.s, add: add };
+      return { a: l.a, q: q + add.q, p: p, d: l.d, s: l.s, add: add };
     }
     return { a: l.a, q: q, p: p, d: l.d, s: l.s, add: add };
   }
@@ -1068,18 +1067,9 @@
       '<span>3개월 <b class="' + cls(e.ret3m) + '">' + pct(e.ret3m) + '</b></span>' +
       (e.stale ? '<span class="stale-tag">직전 값</span>' : '') +
       '<span class="pill ' + esc(e.rsi_state) + '">RSI ' + (e.rsi === null || e.rsi === undefined ? '—' : Math.round(e.rsi)) + ' ' + esc(e.rsi_label) + '</span></div>');
+    // 보유는 증권사(계좌)별로 따로 한 줄씩 — 서로 합치지 않고, 평단도 보여 주지 않음
     var parts = acctParts(e);
-    var split = parts.length > 1;            // 계좌가 둘 이상이면 계좌별로 나눠서
-    if (pos) {
-      h += '<div class="r3">' + (split ? '<span class="r3-t">합계</span>' : '') + qtyStr(pos.q) + '주' +
-        (pos.avg ? ' · 평단 ' + priceStr(e, pos.avg) : ' · 평단 미입력') +
-        ' · 평가 ' + money(pos.value, kr) +
-        (pos.pnl === null ? '' : ' <b class="' + cls(pos.pnl) + '">' + money(pos.pnl, kr, true) + ' (' + pct(pos.pnlPct) + ')</b>') +
-        (pos.auto && !split ? '<span class="auto-tag">🔁 모으기 자동 반영' + (pos.addQ > 0 ? ' +' + qtyStr(Math.round(pos.addQ * 10000) / 10000) + '주' : '') +
-          (pos.old ? ' · 기준일이 오래돼 증권사 앱 숫자로 맞춰 주세요' : '') + '</span>' : '') +
-        (split ? parts.map(function (x) { return '<div class="r3-acct"><em>' + esc(x.a) + '</em>' + acctText(e, x) + '</div>'; }).join('') : '') +
-        '</div>';
-    } else if (parts.length) {               // 아직 산 게 없고 모으기만 설정된 경우 (예: 다음 거래일부터 시작)
+    if (parts.length) {
       h += '<div class="r3">' + parts.map(function (x) {
         return '<div class="r3-acct"><em>' + esc(x.a) + '</em>' + acctText(e, x) + '</div>';
       }).join('') + '</div>';
@@ -1114,9 +1104,10 @@
     var moa = [x.d > 0 ? '🔁 매일 ' + Math.round(x.d).toLocaleString('ko-KR') + '원' : '', x.md ? '🗓 매월 ' + x.md + '일 ' + qtyStr(x.k) + '주' : '']
       .filter(Boolean).join(' + ');
     if (!(x.q > 0)) return moa + ' 모으기 · ' + (x.md && !(x.s > (latestDate(e) || '')) ? '다음 매수 ' + x.next : startLabel(e, x.s));
-    return qtyStr(Math.round(x.q * 10000) / 10000) + '주' +
-      (x.avg ? ' · 평단 ' + priceStr(e, x.avg) : '') +
-      (x.pnlPct === null ? '' : ' <b class="' + cls(x.pnlPct) + '">' + pct(x.pnlPct) + '</b>') +
+    var kr = isKR(e), px = livePx(e);
+    var pnl = x.cost > 0 && px > 0 ? x.qKnown * px - x.cost : null;
+    return qtyStr(Math.round(x.q * 10000) / 10000) + '주 · 평가 ' + money(x.q * px, kr) +
+      (pnl === null ? '' : ' <b class="' + cls(pnl) + '">' + money(pnl, kr, true) + ' (' + pct(x.pnlPct) + ')</b>') +
       (moa ? ' · ' + moa + (x.addQ > 0 ? ' (+' + qtyStr(Math.round(x.addQ * 10000) / 10000) + '주)' : '') : '') +
       (x.old ? ' · 기준일이 오래돼 앱 숫자로 맞춰 주세요' : '');
   }
@@ -1160,7 +1151,7 @@
       });
     });
     if (!any) {
-      box.innerHTML = '<p class="pf-note">보유 수량과 평단을 한 번 입력하면 <b>내 평가금액·수익률</b>이 여기에 보여요.<br>' +
+      box.innerHTML = '<p class="pf-note">보유 수량을 한 번 입력하면 <b>내 평가금액</b>이 여기에 보여요 (평단까지 넣으면 수익률도).<br>' +
         '🔒 입력한 내용은 <b>이 휴대폰에만</b> 저장되고 인터넷에는 올라가지 않아요.</p>';
       return;
     }
@@ -1228,7 +1219,7 @@
         h += '<div class="h-item" data-sym="' + esc(e.symbol) + '">' +
           '<div class="h-name"><i style="background:' + esc(e.color) + '"></i><b>' + esc(nameOf(e)) + '</b><span>' + esc(e.desc || '') + '</span>' +
           '<button class="h-rm" type="button" data-rm="' + esc(e.symbol) + '">빼기</button></div>' +
-          '<div class="h-head"><span>계좌</span><span>수량</span><span>평단</span><span></span></div>' +
+          '<div class="h-head"><span>계좌</span><span>수량</span><span>평단(선택)</span><span></span></div>' +
           '<div class="h-lots">' + (lots.length ? lots.map(function (l) { return lotRow(e, l); }).join('') : lotRow(e, null)) + '</div>' +
           '<button class="h-add" type="button">+ 계좌 추가</button></div>';
       });
