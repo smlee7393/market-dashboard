@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-21 10:09:31",
-  "generated_at_et": "2026-12-20 20:09:31 EST",
+  "generated_at_kst": "2026-12-21 11:30:39",
+  "generated_at_et": "2026-12-20 21:30:39 EST",
   "data_asof": "2026-12-18",
   "kr_asof": null,
   "rsi_period": 14,
@@ -723,7 +723,7 @@
     },
     {
       "d": "2026-12-17",
-      "v": 40.4,
+      "v": 38.6,
       "r": "fear"
     },
     {
