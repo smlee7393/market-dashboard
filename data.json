@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-22 03:30:54",
-  "generated_at_et": "2026-12-21 13:30:54 EST",
+  "generated_at_kst": "2026-12-22 04:27:18",
+  "generated_at_et": "2026-12-21 14:27:18 EST",
   "data_asof": "2026-12-21",
   "kr_asof": null,
   "rsi_period": 14,
@@ -1162,19 +1162,19 @@
       "group": "market",
       "account": "",
       "asof": "2026-12-21",
-      "last": 675.77,
+      "last": 676.71,
       "prev_close": 677.9,
-      "change_pct": -0.31,
-      "ret3m": -9.59,
+      "change_pct": -0.18,
+      "ret3m": -9.47,
       "ret3m_base_date": "2026-09-22",
       "ret3m_base_close": 747.46,
-      "rsi": 55.4,
+      "rsi": 55.7,
       "rsi_state": "neutral",
       "rsi_label": "중립",
       "high3m": 759.66,
       "low3m": 608.45,
-      "from_high3m_pct": -11.04,
-      "volume": 25628977,
+      "from_high3m_pct": -10.92,
+      "volume": 22549800,
       "market_state": null,
       "series": [
         {
@@ -1557,9 +1557,9 @@
         },
         {
           "d": "2026-12-21",
-          "c": 675.77,
-          "r": 55.4,
-          "p": -9.59
+          "c": 676.71,
+          "r": 55.7,
+          "p": -9.47
         }
       ],
       "rsi_series_first": 67.7,
@@ -1577,19 +1577,19 @@
       "group": "market",
       "account": "",
       "asof": "2026-12-21",
-      "last": 76.9,
+      "last": 76.86,
       "prev_close": 77.1,
-      "change_pct": -0.26,
-      "ret3m": -21.39,
+      "change_pct": -0.31,
+      "ret3m": -21.43,
       "ret3m_base_date": "2026-09-22",
       "ret3m_base_close": 97.82,
-      "rsi": 54.6,
+      "rsi": 54.5,
       "rsi_state": "neutral",
       "rsi_label": "중립",
       "high3m": 100.77,
       "low3m": 63.52,
-      "from_high3m_pct": -23.69,
-      "volume": 3605235,
+      "from_high3m_pct": -23.73,
+      "volume": 2846179,
       "market_state": null,
       "series": [
         {
@@ -1972,9 +1972,9 @@
         },
         {
           "d": "2026-12-21",
-          "c": 76.9,
-          "r": 54.6,
-          "p": -21.39
+          "c": 76.86,
+          "r": 54.5,
+          "p": -21.43
         }
       ],
       "rsi_series_first": 67.3,
@@ -1992,19 +1992,19 @@
       "group": "market",
       "account": "",
       "asof": "2026-12-21",
-      "last": 53.66,
+      "last": 53.43,
       "prev_close": 53.88,
-      "change_pct": -0.41,
-      "ret3m": -33.61,
+      "change_pct": -0.84,
+      "ret3m": -33.9,
       "ret3m_base_date": "2026-09-22",
       "ret3m_base_close": 80.83,
-      "rsi": 53.5,
+      "rsi": 53.2,
       "rsi_state": "neutral",
       "rsi_label": "중립",
       "high3m": 84.25,
       "low3m": 41.2,
-      "from_high3m_pct": -36.31,
-      "volume": 54968696,
+      "from_high3m_pct": -36.58,
+      "volume": 42260985,
       "market_state": null,
       "series": [
         {
@@ -2387,9 +2387,9 @@
         },
         {
           "d": "2026-12-21",
-          "c": 53.66,
-          "r": 53.5,
-          "p": -33.61
+          "c": 53.43,
+          "r": 53.2,
+          "p": -33.9
         }
       ],
       "rsi_series_first": 67.0,
@@ -2407,19 +2407,19 @@
       "group": "market",
       "account": "",
       "asof": "2026-12-21",
-      "last": 42.38,
+      "last": 42.59,
       "prev_close": 45.27,
-      "change_pct": -6.38,
-      "ret3m": -72.11,
+      "change_pct": -5.92,
+      "ret3m": -71.97,
       "ret3m_base_date": "2026-09-22",
       "ret3m_base_close": 151.95,
-      "rsi": 47.5,
+      "rsi": 47.6,
       "rsi_state": "neutral",
       "rsi_label": "중립",
       "high3m": 164.27,
       "low3m": 30.14,
-      "from_high3m_pct": -74.2,
-      "volume": 146572761,
+      "from_high3m_pct": -74.07,
+      "volume": 141274910,
       "market_state": null,
       "series": [
         {
@@ -2802,9 +2802,9 @@
         },
         {
           "d": "2026-12-21",
-          "c": 42.38,
-          "r": 47.5,
-          "p": -72.11
+          "c": 42.59,
+          "r": 47.6,
+          "p": -71.97
         }
       ],
       "rsi_series_first": 61.7,
@@ -2822,19 +2822,19 @@
       "group": "market",
       "account": "",
       "asof": "2026-12-21",
-      "last": 145.66,
+      "last": 144.88,
       "prev_close": 148.74,
-      "change_pct": -2.07,
-      "ret3m": -23.71,
+      "change_pct": -2.6,
+      "ret3m": -24.12,
       "ret3m_base_date": "2026-09-22",
       "ret3m_base_close": 190.93,
-      "rsi": 53.2,
+      "rsi": 52.6,
       "rsi_state": "neutral",
       "rsi_label": "중립",
       "high3m": 196.5,
       "low3m": 123.4,
-      "from_high3m_pct": -25.87,
-      "volume": 24898911,
+      "from_high3m_pct": -26.27,
+      "volume": 15957367,
       "market_state": null,
       "series": [
         {
@@ -3217,9 +3217,9 @@
         },
         {
           "d": "2026-12-21",
-          "c": 145.66,
-          "r": 53.2,
-          "p": -23.71
+          "c": 144.88,
+          "r": 52.6,
+          "p": -24.12
         }
       ],
       "rsi_series_first": 64.2,
