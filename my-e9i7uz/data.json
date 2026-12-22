@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-22 16:59:56",
-  "generated_at_et": "2026-12-22 02:59:56 EST",
+  "generated_at_kst": "2026-12-22 22:49:44",
+  "generated_at_et": "2026-12-22 08:49:44 EST",
   "data_asof": "2026-12-21",
   "kr_asof": "2026-12-22",
   "rsi_period": 14,
@@ -382,25 +382,20 @@
     }
   ],
   "fear_greed": {
-    "score": 40.1,
+    "score": 42.4,
     "rating": "fear",
     "rating_ko": "공포",
-    "asof": "2026-12-21",
+    "asof": "2026-12-22",
     "prev_close": 40.1,
     "prev_week": 24.0,
     "prev_month": 18.6,
     "prev_year": 54.9,
-    "base3m": 33.9,
-    "change3m": 6.2,
-    "base3m_date": "2026-09-20",
-    "change1d": 0.0
+    "base3m": 35.2,
+    "change3m": 7.2,
+    "base3m_date": "2026-09-21",
+    "change1d": 2.3
   },
   "fear_greed_history": [
-    {
-      "d": "2026-09-20",
-      "v": 33.9,
-      "r": "fear"
-    },
     {
       "d": "2026-09-21",
       "v": 35.2,
@@ -723,12 +718,17 @@
     },
     {
       "d": "2026-12-20",
-      "v": 54.3,
-      "r": "neutral"
+      "v": 42.4,
+      "r": "fear"
     },
     {
       "d": "2026-12-21",
-      "v": 40.1,
+      "v": 42.4,
+      "r": "fear"
+    },
+    {
+      "d": "2026-12-22",
+      "v": 42.4,
       "r": "fear"
     }
   ],
@@ -1585,7 +1585,7 @@
       "high3m": 84.25,
       "low3m": 41.2,
       "from_high3m_pct": -35.68,
-      "volume": 78579409,
+      "volume": 79351936,
       "market_state": null,
       "series": [
         {
@@ -2000,7 +2000,7 @@
       "high3m": 196.5,
       "low3m": 123.4,
       "from_high3m_pct": -24.93,
-      "volume": 40704735,
+      "volume": 40730060,
       "market_state": null,
       "series": [
         {
@@ -3660,7 +3660,7 @@
       "high3m": 45.48,
       "low3m": 20.72,
       "from_high3m_pct": -20.34,
-      "volume": 25895560,
+      "volume": 25988651,
       "market_state": null,
       "series": [
         {
@@ -4075,7 +4075,7 @@
       "high3m": 1029.21,
       "low3m": 684.93,
       "from_high3m_pct": -20.12,
-      "volume": 2405560,
+      "volume": 2406894,
       "market_state": null,
       "series": [
         {
@@ -4490,7 +4490,7 @@
       "high3m": 184.31,
       "low3m": 145.44,
       "from_high3m_pct": -13.16,
-      "volume": 618488,
+      "volume": 618630,
       "market_state": null,
       "series": [
         {
@@ -6150,7 +6150,7 @@
       "high3m": 61.27,
       "low3m": 50.84,
       "from_high3m_pct": -9.74,
-      "volume": 7115043,
+      "volume": 7150944,
       "market_state": null,
       "series": [
         {
@@ -6565,7 +6565,7 @@
       "high3m": 53.37,
       "low3m": 48.13,
       "from_high3m_pct": -5.62,
-      "volume": 411282,
+      "volume": 411308,
       "market_state": null,
       "series": [
         {
@@ -6968,19 +6968,19 @@
       "group": "kr",
       "account": "삼성증권·카카오페이증권",
       "asof": "2026-12-22",
-      "last": 313000,
+      "last": 312000,
       "prev_close": 320000,
-      "change_pct": -2.19,
-      "ret3m": -14.6,
+      "change_pct": -2.5,
+      "ret3m": -14.87,
       "ret3m_base_date": "2026-09-18",
       "ret3m_base_close": 366500,
-      "rsi": 65.6,
+      "rsi": 65.0,
       "rsi_state": "strong",
       "rsi_label": "강세",
       "high3m": 366500,
       "low3m": 248500,
-      "from_high3m_pct": -14.6,
-      "volume": 1495372,
+      "from_high3m_pct": -14.87,
+      "volume": 1536074,
       "market_state": null,
       "series": [
         {
@@ -7363,9 +7363,9 @@
         },
         {
           "d": "2026-12-22",
-          "c": 313000,
-          "r": 65.6,
-          "p": -14.6
+          "c": 312000,
+          "r": 65.0,
+          "p": -14.87
         }
       ],
       "rsi_series_first": 36.9,
@@ -7383,19 +7383,19 @@
       "group": "kr",
       "account": "종합계좌",
       "asof": "2026-12-22",
-      "last": 56800,
+      "last": 56700,
       "prev_close": 58900,
-      "change_pct": -3.57,
-      "ret3m": -18.39,
+      "change_pct": -3.74,
+      "ret3m": -18.53,
       "ret3m_base_date": "2026-09-18",
       "ret3m_base_close": 69600,
-      "rsi": 50.6,
+      "rsi": 50.4,
       "rsi_state": "neutral",
       "rsi_label": "중립",
       "high3m": 75700,
       "low3m": 47250,
-      "from_high3m_pct": -24.97,
-      "volume": 206790,
+      "from_high3m_pct": -25.1,
+      "volume": 217221,
       "market_state": null,
       "series": [
         {
@@ -7778,9 +7778,9 @@
         },
         {
           "d": "2026-12-22",
-          "c": 56800,
-          "r": 50.6,
-          "p": -18.39
+          "c": 56700,
+          "r": 50.4,
+          "p": -18.53
         }
       ],
       "rsi_series_first": 47.6,
@@ -7810,7 +7810,7 @@
       "high3m": 222000,
       "low3m": 130800,
       "from_high3m_pct": -30.59,
-      "volume": 4438854,
+      "volume": 4725196,
       "market_state": null,
       "series": [
         {
