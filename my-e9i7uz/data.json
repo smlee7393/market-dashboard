@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-23 15:54:16",
-  "generated_at_et": "2026-12-23 01:54:16 EST",
+  "generated_at_kst": "2026-12-23 16:59:39",
+  "generated_at_et": "2026-12-23 02:59:39 EST",
   "data_asof": "2026-12-22",
   "kr_asof": "2026-12-23",
   "rsi_period": 14,
@@ -6984,7 +6984,7 @@
       "high3m": 362000,
       "low3m": 248500,
       "from_high3m_pct": -12.57,
-      "volume": 934106,
+      "volume": 939207,
       "market_state": null,
       "series": [
         {
@@ -7399,7 +7399,7 @@
       "high3m": 75700,
       "low3m": 47250,
       "from_high3m_pct": -23.51,
-      "volume": 186916,
+      "volume": 189778,
       "market_state": null,
       "series": [
         {
@@ -7802,19 +7802,19 @@
       "group": "kr",
       "account": "카카오페이증권",
       "asof": "2026-12-23",
-      "last": 154800,
+      "last": 155400,
       "prev_close": 154100,
-      "change_pct": 0.45,
-      "ret3m": -26.46,
+      "change_pct": 0.84,
+      "ret3m": -26.18,
       "ret3m_base_date": "2026-09-21",
       "ret3m_base_close": 210500,
-      "rsi": 49.6,
+      "rsi": 50.0,
       "rsi_state": "neutral",
       "rsi_label": "중립",
       "high3m": 222000,
       "low3m": 130800,
-      "from_high3m_pct": -30.27,
-      "volume": 4241255,
+      "from_high3m_pct": -30.0,
+      "volume": 4348491,
       "market_state": null,
       "series": [
         {
@@ -8197,9 +8197,9 @@
         },
         {
           "d": "2026-12-23",
-          "c": 154800,
-          "r": 49.6,
-          "p": -26.46
+          "c": 155400,
+          "r": 50.0,
+          "p": -26.18
         }
       ],
       "rsi_series_first": 60.6,
@@ -9059,7 +9059,7 @@
       "high3m": 20060,
       "low3m": 12791,
       "from_high3m_pct": -28.96,
-      "volume": 3420051,
+      "volume": 3421182,
       "market_state": null,
       "series": [
         {
@@ -10305,7 +10305,7 @@
       "high3m": 15388,
       "low3m": 13778,
       "from_high3m_pct": -4.93,
-      "volume": 741026,
+      "volume": 741037,
       "market_state": null,
       "series": [
         {
