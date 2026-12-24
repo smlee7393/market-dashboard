@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-24 17:00:05",
-  "generated_at_et": "2026-12-24 03:00:05 EST",
+  "generated_at_kst": "2026-12-24 22:48:48",
+  "generated_at_et": "2026-12-24 08:48:48 EST",
   "data_asof": "2026-12-23",
   "kr_asof": "2026-12-24",
   "rsi_period": 14,
@@ -390,25 +390,20 @@
     }
   ],
   "fear_greed": {
-    "score": 48.7,
+    "score": 52.9,
     "rating": "neutral",
     "rating_ko": "중립",
-    "asof": "2026-12-23",
+    "asof": "2026-12-24",
     "prev_close": 48.7,
     "prev_week": 37.4,
     "prev_month": 11.0,
     "prev_year": 58.0,
-    "base3m": 33.7,
-    "change3m": 15.0,
-    "base3m_date": "2026-09-22",
-    "change1d": 0.0
+    "base3m": 34.5,
+    "change3m": 18.4,
+    "base3m_date": "2026-09-23",
+    "change1d": 4.2
   },
   "fear_greed_history": [
-    {
-      "d": "2026-09-22",
-      "v": 33.7,
-      "r": "fear"
-    },
     {
       "d": "2026-09-23",
       "v": 34.5,
@@ -731,12 +726,17 @@
     },
     {
       "d": "2026-12-22",
-      "v": 48.7,
+      "v": 52.9,
       "r": "neutral"
     },
     {
       "d": "2026-12-23",
-      "v": 48.7,
+      "v": 52.9,
+      "r": "neutral"
+    },
+    {
+      "d": "2026-12-24",
+      "v": 52.9,
       "r": "neutral"
     }
   ],
@@ -1178,7 +1178,7 @@
       "high3m": 759.66,
       "low3m": 608.45,
       "from_high3m_pct": -10.85,
-      "volume": 30440039,
+      "volume": 30680517,
       "market_state": null,
       "series": [
         {
@@ -2008,7 +2008,7 @@
       "high3m": 196.5,
       "low3m": 123.4,
       "from_high3m_pct": -27.16,
-      "volume": 20147459,
+      "volume": 20150985,
       "market_state": null,
       "series": [
         {
@@ -3253,7 +3253,7 @@
       "high3m": 11.93,
       "low3m": 7.84,
       "from_high3m_pct": -16.43,
-      "volume": 24119193,
+      "volume": 24202198,
       "market_state": null,
       "series": [
         {
@@ -4083,7 +4083,7 @@
       "high3m": 1029.21,
       "low3m": 684.93,
       "from_high3m_pct": -20.84,
-      "volume": 1579026,
+      "volume": 1579507,
       "market_state": null,
       "series": [
         {
@@ -4498,7 +4498,7 @@
       "high3m": 184.31,
       "low3m": 145.44,
       "from_high3m_pct": -12.93,
-      "volume": 406276,
+      "volume": 406535,
       "market_state": null,
       "series": [
         {
@@ -5328,7 +5328,7 @@
       "high3m": 100.73,
       "low3m": 100.29,
       "from_high3m_pct": -0.4,
-      "volume": 25568464,
+      "volume": 25752087,
       "market_state": null,
       "series": [
         {
@@ -6573,7 +6573,7 @@
       "high3m": 53.37,
       "low3m": 48.13,
       "from_high3m_pct": -4.8,
-      "volume": 221624,
+      "volume": 221626,
       "market_state": null,
       "series": [
         {
@@ -6976,19 +6976,19 @@
       "group": "kr",
       "account": "삼성증권·카카오페이증권",
       "asof": "2026-12-24",
-      "last": 325500,
+      "last": 326000,
       "prev_close": 317000,
-      "change_pct": 2.68,
-      "ret3m": -10.08,
+      "change_pct": 2.84,
+      "ret3m": -9.94,
       "ret3m_base_date": "2026-09-22",
       "ret3m_base_close": 362000,
-      "rsi": 69.1,
+      "rsi": 69.2,
       "rsi_state": "strong",
       "rsi_label": "강세",
       "high3m": 362000,
       "low3m": 248500,
-      "from_high3m_pct": -10.08,
-      "volume": 1263140,
+      "from_high3m_pct": -9.94,
+      "volume": 1284936,
       "market_state": null,
       "series": [
         {
@@ -7371,9 +7371,9 @@
         },
         {
           "d": "2026-12-24",
-          "c": 325500,
-          "r": 69.1,
-          "p": -10.08
+          "c": 326000,
+          "r": 69.2,
+          "p": -9.94
         }
       ],
       "rsi_series_first": 35.6,
@@ -7403,7 +7403,7 @@
       "high3m": 75700,
       "low3m": 47250,
       "from_high3m_pct": -24.04,
-      "volume": 287304,
+      "volume": 301516,
       "market_state": null,
       "series": [
         {
@@ -7818,7 +7818,7 @@
       "high3m": 222000,
       "low3m": 130800,
       "from_high3m_pct": -29.14,
-      "volume": 3233466,
+      "volume": 3422303,
       "market_state": null,
       "series": [
         {
