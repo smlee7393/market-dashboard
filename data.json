@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-24 13:48:49",
-  "generated_at_et": "2026-12-23 23:48:49 EST",
+  "generated_at_kst": "2026-12-24 14:45:53",
+  "generated_at_et": "2026-12-24 00:45:53 EST",
   "data_asof": "2026-12-23",
   "kr_asof": null,
   "rsi_period": 14,
@@ -394,14 +394,14 @@
     "rating": "neutral",
     "rating_ko": "중립",
     "asof": "2026-12-23",
-    "prev_close": 44.1,
-    "prev_week": 28.2,
-    "prev_month": 14.9,
-    "prev_year": 58.6,
+    "prev_close": 48.7,
+    "prev_week": 37.4,
+    "prev_month": 11.0,
+    "prev_year": 58.0,
     "base3m": 33.7,
     "change3m": 15.0,
     "base3m_date": "2026-09-22",
-    "change1d": 4.6
+    "change1d": 0.0
   },
   "fear_greed_history": [
     {
