@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-24 15:54:40",
-  "generated_at_et": "2026-12-24 01:54:40 EST",
+  "generated_at_kst": "2026-12-24 17:00:05",
+  "generated_at_et": "2026-12-24 03:00:05 EST",
   "data_asof": "2026-12-23",
   "kr_asof": "2026-12-24",
   "rsi_period": 14,
@@ -6976,19 +6976,19 @@
       "group": "kr",
       "account": "삼성증권·카카오페이증권",
       "asof": "2026-12-24",
-      "last": 326500,
+      "last": 325500,
       "prev_close": 317000,
-      "change_pct": 3.0,
-      "ret3m": -9.81,
+      "change_pct": 2.68,
+      "ret3m": -10.08,
       "ret3m_base_date": "2026-09-22",
       "ret3m_base_close": 362000,
-      "rsi": 69.4,
+      "rsi": 69.1,
       "rsi_state": "strong",
       "rsi_label": "강세",
       "high3m": 362000,
       "low3m": 248500,
-      "from_high3m_pct": -9.81,
-      "volume": 1257305,
+      "from_high3m_pct": -10.08,
+      "volume": 1263140,
       "market_state": null,
       "series": [
         {
@@ -7371,9 +7371,9 @@
         },
         {
           "d": "2026-12-24",
-          "c": 326500,
-          "r": 69.4,
-          "p": -9.81
+          "c": 325500,
+          "r": 69.1,
+          "p": -10.08
         }
       ],
       "rsi_series_first": 35.6,
@@ -7391,19 +7391,19 @@
       "group": "kr",
       "account": "종합계좌",
       "asof": "2026-12-24",
-      "last": 57600,
+      "last": 57500,
       "prev_close": 58000,
-      "change_pct": -0.69,
-      "ret3m": -19.44,
+      "change_pct": -0.86,
+      "ret3m": -19.58,
       "ret3m_base_date": "2026-09-22",
       "ret3m_base_close": 71500,
-      "rsi": 51.9,
+      "rsi": 51.7,
       "rsi_state": "neutral",
       "rsi_label": "중립",
       "high3m": 75700,
       "low3m": 47250,
-      "from_high3m_pct": -23.91,
-      "volume": 283425,
+      "from_high3m_pct": -24.04,
+      "volume": 287304,
       "market_state": null,
       "series": [
         {
@@ -7786,9 +7786,9 @@
         },
         {
           "d": "2026-12-24",
-          "c": 57600,
-          "r": 51.9,
-          "p": -19.44
+          "c": 57500,
+          "r": 51.7,
+          "p": -19.58
         }
       ],
       "rsi_series_first": 52.0,
@@ -7806,19 +7806,19 @@
       "group": "kr",
       "account": "카카오페이증권",
       "asof": "2026-12-24",
-      "last": 157000,
+      "last": 157300,
       "prev_close": 155900,
-      "change_pct": 0.71,
-      "ret3m": -26.12,
+      "change_pct": 0.9,
+      "ret3m": -25.98,
       "ret3m_base_date": "2026-09-22",
       "ret3m_base_close": 212500,
-      "rsi": 51.1,
+      "rsi": 51.3,
       "rsi_state": "neutral",
       "rsi_label": "중립",
       "high3m": 222000,
       "low3m": 130800,
-      "from_high3m_pct": -29.28,
-      "volume": 3186662,
+      "from_high3m_pct": -29.14,
+      "volume": 3233466,
       "market_state": null,
       "series": [
         {
@@ -8201,9 +8201,9 @@
         },
         {
           "d": "2026-12-24",
-          "c": 157000,
-          "r": 51.1,
-          "p": -26.12
+          "c": 157300,
+          "r": 51.3,
+          "p": -25.98
         }
       ],
       "rsi_series_first": 61.5,
@@ -8648,7 +8648,7 @@
       "high3m": 14188,
       "low3m": 9590,
       "from_high3m_pct": -20.0,
-      "volume": 404784,
+      "volume": 404785,
       "market_state": null,
       "series": [
         {
@@ -9893,7 +9893,7 @@
       "high3m": 10366,
       "low3m": 8470,
       "from_high3m_pct": -11.2,
-      "volume": 1272887,
+      "volume": 1272888,
       "market_state": null,
       "series": [
         {
