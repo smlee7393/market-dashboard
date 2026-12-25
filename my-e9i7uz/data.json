@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "generated_at_kst": "2026-12-25 09:48:27",
-  "generated_at_et": "2026-12-24 19:48:27 EST",
+  "generated_at_kst": "2026-12-25 10:55:15",
+  "generated_at_et": "2026-12-24 20:55:15 EST",
   "data_asof": "2026-12-24",
   "kr_asof": "2026-12-24",
   "rsi_period": 14,
@@ -1178,7 +1178,7 @@
       "high3m": 759.66,
       "low3m": 608.45,
       "from_high3m_pct": -10.38,
-      "volume": 18437047,
+      "volume": 18421606,
       "market_state": null,
       "series": [
         {
@@ -5743,7 +5743,7 @@
       "high3m": 54.11,
       "low3m": 47.83,
       "from_high3m_pct": -5.53,
-      "volume": 1337484,
+      "volume": 1334233,
       "market_state": null,
       "series": [
         {
