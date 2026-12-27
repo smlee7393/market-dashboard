@@ -497,23 +497,28 @@ def _money(s):
         return None
 
 
+_NASDAQ_FAILS = [0]   # 연속 2번 응답이 없으면 이번 실행에서는 더 묻지 않음 (종목마다 20초씩 기다리지 않게)
+
+
 def fetch_nasdaq_quote(symbol: str, offline: bool = False, kind: str = "etf"):
     """{'price','date','status','is_real_time'} 또는 None. 실패는 조용히 무시."""
     if symbol.startswith("^"):
         return None
     fname = "nasdaq_" + re.sub(r"[^A-Za-z0-9]+", "_", symbol) + ".json"
     raw = None
-    if not offline:
+    if not offline and _NASDAQ_FAILS[0] < 2:
         assetclass = "stocks" if kind == "stock" else "etf"
         url = (f"https://api.nasdaq.com/api/quote/{urllib.parse.quote(symbol)}"
                f"/info?assetclass={assetclass}")
         try:
             raw = http_get(url, headers={"Accept": "application/json",
                                          "Referer": "https://www.nasdaq.com/"},
-                           retries=1, timeout=20)
+                           retries=1, timeout=10)
             write_cache(fname, raw)
-        except RuntimeError:
-            pass
+            _NASDAQ_FAILS[0] = 0
+        except RuntimeError as exc:
+            _NASDAQ_FAILS[0] += 1
+            print(f"  ! {symbol} Nasdaq 확인 실패 (시세는 그대로 사용): {str(exc)[-60:]}", file=sys.stderr)
     if raw is None:
         raw = read_cache(fname)
         if raw is None:
@@ -1201,6 +1206,7 @@ def write_catalog(cat: dict, path: str = CATALOG_JSON_PATH) -> bool:
 #   하루에 한 번(시장마다 장 마감 뒤)만 새로 받음. 공개된 기업 정보만 있고 개인 정보는 없음.
 # ----------------------------------------------------------------------------
 FUND_JSON_PATH = os.path.join(MY_DIR, "fund.json")
+FUND_BUDGET_SEC = 90
 _UNIT = {"T": 1e12, "B": 1e9, "M": 1e6, "K": 1e3}
 
 
@@ -1369,28 +1375,36 @@ def build_fund(offline: bool = False, force: bool = False, now_utc: dt.datetime 
             due.add(m)
     items = {k: v for k, v in (prev.get("items") or {}).items() if k in specs}
     missing = set(prev.get("missing") or [])
-    todo = [k for k, (m, _) in specs.items() if m in due or (k not in items and k not in missing)]
-    if not todo:
-        return None
     today = now_utc.astimezone(KST).strftime("%Y-%m-%d")
+    # 지난 실행에서 시간이 모자라 남은 종목부터 이어서 (오늘 이미 받은 것은 건너뜀)
+    todo = [k for k, (m, _) in specs.items()
+            if (m in due and (force or items.get(k, {}).get("u") != today)) or (k not in items and k not in missing)]
+    if not todo and not due:
+        return None
+    todo.sort(key=lambda k: items.get(k, {}).get("u", ""))
+
+    t0, ok, skipped = time.time(), 0, set()
 
     def one(sym):
         m, kind = specs[sym]
+        if time.time() - t0 > FUND_BUDGET_SEC:   # 조회처가 느린 날에도 시세 갱신이 늦어지지 않게
+            return sym, None, "SKIP"
         try:
             it = _fund_kr(sym, kind) if m == "KR" else _fund_us(sym, kind)
             it["u"] = today
             return sym, it, None
         except Exception as exc:  # noqa: BLE001
             return sym, None, str(exc)[:140]
-    t0, ok = time.time(), 0
     with ThreadPoolExecutor(max_workers=CATALOG_WORKERS) as ex:
         for sym, it, err in ex.map(one, todo):
             if it:
                 items[sym] = it
                 ok += 1
+            elif err == "SKIP":
+                skipped.add(specs[sym][0])
             else:
                 print(f"  ✗ 분석 자료 {sym}: {err}", file=sys.stderr)
-    for m in due:
+    for m in due - skipped:                      # 남은 종목이 있는 시장은 다음 실행에서 이어서 받음
         refreshed[m] = now_utc.isoformat(timespec="seconds")
     miss = sorted(k for k in specs if k not in items)
     print(f"\n종목 분석 자료: {ok}/{len(todo)}개 새로 받음 ({time.time() - t0:.0f}초) · 없음 {miss or '-'}")
