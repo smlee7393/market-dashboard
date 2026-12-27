@@ -1342,6 +1342,8 @@ def _fund_kr(code: str, kind: str) -> dict:
         y = _nv_fin(base, "annual")
         out["base"] = base
     out["y"], out["q"] = y, _nv_fin(base, "quarter")
+    if code[-1] != "0":               # 우선주는 공시가 본주(보통주) 이름으로 올라옴
+        base = code[:5] + "0"
     out["dis"] = [{"d": str(d.get("datetime"))[:10], "t": re.sub(r"^.{1,30}?\((?:주|유)\)\s*|^\(주\)\S+\s*", "", str(d.get("title") or ""))}
                   for d in _nv(f"{base}/disclosure?page=1&pageSize=6")]
     return _clean(out)
@@ -1357,7 +1359,7 @@ def build_fund(offline: bool = False, force: bool = False, now_utc: dt.datetime 
     except Exception:  # noqa: BLE001
         prev = {}
     specs: dict = {}
-    for s in list(MY_SYMBOLS) + list(PUBLIC_SYMBOLS) + load_catalog_specs():
+    for s in list(MY_SYMBOLS) + load_catalog_specs():
         specs.setdefault(s["sym"], (s["market"], s["kind"]))
     refreshed = dict(prev.get("refreshed") or {})
     due = set()
