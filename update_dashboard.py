@@ -1196,6 +1196,215 @@ def write_catalog(cat: dict, path: str = CATALOG_JSON_PATH) -> bool:
     return True
 
 
+# ----------------------------------------------------------------------------
+# 내 전용 화면 '🔍 종목 분석' 자료 (공시·실적·빚·현금 등) → my-e9i7uz/fund.json
+#   하루에 한 번(시장마다 장 마감 뒤)만 새로 받음. 공개된 기업 정보만 있고 개인 정보는 없음.
+# ----------------------------------------------------------------------------
+FUND_JSON_PATH = os.path.join(MY_DIR, "fund.json")
+_UNIT = {"T": 1e12, "B": 1e9, "M": 1e6, "K": 1e3}
+
+
+def _fnum(v):
+    """'1,862,545' / '14.42B' / '+47.2%' / '$0.70' / '11.39배' → 숫자. 없으면 None."""
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return float(v)
+    m = re.match(r"^\s*([+-]?)\$?(-?[\d,]*\.?\d+)\s*([TBMK]?)", str(v or ""))
+    if not m:
+        return None
+    try:
+        x = float(m.group(2).replace(",", "")) * _UNIT.get(m.group(3), 1)
+    except ValueError:
+        return None
+    return -x if m.group(1) == "-" else x
+
+
+def _svelte(text: str) -> list[dict]:
+    """stockanalysis.com __data.json(번호로 서로 가리키는 압축 형식) → 보통 dict 목록"""
+    def hyd(a, i, depth=0):
+        if not isinstance(i, int) or i < 0 or i >= len(a) or depth > 12:
+            return None
+        v = a[i]
+        if isinstance(v, dict):
+            return {k: hyd(a, j, depth + 1) for k, j in v.items()}
+        if isinstance(v, list):
+            return [hyd(a, j, depth + 1) for j in v]
+        return v
+    out = []
+    for nd in json.loads(text).get("nodes") or []:
+        if nd and nd.get("data"):
+            d = hyd(nd["data"], 0)
+            if isinstance(d, dict):
+                out.append(d)
+    return out
+
+
+def _sa_page(path: str) -> dict:
+    merged: dict = {}
+    for d in _svelte(http_get(f"https://stockanalysis.com/{path}/__data.json",
+                              headers={"Accept": "application/json"}, retries=2, timeout=20)):
+        merged.update(d)
+    return merged
+
+
+def _iso(s):
+    for f in ("%b %d, %Y", "%Y-%m-%d"):
+        try:
+            return dt.datetime.strptime(str(s), f).strftime("%Y-%m-%d")
+        except ValueError:
+            pass
+    return None
+
+
+def _clean(d: dict) -> dict:
+    return {k: (round(v, 4) if isinstance(v, float) else v) for k, v in d.items() if v not in (None, "", [], {})}
+
+
+def _fund_us(sym: str, kind: str) -> dict:
+    low = sym.lower()
+    ov = _sa_page(("etf/" if kind == "etf" else "stocks/") + low)
+    info = ov.get("info") or {}
+    q = info.get("quote") or {}
+    tbl = {r.get("t"): r.get("v") for r in ov.get("infoTable") or [] if isinstance(r, dict)}
+    dy = re.search(r"\(([\d.]+)%\)", str(ov.get("dividend") or ""))
+    out = {"h52": q.get("h52"), "l52": q.get("l52"), "beta": _fnum(ov.get("beta")), "dy": float(dy.group(1)) if dy else None,
+           "exd": _iso(ov.get("exDividendDate") or ov.get("exDivDate")), "per": _fnum(ov.get("peRatio"))}
+    if kind == "etf":
+        ht = ov.get("holdingsTable") or {}
+        out.update(aum=_fnum(ov.get("aum")), fee=_fnum(ov.get("expenseRatio")), freq=ov.get("payoutFrequency"),
+                   idx=tbl.get("Index Tracked"), iss=tbl.get("Provider"), nh=_fnum(ov.get("holdings")),
+                   hold=[[h.get("n"), h.get("as")] for h in (ht.get("top10") and ht.get("holdings") or ht.get("holdings") or [])[:5]
+                         if isinstance(h, dict) and h.get("n")], top10=_fnum(ht.get("top10")))
+        return _clean(out)
+    st: dict = {}
+    for sec in _sa_page(f"stocks/{low}/statistics").values():
+        if isinstance(sec, dict) and isinstance(sec.get("data"), list):
+            for r in sec["data"]:
+                if isinstance(r, dict) and r.get("id"):
+                    v = _fnum(r.get("hover"))
+                    st[r["id"]] = v if v is not None else _fnum(r.get("value"))
+    tg = re.match(r"([\d.,]+)", str(ov.get("target") or ""))
+    out.update(mc=st.get("marketcap") or _fnum(ov.get("marketCap")), fper=_fnum(ov.get("forwardPE")), pbr=st.get("pb"), psr=st.get("ps"),
+               rev=st.get("revenue"), op=st.get("opinc"), ni=st.get("netinc"), rg=_fnum(ov.get("revenueGrowth")), roe=st.get("roe"),
+               cash=st.get("totalcash"), debt=st.get("debt"), ncash=st.get("netcash"), de=st.get("debtEquity"), cr=st.get("currentRatio"),
+               icov=st.get("interestCoverage"), dil=st.get("sharesgrowthyoy"), short=st.get("shortFloat"), ch1y=st.get("ch1y"),
+               an=ov.get("analysts") if ov.get("analysts") != "n/a" else None, tg=_fnum(tg.group(1)) if tg else None,
+               ed=_iso(ov.get("earningsDate")), sec=tbl.get("Sector"),
+               y=[{"p": str(r.get("year")), "r": r.get("revenue"), "n": r.get("earnings")} for r in (ov.get("financialChart") or [])[-4:] if isinstance(r, dict)])
+    try:
+        ev = _sa_page(f"filings/{info.get('filingsLinkSymbol') or sym}").get("events") or []
+        out["dis"] = [{"d": e[1], "t": e[0], "k": [x[1] for x in (e[2] or []) if isinstance(x, list) and len(x) > 1]}
+                      for e in ev[:5] if isinstance(e, list) and len(e) > 2]
+    except Exception:  # noqa: BLE001 - 공시 목록이 없는 종목(외국 기업 등)
+        pass
+    return _clean(out)
+
+
+def _nv(path: str):
+    return json.loads(http_get(f"https://m.stock.naver.com/api/stock/{path}",
+                               headers={"Referer": "https://m.stock.naver.com/", "Accept": "application/json"}, retries=2, timeout=20))
+
+
+def _nv_fin(code: str, period: str) -> list[dict]:
+    fi = _nv(f"{code}/finance/{period}").get("financeInfo") or {}
+    rows = {r.get("title"): r.get("columns") or {} for r in fi.get("rowList") or []}
+    out = []
+    for t in fi.get("trTitleList") or []:
+        k = t.get("key")
+        g = lambda n: _fnum((rows.get(n) or {}).get(k, {}).get("value"))  # noqa: E731,B023
+        out.append(_clean({"p": k, "e": 1 if t.get("isConsensus") == "Y" else None, "r": g("매출액"), "o": g("영업이익"), "n": g("당기순이익"),
+                           "opm": g("영업이익률"), "roe": g("ROE"), "dr": g("부채비율"), "qr": g("당좌비율")}))
+    return out
+
+
+def _fund_kr(code: str, kind: str) -> dict:
+    j = _nv(f"{code}/integration")
+    ti: dict = {}
+    for r in j.get("totalInfos") or []:
+        ti[r.get("code")] = r.get("value")
+    g = lambda *ks: next((x for x in (_fnum(ti.get(k)) for k in ks) if x is not None), None)  # noqa: E731
+    out = {"h52": g("highPriceOf52WeeksAdjusted", "highPriceOf52Weeks"), "l52": g("lowPriceOf52WeeksAdjusted", "lowPriceOf52Weeks")}
+    deals = (j.get("dealTrendInfos") or [])[:5]
+    if deals:
+        s = lambda k: sum(_fnum(d.get(k)) or 0 for d in deals)  # noqa: E731
+        out["flow"] = {"n": len(deals), "f": s("foreignerPureBuyQuant"), "o": s("organPureBuyQuant"), "i": s("individualPureBuyQuant")}
+    if j.get("stockEndType") == "etf" or kind == "etf":
+        k = j.get("etfKeyIndicator") or {}
+        out.update(aumt=k.get("totalNav") or k.get("marketValue"), fee=_fnum(k.get("totalFee")), dy=_fnum(k.get("dividendYieldTtm")),
+                   idx=ti.get("etfBaseIdx"), iss=k.get("issuerName"), r1m=_fnum(k.get("returnRate1m")), r3m=_fnum(k.get("returnRate3m")),
+                   r1y=_fnum(k.get("returnRate1y")))
+        return _clean(out)
+    out.update(mct=ti.get("marketValue"), per=g("per"), fper=g("cnsPer"), pbr=g("pbr"), dy=g("dividendYieldRatio"), fr=g("foreignRate"),
+               rp=[{"d": r.get("wdt"), "b": r.get("bnm"), "t": r.get("tit")} for r in (j.get("researches") or [])[:3]])
+    base = code
+    y = _nv_fin(base, "annual")
+    if not y and code[-1] != "0":     # 우선주는 본주(보통주)의 실적·공시를 씀
+        base = code[:5] + "0"
+        y = _nv_fin(base, "annual")
+        out["base"] = base
+    out["y"], out["q"] = y, _nv_fin(base, "quarter")
+    if code[-1] != "0":               # 우선주는 공시가 본주(보통주) 이름으로 올라옴
+        base = code[:5] + "0"
+    out["dis"] = [{"d": str(d.get("datetime"))[:10], "t": re.sub(r"^.{1,30}?\((?:주|유)\)\s*|^\(주\)\S+\s*", "", str(d.get("title") or ""))}
+                  for d in _nv(f"{base}/disclosure?page=1&pageSize=6")]
+    return _clean(out)
+
+
+def build_fund(offline: bool = False, force: bool = False, now_utc: dt.datetime | None = None) -> dict | None:
+    if offline or not os.path.isdir(MY_DIR):
+        return None
+    now_utc = now_utc or dt.datetime.now(dt.timezone.utc)
+    try:
+        with open(FUND_JSON_PATH, "r", encoding="utf-8") as fh:
+            prev = json.load(fh) or {}
+    except Exception:  # noqa: BLE001
+        prev = {}
+    specs: dict = {}
+    for s in list(MY_SYMBOLS) + load_catalog_specs():
+        specs.setdefault(s["sym"], (s["market"], s["kind"]))
+    refreshed = dict(prev.get("refreshed") or {})
+    due = set()
+    for m, (tz, _o, final_min) in CATALOG_SESSIONS.items():
+        last = _parse_iso(refreshed.get(m))
+        if force or last is None or last < _last_final_mark(now_utc, tz, final_min):
+            due.add(m)
+    items = {k: v for k, v in (prev.get("items") or {}).items() if k in specs}
+    missing = set(prev.get("missing") or [])
+    todo = [k for k, (m, _) in specs.items() if m in due or (k not in items and k not in missing)]
+    if not todo:
+        return None
+    today = now_utc.astimezone(KST).strftime("%Y-%m-%d")
+
+    def one(sym):
+        m, kind = specs[sym]
+        try:
+            it = _fund_kr(sym, kind) if m == "KR" else _fund_us(sym, kind)
+            it["u"] = today
+            return sym, it, None
+        except Exception as exc:  # noqa: BLE001
+            return sym, None, str(exc)[:140]
+    t0, ok = time.time(), 0
+    with ThreadPoolExecutor(max_workers=CATALOG_WORKERS) as ex:
+        for sym, it, err in ex.map(one, todo):
+            if it:
+                items[sym] = it
+                ok += 1
+            else:
+                print(f"  ✗ 분석 자료 {sym}: {err}", file=sys.stderr)
+    for m in due:
+        refreshed[m] = now_utc.isoformat(timespec="seconds")
+    miss = sorted(k for k in specs if k not in items)
+    print(f"\n종목 분석 자료: {ok}/{len(todo)}개 새로 받음 ({time.time() - t0:.0f}초) · 없음 {miss or '-'}")
+    return {"schema": 1, "refreshed": refreshed, "missing": miss, "items": {k: items[k] for k in sorted(items)}}
+
+
+def write_fund(f: dict) -> None:
+    head = json.dumps({k: v for k, v in f.items() if k != "items"}, ensure_ascii=False, separators=(",", ":"))[:-1]
+    body = ",\n".join(json.dumps(k) + ":" + json.dumps(v, ensure_ascii=False, separators=(",", ":")) for k, v in f["items"].items())
+    with open(FUND_JSON_PATH, "w", encoding="utf-8") as fh:
+        fh.write(head + ',"items":{\n' + body + "\n}}\n")
+    print(f"  → 저장: {os.path.relpath(FUND_JSON_PATH, ROOT)} ({os.path.getsize(FUND_JSON_PATH):,} bytes)")
+
+
 def _inject_one(path: str, blob: str) -> int:
     with open(path, "r", encoding="utf-8") as fh:
         html = fh.read()
@@ -1282,6 +1491,13 @@ def main() -> int:
         write_outputs(mine, MY_DATA_JSON_PATH, [MY_INDEX_PATH], inject=not args.no_inject)
     if cat:
         write_catalog(cat)
+    if not args.no_catalog:
+        try:
+            fund = build_fund(offline=args.offline, force=args.catalog_force)
+            if fund:
+                write_fund(fund)
+        except Exception as exc:  # noqa: BLE001 - 분석 자료가 실패해도 시세는 그대로 갱신
+            print(f"  ✗ 종목 분석 자료 실패: {exc}", file=sys.stderr)
     return 0
 
 

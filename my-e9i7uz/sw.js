@@ -7,11 +7,12 @@
  *
  * 이 파일을 고칠 때는 VERSION만 바꾸면 휴대폰의 앱이 새 버전으로 바뀝니다.
  */
-var VERSION = 'v2-2026-12-12';
+var VERSION = 'v3-2026-12-28';
 var CACHE = 'my-dash-' + VERSION;
 var SCOPE = self.registration.scope;          // 예: https://smlee7393.github.io/market-dashboard/my-e9i7uz/
 var PAGE_KEY = SCOPE;                         // 화면 저장 위치
 var DATA_KEY = SCOPE + 'data.json';           // data.json 저장 위치(?t= 꼬리표 없이)
+var FUND_KEY = SCOPE + 'fund.json';          // 🔍 종목 분석 자료
 var CAT_KEY = new URL('../catalog.json', SCOPE).href;   // ＋ 직접 추가한 종목 시세 (한 단계 위 폴더)
 var PAGE_TIMEOUT_MS = 4000;                   // 인터넷이 너무 느리면 4초 뒤 저장본부터 보여 줌
 var PRECACHE = [
@@ -114,11 +115,12 @@ self.addEventListener('fetch', function (event) {
   }
 
   // 2) data.json (?t= 꼬리표가 붙어 와도 하나로 저장)
-  if (clean === DATA_KEY) {
+  if (clean === DATA_KEY || clean === FUND_KEY) {
+    var dkey = clean;
     var dataP = fetch(req).then(function (res) {
-      return (res && res.ok) ? saveCopy(DATA_KEY, res).then(function () { return res; }) : res;
+      return (res && res.ok) ? saveCopy(dkey, res).then(function () { return res; }) : res;
     });
-    event.respondWith(networkFirst(dataP, DATA_KEY, 0, function () {
+    event.respondWith(networkFirst(dataP, dkey, 0, function () {
       return new Response('{"error":"offline"}', {
         status: 503, headers: { 'Content-Type': 'application/json; charset=utf-8' }
       });
