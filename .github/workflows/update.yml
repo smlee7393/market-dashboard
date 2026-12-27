@@ -56,6 +56,7 @@ jobs:
           git add catalog.json 2>/dev/null || true
           # 내 전용 화면(숨은 주소)도 함께
           git add my-e9i7uz/data.json my-e9i7uz/index.html 2>/dev/null || true
+          git add my-e9i7uz/fund.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "변경 없음 — 커밋 생략 (장 마감 등)"
             echo "changed=false" >> "$GITHUB_OUTPUT"
