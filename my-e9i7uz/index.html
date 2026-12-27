@@ -2664,11 +2664,13 @@
         if (pay >= today) out.push({ ex: ex, pay: pay, amt: avg, sure: false });
       }
     } else {                                            // 분기·1년: 작년 같은 때 배당을 1년 뒤로
+      var yr = h.filter(function (x) { return dayGap(x[0], last[0]) < 350; }).map(function (x) { return x[2]; }).sort(function (a, b) { return a - b; });
+      var med = yr[Math.floor((yr.length - 1) / 2)];     // 어쩌다 한 번 나온 특별배당은 예상에 넣지 않음
       h.forEach(function (x) {
         if (dayGap(x[0], last[0]) >= 350) return;
         var e2 = weekday(addMonths(x[0], 12)), p2 = weekday(addMonths(x[1], 12));
         if (p2 < today || p2 >= end || out.some(function (o) { return o.sure && Math.abs(dayGap(o.ex, e2)) < 45; })) return;
-        out.push({ ex: e2, pay: p2, amt: x[2], sure: false });
+        out.push({ ex: e2, pay: p2, amt: yr.length >= 3 && x[2] > med * 3 ? med : x[2], sure: false });
       });
     }
     return out;

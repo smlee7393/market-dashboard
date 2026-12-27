@@ -1214,7 +1214,7 @@ def _fnum(v):
     """'1,862,545' / '14.42B' / '+47.2%' / '$0.70' / '11.39배' → 숫자. 없으면 None."""
     if isinstance(v, (int, float)) and not isinstance(v, bool):
         return float(v)
-    m = re.match(r"^\s*([+-]?)\$?(-?[\d,]*\.?\d+)\s*([TBMK]?)", str(v or ""))
+    m = re.match(r"^\s*([+-]?)\$?(-?[\d,]*\.?\d+)\s*((?:[TBMK](?![A-Za-z]))?)", str(v or ""))
     if not m:
         return None
     try:
