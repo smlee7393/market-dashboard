@@ -7,7 +7,7 @@
  *
  * 이 파일을 고칠 때는 VERSION만 바꾸면 휴대폰의 앱이 새 버전으로 바뀝니다.
  */
-var VERSION = 'v3-2026-12-28';
+var VERSION = 'v4-2026-12-28';
 var CACHE = 'my-dash-' + VERSION;
 var SCOPE = self.registration.scope;          // 예: https://smlee7393.github.io/market-dashboard/my-e9i7uz/
 var PAGE_KEY = SCOPE;                         // 화면 저장 위치
