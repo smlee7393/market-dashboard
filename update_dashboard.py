@@ -1355,6 +1355,18 @@ def _fund_kr(code: str, kind: str) -> dict:
     return _clean(out)
 
 
+def _fund_div(sym: str, market: str, kind: str) -> list:
+    """최근 배당 [[배당락일, 지급일, 1주당 금액], ...] 최신순. 없으면 빈 목록."""
+    path = f"quote/krx/{sym}" if market == "KR" else ("etf/" if kind == "etf" else "stocks/") + sym.lower()
+    out = []
+    for h in _sa_page(path + "/dividend").get("history") or []:
+        amt = _fnum((h or {}).get("amt"))
+        ex = _iso((h or {}).get("dt"))
+        if ex and amt:
+            out.append([ex, _iso(h.get("pay")) or ex, amt])
+    return sorted(out, reverse=True)[:14]
+
+
 def build_fund(offline: bool = False, force: bool = False, now_utc: dt.datetime | None = None) -> dict | None:
     if offline or not os.path.isdir(MY_DIR):
         return None
@@ -1391,6 +1403,12 @@ def build_fund(offline: bool = False, force: bool = False, now_utc: dt.datetime 
             return sym, None, "SKIP"
         try:
             it = _fund_kr(sym, kind) if m == "KR" else _fund_us(sym, kind)
+            try:
+                it["dv"] = _fund_div(sym, m, it.get("k") or kind)
+            except Exception as exc:  # noqa: BLE001 - 배당이 없는 종목은 페이지가 없을 수 있음
+                it["dv"] = (items.get(sym) or {}).get("dv") or []
+                if "404" not in str(exc):
+                    print(f"  ! 배당 {sym}: {str(exc)[-80:]}", file=sys.stderr)
             it["u"] = today
             return sym, it, None
         except Exception as exc:  # noqa: BLE001
@@ -1407,6 +1425,8 @@ def build_fund(offline: bool = False, force: bool = False, now_utc: dt.datetime 
     for m in due - skipped:                      # 남은 종목이 있는 시장은 다음 실행에서 이어서 받음
         refreshed[m] = now_utc.isoformat(timespec="seconds")
     miss = sorted(k for k in specs if k not in items)
+    print(f"  · 배당 기록 있는 종목 {sum(1 for v in items.values() if v.get('dv'))}개 · 내 종목 중 없음: "
+          + (", ".join(s["name"] for s in MY_SYMBOLS if not (items.get(s["sym"]) or {}).get("dv")) or "-"))
     print(f"\n종목 분석 자료: {ok}/{len(todo)}개 새로 받음 ({time.time() - t0:.0f}초) · 없음 {miss or '-'}")
     return {"schema": 1, "refreshed": refreshed, "missing": miss, "items": {k: items[k] for k in sorted(items)}}
 

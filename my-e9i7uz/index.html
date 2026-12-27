@@ -335,9 +335,40 @@
   .mainnav{display:flex;gap:6px;margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
   .mainnav button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:14.5px;font-weight:800;padding:10px 4px;border-radius:9px;cursor:pointer}
   .mainnav button[aria-selected="true"]{background:var(--accent);color:#fff}
-  #an-view{display:none}
-  body.view-an .wrap>*:not(.top):not(.mainnav):not(#an-view):not(.toast):not(.sheet):not(.install-tip){display:none}
-  body.view-an #an-view{display:block}
+  .mainnav button{white-space:nowrap}
+  @media(max-width:420px){.mainnav button{font-size:13px;padding:10px 1px;letter-spacing:-.3px}}
+  .view{display:none}
+  body.view-alt .wrap>*:not(.top):not(.mainnav):not(.view):not(.toast):not(.sheet):not(.install-tip){display:none}
+  body.view-an #an-view,body.view-dv #dv-view,body.view-al #al-view{display:block}
+  .dv-big{font-size:25px;font-weight:800;margin:0 0 4px}
+  .dv-bars{display:flex;align-items:flex-end;gap:2px;height:118px;margin-top:10px}
+  .dv-bars button{flex:1;min-width:0;height:100%;border:0;background:transparent;color:var(--muted);padding:0;font:inherit;font-size:9.5px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;cursor:pointer;letter-spacing:-.4px}
+  .dv-bars u{text-decoration:none;font-size:9px;white-space:nowrap}
+  .dv-bars i{display:block;width:78%;border-radius:4px 4px 0 0;background:var(--accent);opacity:.45}
+  .dv-bars .on{color:var(--fg);font-weight:800}
+  .dv-bars .on i{opacity:1}
+  .dv-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+  .dv-nav b{font-size:16px}
+  .dv-nav .btn{padding:10px 15px}
+  .dv-nav .btn[disabled]{opacity:.3}
+  .dv-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+  .dv-cal em{font-style:normal;font-size:11px;color:var(--muted);padding-bottom:2px}
+  .dv-cal div{height:43px;border:1px solid var(--line);border-radius:8px;font-size:11.5px;padding-top:3px;color:var(--muted);line-height:1.35}
+  .dv-cal .no{border:0}
+  .dv-cal b{display:block;font-size:12px;color:var(--fg);white-space:nowrap}
+  .dv-cal .pay{border-color:var(--accent);color:var(--fg)}
+  .dv-cal .td{outline:2px solid var(--accent)}
+  .dv-t td:first-child{width:15%;font-weight:800}
+  .dv-t td:nth-child(2){text-align:left}
+  .dv-t td:last-child{width:31%;font-weight:700}
+  .al-stack{display:flex;height:22px;border-radius:7px;overflow:hidden;gap:1px;margin:10px 0 6px}
+  .al-stack i{display:block}
+  .al-t td{vertical-align:middle}
+  .al-t td:nth-child(2){width:25%}
+  .al-t td:nth-child(3){width:17%}
+  .al-t td>i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+  .al-b{height:5px;border-radius:4px;background:var(--line);margin-top:5px;overflow:hidden}
+  .al-b u{display:block;height:100%}
   .an-search input{width:100%;padding:13px 12px;border-radius:12px;border:1.5px solid var(--accent);background:var(--card);color:var(--fg);font:inherit;font-size:16px;outline:none}
   .an-chips{display:flex;gap:6px;overflow-x:auto;padding:9px 0 4px;-webkit-overflow-scrolling:touch}
   .an-chips button{flex:none;border:1px solid var(--line2);background:var(--card);color:var(--fg);border-radius:99px;padding:7px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
@@ -409,9 +440,13 @@
 
   <nav class="mainnav" role="tablist" aria-label="화면 선택">
     <button type="button" role="tab" data-view="home" aria-selected="true">💼 내 종목</button>
-    <button type="button" role="tab" data-view="an" aria-selected="false">🔍 종목 분석</button>
+    <button type="button" role="tab" data-view="an" aria-selected="false">🔍 분석</button>
+    <button type="button" role="tab" data-view="dv" aria-selected="false">📅 배당</button>
+    <button type="button" role="tab" data-view="al" aria-selected="false">🥧 비중</button>
   </nav>
-  <div id="an-view">
+  <div id="dv-view" class="view"></div>
+  <div id="al-view" class="view"></div>
+  <div id="an-view" class="view">
     <div class="an-search"><input id="an-q" type="search" placeholder="🔍 종목명·코드 입력 (예: 현대차, 005380, IONQ)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="분석할 종목"></div>
     <div class="an-chips" id="an-chips"></div>
     <div class="pk-list" id="an-results"></div>
@@ -1434,7 +1469,7 @@
   }
   function refreshAfterHold() {
     rebuildExtra();
-    renderLists(); renderPortfolio(); renderSymSelect(); renderCmpChips();
+    renderLists(); renderPortfolio(); renderSymSelect(); renderCmpChips(); renderPlans();
     if (state.tab === 'compare') buildCompare();
   }
   function copyText(text) {
@@ -2125,7 +2160,7 @@
     renderLists();
     renderSymSelect();
     renderCmpChips();
-    renderSources(); renderAnalysis();
+    renderSources(); renderAnalysis(); renderPlans();
     buildActive();
     return true;
   }
@@ -2597,6 +2632,173 @@
     rows = rows.filter(function (r) { return r && r[1] !== null && r[1] !== undefined && r[1] !== ''; });
     return rows.length ? '<table class="an-t kv">' + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</table>' : '';
   }
+  /* =================================================================
+     📅 배당 달력 · 🥧 자산 배분 — 이 휴대폰에 적은 수량으로 계산 (밖으로 나가지 않음)
+     ================================================================= */
+  var DV = { ym: null };
+  function kstToday() { return nowIn('Asia/Seoul').day || new Date().toISOString().slice(0, 10); }
+  function addDays(ymd, n) { var t = new Date(ymd + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
+  function addMonths(ymd, n) {
+    var y = Number(ymd.slice(0, 4)), m = Number(ymd.slice(5, 7)) - 1 + n, d = Number(ymd.slice(8, 10));
+    y += Math.floor(m / 12); m = ((m % 12) + 12) % 12;
+    return y + '-' + pad2(m + 1) + '-' + pad2(Math.min(d, new Date(Date.UTC(y, m + 1, 0)).getUTCDate()));
+  }
+  function weekday(ymd) { var w = new Date(ymd + 'T00:00:00Z').getUTCDay(); return w === 6 ? addDays(ymd, 2) : w === 0 ? addDays(ymd, 1) : ymd; }
+  function dayGap(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 864e5); }
+  /* 앞으로 1년 배당: 발표된 것(확정) + 지난 배당으로 짐작한 것(예상) → [{ex, pay, amt, sure}] */
+  function divPlan(f, today) {
+    var h = (f && f.dv) || [], end = addMonths(today, 12), out = [];
+    if (!h.length) return out;
+    h.forEach(function (x) { if (x[1] >= today && x[1] < end) out.push({ ex: x[0], pay: x[1], amt: x[2], sure: true }); });
+    var last = h[0], gaps = [];
+    if (dayGap(last[0], today) > 400) return out;      // 1년 넘게 배당이 없으면 예상하지 않음
+    for (var i = 0; i < Math.min(h.length - 1, 5); i++) gaps.push(dayGap(h[i + 1][0], h[i][0]));
+    gaps.sort(function (a, b) { return a - b; });
+    var g = gaps.length ? gaps[Math.floor(gaps.length / 2)] : 365, lag = Math.max(0, dayGap(last[0], last[1])), k, ex;
+    if (g <= 45) {                                      // 매월(또는 매주): 최근 3번 평균 금액
+      var n3 = h.slice(0, 3), avg = n3.reduce(function (a, x) { return a + x[2]; }, 0) / n3.length;
+      for (k = 1; k < 60; k++) {
+        ex = weekday(g <= 10 ? addDays(last[0], 7 * k) : addMonths(last[0], k));
+        var pay = weekday(addDays(ex, lag));
+        if (pay >= end) break;
+        if (pay >= today) out.push({ ex: ex, pay: pay, amt: avg, sure: false });
+      }
+    } else {                                            // 분기·1년: 작년 같은 때 배당을 1년 뒤로
+      h.forEach(function (x) {
+        if (dayGap(x[0], last[0]) >= 350) return;
+        var e2 = weekday(addMonths(x[0], 12)), p2 = weekday(addMonths(x[1], 12));
+        if (p2 < today || p2 >= end || out.some(function (o) { return o.sure && Math.abs(dayGap(o.ex, e2)) < 45; })) return;
+        out.push({ ex: e2, pay: p2, amt: x[2], sure: false });
+      });
+    }
+    return out;
+  }
+  function taxRate(acct, kr) { return /ISA|연금|IRP/i.test(acct) ? 0 : kr ? 0.154 : 0.15; }
+  function holdings() {   // 보유 종목별 {e, q, val(원), lots}
+    var fx = DATA && DATA.fx && Number(DATA.fx.usdkrw) > 0 ? Number(DATA.fx.usdkrw) : 0, out = [];
+    allItems().forEach(function (e) {
+      var kr = isKR(e), rate = kr ? 1 : fx, px = livePx(e);
+      var ps = acctParts(e).filter(function (x) { return x.q > 0; });
+      if (!ps.length || !(px > 0) || !rate) return;
+      var q = ps.reduce(function (a, x) { return a + x.q; }, 0);
+      out.push({ e: e, q: q, val: q * px * rate, rate: rate, parts: ps });
+    });
+    return out.sort(function (a, b) { return b.val - a.val; });
+  }
+  function won(v) { return Math.round(v).toLocaleString('ko-KR') + '원'; }
+  function needHold() {
+    return '<section class="card an-card"><p class="an-p">보유 수량을 먼저 적으면 여기에 자동으로 계산돼요. 적은 내용은 이 휴대폰에만 저장돼요.</p><div class="an-btns"><button class="btn primary" type="button" data-go-hold>✏️ 보유 입력하기</button></div></section>';
+  }
+  function divEvents(today) {
+    var ev = [];
+    holdings().forEach(function (h) {
+      var kr = isKR(h.e);
+      divPlan(FUND && FUND.items[h.e.symbol], today).forEach(function (p) {
+        var net = 0, gross = p.amt * h.q * h.rate;
+        h.parts.forEach(function (x) { net += p.amt * x.q * h.rate * (1 - taxRate(x.a, kr)); });
+        ev.push({ e: h.e, q: h.q, ex: p.ex, pay: p.pay, amt: p.amt, sure: p.sure, gross: gross, net: net });
+      });
+    });
+    return ev.sort(function (a, b) { return a.pay < b.pay ? -1 : a.pay > b.pay ? 1 : b.net - a.net; });
+  }
+  function renderDividend() {
+    var box = el('dv-view');
+    if (!box || !document.body.classList.contains('view-dv')) return;
+    if (!DATA || (!FUND && !fundState.failed)) { box.innerHTML = '<section class="card an-card"><p class="an-p wait">⏳ 배당 자료를 불러오는 중…</p></section>'; return; }
+    if (!FUND) { box.innerHTML = '<section class="card an-card"><p class="an-p">⚠ 배당 자료를 못 불러왔어요. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.</p></section>'; return; }
+    var hs = holdings();
+    if (!hs.length) { box.innerHTML = needHold(); return; }
+    var today = kstToday(), ev = divEvents(today), ym0 = today.slice(0, 7), months = [], i;
+    for (i = 0; i < 13; i++) months.push(addMonths(ym0 + '-01', i).slice(0, 7));
+    if (!DV.ym || months.indexOf(DV.ym) === -1) DV.ym = ym0;
+    var sum = {}, tot = 0, grs = 0;
+    ev.forEach(function (x) { var m = x.pay.slice(0, 7); sum[m] = (sum[m] || 0) + x.net; tot += x.net; grs += x.gross; });
+    var h = '<section class="card an-card"><h3 class="an-h">📅 앞으로 1년 예상 배당</h3><div class="dv-big">' + won(tot) + '</div>' +
+      '<p class="an-p">한 달 평균 <b>' + won(tot / 12) + '</b> <small>(세금 뺀 금액 · 세금 전 ' + won(grs) + ')</small></p>';
+    var nx = ev[0];
+    if (nx) h += '<p class="an-p">다음 입금: <b>' + dstr(nx.pay).slice(5) + ' ' + esc(nameOf(nx.e)) + '</b> 약 ' + won(nx.net) + (nx.sure ? '' : ' <small>(예상)</small>') + '</p>';
+    var mx = Math.max.apply(null, months.map(function (m) { return sum[m] || 0; })) || 1;
+    h += '<div class="dv-bars">' + months.map(function (m) {
+      var v = sum[m] || 0;
+      return '<button type="button" data-ym="' + m + '"' + (m === DV.ym ? ' class="on"' : '') + ' aria-label="' + m + ' ' + won(v) + '"><u>' + (v >= 10000 ? (v / 10000).toFixed(v >= 1e5 ? 0 : 1) + '만' : v >= 1000 ? (v / 1000).toFixed(1) + '천' : v > 0 ? Math.round(v) : '') + '</u><i style="height:' + Math.max(v > 0 ? 3 : 1, v / mx * 74).toFixed(0) + 'px"></i><span>' + Number(m.slice(5)) + '월</span></button>';
+    }).join('') + '</div><p class="an-sm">막대를 누르면 그달 달력이 보여요.</p></section>';
+    /* 달력 */
+    var y = Number(DV.ym.slice(0, 4)), mo = Number(DV.ym.slice(5)), first = new Date(Date.UTC(y, mo - 1, 1)).getUTCDay(), dim = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+    var pays = ev.filter(function (x) { return x.pay.slice(0, 7) === DV.ym; });
+    var exs = ev.filter(function (x) { return x.ex.slice(0, 7) === DV.ym && x.ex >= today; }).sort(function (a, b) { return a.ex < b.ex ? -1 : 1; });
+    var idx = months.indexOf(DV.ym);
+    h += '<section class="card an-card"><div class="dv-nav"><button class="btn" type="button" data-ym="' + (months[idx - 1] || '') + '"' + (idx ? '' : ' disabled') + ' aria-label="이전 달">◀</button><b>' + y + '년 ' + mo + '월</b><button class="btn" type="button" data-ym="' + (months[idx + 1] || '') + '"' + (idx < months.length - 1 ? '' : ' disabled') + ' aria-label="다음 달">▶</button></div><div class="dv-cal">' +
+      ['일', '월', '화', '수', '목', '금', '토'].map(function (d) { return '<em>' + d + '</em>'; }).join('');
+    for (i = 0; i < first; i++) h += '<div class="no"></div>';
+    for (i = 1; i <= dim; i++) {
+      var d = DV.ym + '-' + pad2(i), p = pays.filter(function (x) { return x.pay === d; }), x2 = exs.some(function (x) { return x.ex === d; });
+      h += '<div class="' + (d === today ? 'td' : '') + (p.length ? ' pay' : '') + '">' + i + (p.length ? '<b>💰' + (p.length > 1 ? p.length : '') + '</b>' : x2 ? '<b>✂️</b>' : '') + '</div>';
+    }
+    h += '</div><p class="an-sm">💰 돈 들어오는 날 · ✂️ 배당락일 (이날 사면 이번 배당은 못 받아요)</p>';
+    h += '<h3 class="an-h" style="margin-top:14px">💰 ' + mo + '월 입금 <span class="lamp">' + won(sum[DV.ym] || 0) + '</span></h3>';
+    h += pays.length ? '<table class="an-t dv-t">' + pays.map(function (x) {
+      return '<tr><td>' + Number(x.pay.slice(8)) + '일</td><td>' + esc(nameOf(x.e)) + '<br><small>1주 ' + (isKR(x.e) ? won(x.amt) : '$' + x.amt.toFixed(x.amt < 1 ? 3 : 2)) + ' × ' + qtyStr(Math.round(x.q * 100) / 100) + '주</small></td><td>' + won(x.net) + '<br><small>' + (x.sure ? '✅ 확정' : '예상') + '</small></td></tr>';
+    }).join('') + '</table>' : '<p class="an-p">이달에는 들어올 배당이 없어요.</p>';
+    if (exs.length) h += '<p class="an-sm"><b>✂️ 배당락일</b><br>' + exs.map(function (x) { return Number(x.ex.slice(8)) + '일 ' + esc(nameOf(x.e)) + (x.sure ? '' : ' (예상)'); }).join(' · ') + '</p>';
+    h += '</section>';
+    /* 종목별 */
+    var by = {}, no = [];
+    ev.forEach(function (x) { by[x.e.symbol] = (by[x.e.symbol] || 0) + x.net; });
+    var rows = hs.filter(function (z) { return by[z.e.symbol]; }).sort(function (a, b) { return by[b.e.symbol] - by[a.e.symbol]; });
+    hs.forEach(function (z) { if (!by[z.e.symbol]) no.push(nameOf(z.e)); });
+    h += '<section class="card an-card"><h3 class="an-h">종목별 1년 배당</h3>' + (rows.length ? '<table class="an-t"><tr><th style="width:44%">종목</th><th>1년 (세후)</th><th>배당률</th></tr>' + rows.map(function (z) {
+      return '<tr><td>' + esc(nameOf(z.e)) + '</td><td>' + won(by[z.e.symbol]) + '</td><td>' + (by[z.e.symbol] / z.val * 100).toFixed(1) + '%</td></tr>'; }).join('') + '</table>' : '') +
+      (no.length ? '<p class="an-sm">배당이 없거나 자료가 없는 종목: ' + esc(no.join(', ')) + '</p>' : '') +
+      '<p class="an-sm">지금 보유 수량이 그대로라고 보고 계산했어요. 예상은 지난 배당으로 짐작한 값이라 날짜와 금액이 달라질 수 있어요. 커버드콜은 특히 많이 바뀌어요.<br>세금은 미국 15%, 한국 15.4%로 뺐고, 계좌 이름에 ISA·연금이 있으면 세금을 빼지 않았어요(나중에 냄).</p></section>';
+    box.innerHTML = h;
+  }
+  var ALC = [['레버리지 (2·3배)', '#ef4444'], ['미국 개별주', '#f59e0b'], ['한국 개별주', '#ec4899'], ['지수·테마 ETF', '#3b82f6'], ['월배당 커버드콜', '#8b5cf6'], ['안전자산 (단기채·금리)', '#10b981'], ['채권', '#14b8a6'], ['금·은', '#eab308'], ['코인', '#64748b']];
+  function assetClass(e) {
+    var t = (e.name || '') + ' ' + (e.desc || '') + ' ' + e.symbol;
+    if (Math.abs(anLeverage(e)) > 1 || anLeverage(e) < 0) return 0;
+    if (/비트코인 현물|이더리움 현물/.test(t)) return 8;
+    if (e.kind !== 'etf') return isKR(e) ? 2 : 1;
+    if (/초단기국채|CD금리|KOFR|SGOV|\bBIL\b/.test(t)) return 5;
+    if (/국채|채권/.test(t)) return 6;
+    if (/금현물|골드|금 \(|은 \(/.test(t)) return 7;
+    return /커버드콜|옵션|CC(\s|$)/.test(t) ? 4 : 3;
+  }
+  function pctBar(rows, tot) {
+    return '<table class="an-t al-t">' + rows.map(function (r) {
+      var p = r[1] / tot * 100;
+      return '<tr><td><i style="background:' + r[2] + '"></i>' + esc(r[0]) + '<div class="al-b"><u style="width:' + Math.max(1, p).toFixed(1) + '%;background:' + r[2] + '"></u></div></td><td>' + wonShort(r[1]) + '</td><td><b>' + p.toFixed(1) + '%</b></td></tr>';
+    }).join('') + '</table>';
+  }
+  function renderAlloc() {
+    var box = el('al-view');
+    if (!box || !document.body.classList.contains('view-al')) return;
+    var hs = holdings();
+    if (!hs.length) { box.innerHTML = needHold(); return; }
+    var tot = 0, c = {}, ac = {}, us = 0, semi = 0, noFx = !(DATA.fx && DATA.fx.usdkrw);
+    hs.forEach(function (z) {
+      var px = z.val / z.q, k = assetClass(z.e);
+      tot += z.val; c[k] = (c[k] || 0) + z.val; if (!isKR(z.e)) us += z.val;
+      if (/반도체|SOX|SMH|삼성전자|SK하이닉스|엔비디아|마이크론|브로드컴|TSMC/i.test(nameOf(z.e) + (z.e.desc || '') + z.e.symbol)) semi += z.val;
+      z.parts.forEach(function (x) { ac[x.a] = (ac[x.a] || 0) + x.q * px; });
+    });
+    var cls2 = Object.keys(c).map(function (k) { return [ALC[k][0], c[k], ALC[k][1]]; }).sort(function (a, b) { return b[1] - a[1]; });
+    var P = function (v) { return (v || 0) / tot * 100; }, tips = [], top = hs[0];
+    if (P(top.val) >= 25) tips.push('⚠️ <b>' + esc(nameOf(top.e)) + '</b> 한 종목이 ' + P(top.val).toFixed(0) + '%예요. 이 종목이 20% 빠지면 전체가 약 ' + (P(top.val) * 0.2).toFixed(1) + '% 줄어요.');
+    if (P(c[0]) >= 10) tips.push('⚠️ 레버리지가 ' + P(c[0]).toFixed(0) + '%예요. 크게 오르내릴 수 있는 돈이에요.');
+    if (P(semi) >= 25) tips.push('⚠️ 반도체 관련이 ' + P(semi).toFixed(0) + '%예요. 이름은 달라도 같이 오르고 같이 빠지기 쉬워요.');
+    if (P(c[5]) + P(c[6]) < 10) tips.push('⚠️ 안전자산(단기채·채권)이 ' + (P(c[5]) + P(c[6])).toFixed(1) + '%예요. 급락할 때 버티거나 싸게 살 돈이 적어요.');
+    else tips.push('👍 안전자산이 ' + (P(c[5]) + P(c[6])).toFixed(0) + '% 있어요.');
+    if (P(top.val) < 25 && hs.length >= 8) tips.push('👍 한 종목에 몰리지 않고 ' + hs.length + '개로 나뉘어 있어요.');
+    var h = '<section class="card an-card"><h3 class="an-h">🥧 내 자산 배분</h3><div class="dv-big">' + wonShort(tot) + '</div><div class="al-stack">' +
+      cls2.map(function (r) { return '<i style="width:' + P(r[1]).toFixed(2) + '%;background:' + r[2] + '"></i>'; }).join('') + '</div>' + pctBar(cls2, tot) +
+      '<p class="an-sm">🇺🇸 달러 종목 ' + P(us).toFixed(0) + '% · 🇰🇷 원화 종목 ' + (100 - P(us)).toFixed(0) + '%' + (noFx ? '<br>⚠ 환율이 없어 미국 종목이 빠졌어요' : '') + '</p></section>' +
+      '<section class="card an-card"><h3 class="an-h">🔎 눈여겨볼 점</h3><ul class="an-l">' + tips.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></section>' +
+      '<section class="card an-card"><h3 class="an-h">종목별 비중</h3>' + pctBar(hs.map(function (z) { return [nameOf(z.e), z.val, ALC[assetClass(z.e)][1]]; }), tot) + '</section>' +
+      '<section class="card an-card"><h3 class="an-h">계좌별 비중</h3>' + pctBar(Object.keys(ac).map(function (k) { return [k, ac[k], '#4f8cff']; }).sort(function (a, b) { return b[1] - a[1]; }), tot) +
+      '<p class="an-sm">대시보드에 적은 주식·ETF만 계산했어요. 예금·부동산·현금은 들어 있지 않아요. 사고팔라는 추천이 아니라 참고용이에요.</p></section>';
+    box.innerHTML = h;
+  }
+  function renderPlans() { renderDividend(); renderAlloc(); }
   function renderAnalysis() {
     var box = el('an-body');
     if (!box || !document.body.classList.contains('view-an')) return;
@@ -2711,9 +2913,11 @@
     window.scrollTo(0, 0);
   }
   function setView(v) {
-    document.body.classList.toggle('view-an', v === 'an');
+    ['an', 'dv', 'al'].forEach(function (k) { document.body.classList.toggle('view-' + k, v === k); });
+    document.body.classList.toggle('view-alt', v !== 'home');
     Array.prototype.forEach.call(document.querySelectorAll('.mainnav button'), function (b) { b.setAttribute('aria-selected', b.getAttribute('data-view') === v ? 'true' : 'false'); });
-    if (v !== 'an') { rebuildCharts(); return; }
+    if (v === 'home') { rebuildCharts(); return; }
+    if (v !== 'an') { renderPlans(); loadFund().then(renderPlans); return; }
     var waits = [loadFund(), loadCatalog(false)];
     renderAnChips(); renderAnalysis();
     Promise.all(waits).then(function () { renderAnChips(); renderAnResults(); renderAnalysis(); });
@@ -2726,6 +2930,13 @@
     q.addEventListener('keydown', function (ev) {
       if (ev.key !== 'Enter') return;
       var r = anSearch(q.value)[0]; if (r) { q.blur(); openAnalysis(r.s); }
+    });
+    ['dv-view', 'al-view'].forEach(function (id) {
+      el(id).addEventListener('click', function (ev) {
+        if (ev.target.closest('[data-go-hold]')) { openHoldings(); return; }
+        var b = ev.target.closest('[data-ym]');
+        if (b && b.getAttribute('data-ym')) { DV.ym = b.getAttribute('data-ym'); renderDividend(); }
+      });
     });
     el('an-view').addEventListener('click', function (ev) {
       var b = ev.target.closest('[data-an]');
@@ -2747,7 +2958,7 @@
   function renderAllExtra() {
     rebuildExtra();
     if (!DATA || !DATA.etfs) return;
-    renderPortfolio(); renderLists(); renderSymSelect(); renderCmpChips(); renderSources();
+    renderPortfolio(); renderLists(); renderSymSelect(); renderCmpChips(); renderSources(); renderPlans();
     buildActive();
   }
   function boot() {
