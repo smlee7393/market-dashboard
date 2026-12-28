@@ -1,0 +1,628 @@
+{
+"base": "ebible:spaRV1909",
+"other": "getbible:valera",
+"only_base": [],
+"only_other": [],
+"diff": [
+[
+"PSA 3:1",
+"Salmo de David, cuando huía de delante de Absalom su hijo. ¡OH Jehová, cuánto se han multiplicado mis enemigos! muchos se levantan contra mí.",
+"¡OH Jehová, cuánto se han multiplicado mis enemigos! muchos se levantan contra mí."
+],
+[
+"PSA 4:1",
+"Al Músico principal: sobre Neginoth: Salmo de David. RESPÓNDEME cuando clamo, oh Dios de mi justicia: [estando] en angustia, tú me hiciste ensanchar: ten misericordia de mí, y oye mi oración.",
+"RESPÓNDEME cuando clamo, oh Dios de mi justicia: estando en angustia, tú me hiciste ensanchar: ten misericordia de mí, y oye mi oración."
+],
+[
+"PSA 5:1",
+"Al Músico principal: sobre Nehiloth: Salmo de David. ESCUCHA, oh Jehová, mis palabras; considera la meditación mía.",
+"ESCUCHA, oh Jehová, mis palabras; considera la meditación mía."
+],
+[
+"PSA 6:1",
+"Al Músico principal: en Neginoth sobre Seminith: Salmo de David. JEHOVÁ, no me reprendas en tu furor, ni me castigues con tu ira.",
+"JEHOVÁ, no me reprendas en tu furor, ni me castigues con tu ira."
+],
+[
+"PSA 7:1",
+"Sigaión de David, que cantó á Jehová sobre las palabras de Cus, hijo de Benjamín. JEHOVÁ Dios mío, en ti he confiado: sálvame de todos los que me persiguen, y líbrame;",
+"JEHOVÁ Dios mío, en ti he confiado: sálvame de todos los que me persiguen, y líbrame;"
+],
+[
+"PSA 8:1",
+"Al Músico principal: sobre Gittith: Salmo de David. OH Jehová, Señor nuestro, ¡cuán grande es tu nombre en toda la tierra, que has puesto tu gloria sobre los cielos!",
+"OH Jehová, Señor nuestro, ¡cuán grande es tu nombre en toda la tierra, que has puesto tu gloria sobre los cielos!"
+],
+[
+"PSA 9:1",
+"Al Músico principal: sobre Muth-labben: Salmo de David. TE alabaré, oh Jehová, con todo mi corazón; contaré todas tus maravillas.",
+"TE alabaré, oh Jehová, con todo mi corazón; contaré todas tus maravillas."
+],
+[
+"PSA 11:1",
+"Al Músico principal: Salmo de David. EN Jehová he confiado; ¿cómo decís á mi alma: Escapa al monte [cual] ave?",
+"EN Jehová he confiado; ¿cómo decís á mi alma: Escapa al monte cual ave?"
+],
+[
+"PSA 12:1",
+"Al Músico principal: sobre Seminith: Salmo de David. SALVA, oh Jehová, porque se acabaron los misericordiosos: porque se han acabado los fieles de entre los hijos de los hombres.",
+"SALVA, oh Jehová, porque se acabaron los misericordiosos: porque se han acabado los fieles de entre los hijos de los hombres."
+],
+[
+"PSA 13:1",
+"Al Músico principal: Salmo de David. ¿HASTA cuándo, Jehová? ¿me olvidarás para siempre? ¿hasta cuándo esconderás tu rostro de mí?",
+"¿HASTA cuándo, Jehová? ¿me olvidarás para siempre? ¿hasta cuándo esconderás tu rostro de mí?"
+],
+[
+"PSA 14:1",
+"Al Músico principal: Salmo de David. DIJO el necio en su corazón: No hay Dios. Corrompiéronse, hicieron obras abominables; no hay quien haga bien.",
+"DIJO el necio en su corazón: No hay Dios. Corrompiéronse, hicieron obras abominables; no hay quien haga bien."
+],
+[
+"PSA 15:1",
+"Salmo de David. JEHOVÁ, ¿quién habitará en tu tabernáculo? ¿quién residirá en el monte de tu santidad?",
+"JEHOVÁ, ¿quién habitará en tu tabernáculo? ¿quién residirá en el monte de tu santidad?"
+],
+[
+"PSA 16:1",
+"Michtham de David. GUÁRDAME, oh Dios, porque en ti he confiado.",
+"GUÁRDAME, oh Dios, porque en ti he confiado."
+],
+[
+"PSA 17:1",
+"Oración de David. OYE, oh Jehová, justicia; está atento á mi clamor; escucha mi oración hecha sin labios de engaño.",
+"OYE, oh Jehová, justicia; está atento á mi clamor; escucha mi oración hecha sin labios de engaño."
+],
+[
+"PSA 18:1",
+"Al Músico principal: Salmo de David, siervo de Jehová, el cual profirió á Jehová las palabras de este cántico el día que le libró Jehová de mano de todos sus enemigos, y de mano de Saúl. Entonces dijo: AMARTE he, oh Jehová, fortaleza mía.",
+"AMARTE he, oh Jehová, fortaleza mía."
+],
+[
+"PSA 19:1",
+"Al Músico principal: Salmo de David. LOS cielos cuentan la gloria de Dios, y la expansión denuncia la obra de sus manos.",
+"LOS cielos cuentan la gloria de Dios, y la expansión denuncia la obra de sus manos."
+],
+[
+"PSA 20:1",
+"Al Músico principal: Salmo de David. OIGATE Jehová en el día de conflicto; defiéndate el nombre del Dios de Jacob.",
+"OIGATE Jehová en el día de conflicto; defiéndate el nombre del Dios de Jacob."
+],
+[
+"PSA 21:1",
+"Al Músico principal: Salmo de David. ALEGRARÁSE el rey en tu fortaleza, oh Jehová; y en tu salud se gozará mucho.",
+"ALEGRARÁSE el rey en tu fortaleza, oh Jehová; y en tu salud se gozará mucho."
+],
+[
+"PSA 22:1",
+"Al Músico principal, sobre Ajeleth-sahar: Salmo de David. DIOS mío, Dios mío, ¿por qué me has dejado? ¿[por qué] estás lejos de mi salud, y de las palabras de mi clamor?",
+"DIOS mío, Dios mío, ¿por qué me has dejado? ¿por qué estás lejos de mi salud, y de las palabras de mi clamor?"
+],
+[
+"PSA 23:1",
+"Salmo de David. JEHOVÁ es mi pastor; nada me faltará.",
+"JEHOVÁ es mi pastor; nada me faltará."
+],
+[
+"PSA 24:1",
+"Salmo de David. DE Jehová es la tierra y su plenitud; el mundo, y los que en él habitan.",
+"DE Jehová es la tierra y su plenitud; el mundo, y los que en él habitan."
+],
+[
+"PSA 25:1",
+"Salmo de David. A TI, oh Jehová, levantaré mi alma.",
+"A TI, oh Jehová, levantaré mi alma."
+],
+[
+"PSA 26:1",
+"Salmo de David. JÚZGAME, oh Jehová, porque yo en mi integridad he andado: confiado he asimismo en Jehová, no vacilaré.",
+"JÚZGAME, oh Jehová, porque yo en mi integridad he andado: confiado he asimismo en Jehová, no vacilaré."
+],
+[
+"PSA 27:1",
+"Salmo de David. JEHOVÁ es mi luz y mi salvación: ¿de quién temeré? Jehová es la fortaleza de mi vida: ¿de quién he de atemorizarme?",
+"JEHOVÁ es mi luz y mi salvación: ¿de quién temeré? Jehová es la fortaleza de mi vida: ¿de quién he de atemorizarme?"
+],
+[
+"PSA 28:1",
+"Salmo de David. A TI clamaré, oh Jehová, fortaleza mía: no te desentiendas de mí; porque no sea yo, dejándome tú, semejante á los que descienden al sepulcro.",
+"A TI clamaré, oh Jehová, fortaleza mía: no te desentiendas de mí; porque no sea yo, dejándome tú, semejante á los que descienden al sepulcro."
+],
+[
+"PSA 29:1",
+"Salmo de David. DAD á Jehová, oh hijos de fuertes, dad á Jehová la gloria y la fortaleza.",
+"DAD á Jehová, oh hijos de fuertes, dad á Jehová la gloria y la fortaleza."
+],
+[
+"PSA 30:1",
+"Salmo cantado en la dedicación de la Casa: [Salmo] de David. GLORIFICARTE he, oh Jehová; porque me has ensalzado, y no hiciste á mis enemigos alegrarse de mí.",
+"GLORIFICARTE he, oh Jehová; porque me has ensalzado, y no hiciste á mis enemigos alegrarse de mí."
+],
+[
+"PSA 31:1",
+"Al Músico principal: Salmo de David. EN ti, oh Jehová, he esperado; no sea yo confundido para siempre: líbrame en tu justicia.",
+"EN ti, oh Jehová, he esperado; no sea yo confundido para siempre: líbrame en tu justicia."
+],
+[
+"PSA 32:1",
+"Salmo de David: Masquil. BIENAVENTURADO aquel cuyas iniquidades son perdonadas, [y] borrados sus pecados.",
+"BIENAVENTURADO aquel cuyas iniquidades son perdonadas, y borrados sus pecados."
+],
+[
+"PSA 34:1",
+"Salmo de David, cuando mudó su semblante delante de Abimelech, y él lo echó, y fuése. BENDECIRÉ á Jehová en todo tiempo; su alabanza [será] siempre en mi boca.",
+"BENDECIRÉ á Jehová en todo tiempo; su alabanza será siempre en mi boca."
+],
+[
+"PSA 35:1",
+"Salmo de David. DISPUTA, oh Jehová, con los que contra mí contienden; pelea con los que me combaten.",
+"DISPUTA, oh Jehová, con los que contra mí contienden; pelea con los que me combaten."
+],
+[
+"PSA 36:1",
+"Al Músico principal: Salmo de David, siervo del Señor. LA iniquidad del impío me dice al corazón: No hay temor de Dios delante de sus ojos.",
+"LA iniquidad del impío me dice al corazón: No hay temor de Dios delante de sus ojos."
+],
+[
+"PSA 37:1",
+"Salmo de David. NO te impacientes á causa de los malignos, ni tengas envidia de los que hacen iniquidad.",
+"NO te impacientes á causa de los malignos, ni tengas envidia de los que hacen iniquidad."
+],
+[
+"PSA 38:1",
+"Salmo de David, para recordar. JEHOVÁ, no me reprendas en tu furor, ni me castigues en tu ira.",
+"JEHOVÁ, no me reprendas en tu furor, ni me castigues en tu ira."
+],
+[
+"PSA 39:1",
+"Al Músico principal, á Jeduthún: Salmo de David. YO DIJE: Atenderé á mis caminos, para no pecar con mi lengua: guardaré mi boca con freno, en tanto que el impío fuere contra mí.",
+"YO DIJE: Atenderé á mis caminos, para no pecar con mi lengua: guardaré mi boca con freno, en tanto que el impío fuere contra mí."
+],
+[
+"PSA 40:1",
+"Al Músico principal: Salmo de David. RESIGNADAMENTE esperé á Jehová, é inclinóse á mí, y oyó mi clamor.",
+"RESIGNADAMENTE esperé á Jehová, é inclinóse á mí, y oyó mi clamor."
+],
+[
+"PSA 41:1",
+"Al Músico principal: Salmo de David. BIENAVENTURADO el que piensa en el pobre: en el día malo lo librará Jehová.",
+"BIENAVENTURADO el que piensa en el pobre: en el día malo lo librará Jehová."
+],
+[
+"PSA 42:1",
+"Al Músico principal: Masquil á los hijos de Coré. COMO el ciervo brama por las corrientes de las aguas, así clama por ti, oh Dios, el alma mía.",
+"COMO el ciervo brama por las corrientes de las aguas, así clama por ti, oh Dios, el alma mía."
+],
+[
+"PSA 44:1",
+"Al Músico principal: de los hijos de Coré: Masquil. OH Dios, con nuestros oídos hemos oído, nuestros padres nos han contado, la obra que hiciste en sus días, en los tiempos antiguos.",
+"OH Dios, con nuestros oídos hemos oído, nuestros padres nos han contado, la obra que hiciste en sus días, en los tiempos antiguos."
+],
+[
+"PSA 45:1",
+"Al Músico principal: sobre Sosannim: para los hijos de Coré: Masquil: Canción de amores. REBOSA mi corazón palabra buena: refiero yo al Rey mis obras: mi lengua es pluma de escribiente muy ligero.",
+"REBOSA mi corazón palabra buena: refiero yo al Rey mis obras: mi lengua es pluma de escribiente muy ligero."
+],
+[
+"PSA 46:1",
+"Al Músico principal: de los hijos de Coré: Salmo sobre Alamoth. DIOS es nuestro amparo y fortaleza, nuestro pronto auxilio en las tribulaciones.",
+"DIOS es nuestro amparo y fortaleza, nuestro pronto auxilio en las tribulaciones."
+],
+[
+"PSA 47:1",
+"Al Músico principal: de los hijos de Coré: Salmo. PUEBLOS todos, batid las manos; aclamad á Dios con voz de júbilo.",
+"PUEBLOS todos, batid las manos; aclamad á Dios con voz de júbilo."
+],
+[
+"PSA 48:1",
+"Canción: Salmo de los hijos de Coré. GRANDE es Jehová y digno de ser en gran manera alabado, en la ciudad de nuestro Dios, en el monte de su santuario.",
+"GRANDE es Jehová y digno de ser en gran manera alabado, en la ciudad de nuestro Dios, en el monte de su santuario."
+],
+[
+"PSA 49:1",
+"Al Músico principal: Salmo para los hijos de Coré. OID esto, pueblos todos; escuchad, habitadores todos del mundo:",
+"OID esto, pueblos todos; escuchad, habitadores todos del mundo:"
+],
+[
+"PSA 50:1",
+"Salmo de Asaph. EL Dios de dioses, Jehová, ha hablado, y convocado la tierra desde el nacimiento del sol hasta donde se pone.",
+"EL Dios de dioses, Jehová, ha hablado, y convocado la tierra desde el nacimiento del sol hasta donde se pone."
+],
+[
+"PSA 51:1",
+"Al Músico principal: Salmo de David, cuando después que entró á Bathsebah, vino á él Nathán el profeta. TEN piedad de mí, oh Dios, conforme á tu misericordia: conforme á la multitud de tus piedades borra mis rebeliones.",
+"TEN piedad de mí, oh Dios, conforme á tu misericordia: conforme á la multitud de tus piedades borra mis rebeliones."
+],
+[
+"PSA 52:1",
+"Al Músico principal: Masquil de David, cuando vino Doeg Idumeo y dió cuenta á Saúl, diciéndole: David ha venido á casa de Ahimelech. ¿POR qué te glorías de maldad, oh poderoso? La misericordia de Dios es continua.",
+"¿POR qué te glorías de maldad, oh poderoso? La misericordia de Dios es continua."
+],
+[
+"PSA 53:1",
+"Al Músico principal: sobre Mahalath: Masquil de David. DIJO el necio en su corazón: No hay Dios. Corrompiéronse é hicieron abominable maldad: no hay quien haga bien.",
+"DIJO el necio en su corazón: No hay Dios. Corrompiéronse é hicieron abominable maldad: no hay quien haga bien."
+],
+[
+"PSA 54:1",
+"Al Músico principal: en Neginoth: Masquil de David, cuando vinieron los Zipheos y dijeron á Saúl: ¿No está David escondido en nuestra tierra? OH Dios, sálvame por tu nombre, y con tu poder defiéndeme.",
+"OH Dios, sálvame por tu nombre, y con tu poder defiéndeme."
+],
+[
+"PSA 55:1",
+"Al Músico principal: en Neginoth: Masquil de David. ESCUCHA, oh Dios, mi oración, y no te escondas de mi súplica.",
+"ESCUCHA, oh Dios, mi oración, y no te escondas de mi súplica."
+],
+[
+"PSA 56:1",
+"Al Músico principal: sobre La paloma silenciosa en paraje muy distante. Michtam de David, cuando los Filisteos le prendieron en Gath. TEN misericordia de mí, oh Dios, porque me devoraría el hombre: me oprime combatiéndome cada día.",
+"TEN misericordia de mí, oh Dios, porque me devoraría el hombre: me oprime combatiéndome cada día."
+],
+[
+"PSA 57:1",
+"Al Músico principal: sobre No destruyas: Michtam de David, cuando huyó de delante de Saúl á la cueva. TEN misericordia de mí, oh Dios, ten misericordia de mí; porque en ti ha confiado mi alma, y en la sombra de tus alas me ampararé, hasta que pasen los quebrantos.",
+"TEN misericordia de mí, oh Dios, ten misericordia de mí; porque en ti ha confiado mi alma, y en la sombra de tus alas me ampararé, hasta que pasen los quebrantos."
+],
+[
+"PSA 58:1",
+"Al Músico principal: sobre No destruyas: Michtam de David. OH congregación, ¿pronunciáis en verdad justicia? ¿juzgáis rectamente, hijos de los hombres?",
+"OH congregación, ¿pronunciáis en verdad justicia? ¿juzgáis rectamente, hijos de los hombres?"
+],
+[
+"PSA 59:1",
+"Al Músico principal: sobre No destruyas: Michtam de David, cuando envió Saúl, y guardaron la casa para matarlo. LÍBRAME de mis enemigos, oh Dios mío: ponme en salvo de los que contra mí se levantan.",
+"LÍBRAME de mis enemigos, oh Dios mío: ponme en salvo de los que contra mí se levantan."
+],
+[
+"PSA 60:1",
+"Al Músico principal: sobre Susan-Heduth: Michtam de David, para enseñar, cuando tuvo guerra contra Aram-Naharaim y contra Aram de Soba, y volvió Joab, é hirió de Edom en el valle de las Salinas doce mil. OH Dios, tú nos has desechado, nos disipaste; te has airado: vuélvete á nosotros.",
+"OH Dios, tú nos has desechado, nos disipaste; te has airado: vuélvete á nosotros."
+],
+[
+"PSA 61:1",
+"Al Músico principal: sobre Neginoth: Salmo de David. OYE, oh Dios, mi clamor; á mi oración atiende.",
+"OYE, oh Dios, mi clamor; á mi oración atiende."
+],
+[
+"PSA 62:1",
+"Al Músico principal: á Jeduthún: Salmo de David. EN Dios solamente está acallada mi alma: de él [viene] mi salud.",
+"EN Dios solamente está acallada mi alma: de él viene mi salud."
+],
+[
+"PSA 63:1",
+"Salmo de David, estando en el desierto de Judá. DIOS, Dios mío eres tú: levantaréme á ti de mañana: mi alma tiene sed de ti, mi carne te desea, en tierra de sequedad y transida sin aguas;",
+"DIOS, Dios mío eres tú: levantaréme á ti de mañana: mi alma tiene sed de ti, mi carne te desea, en tierra de sequedad y transida sin aguas;"
+],
+[
+"PSA 64:1",
+"Al Músico principal: Salmo de David. ESCUCHA, oh Dios, mi voz en mi oración: guarda mi vida del miedo del enemigo.",
+"ESCUCHA, oh Dios, mi voz en mi oración: guarda mi vida del miedo del enemigo."
+],
+[
+"PSA 65:1",
+"Al Músico principal: Salmo: Cántico de David. A TI es plácida la alabanza en Sión, oh Dios: y á ti se pagarán los votos.",
+"A TI es plácida la alabanza en Sión, oh Dios: y á ti se pagarán los votos."
+],
+[
+"PSA 66:1",
+"Al Músico principal: Cántico: Salmo. ACLAMAD á Dios con alegría, toda la tierra:",
+"ACLAMAD á Dios con alegría, toda la tierra:"
+],
+[
+"PSA 67:1",
+"Al Músico principal: en Neginoth: Salmo: Cántico. DIOS tenga misericordia de nosotros, y nos bendiga; haga resplandecer su rostro sobre nosotros (Selah);",
+"DIOS tenga misericordia de nosotros, y nos bendiga; haga resplandecer su rostro sobre nosotros (Selah);"
+],
+[
+"PSA 68:1",
+"Al Músico principal: Salmo de David: Canción. LEVÁNTESE Dios, sean esparcidos sus enemigos, y huyan de su presencia los que le aborrecen.",
+"LEVÁNTESE Dios, sean esparcidos sus enemigos, y huyan de su presencia los que le aborrecen."
+],
+[
+"PSA 69:1",
+"Al Músico principal: sobre Sosannim: Salmo de David. SÁLVAME, oh Dios, porque las aguas han entrado hasta el alma.",
+"SÁLVAME, oh Dios, porque las aguas han entrado hasta el alma."
+],
+[
+"PSA 70:1",
+"Al Músico principal: Salmo de David, para conmemorar. OH Dios, [acude] á librarme; apresúrate, oh Dios, á socorrerme.",
+"OH Dios, acude á librarme; apresúrate, oh Dios, á socorrerme."
+],
+[
+"PSA 72:1",
+"Para Salomón. OH Dios, da tus juicios al rey, y tu justicia al hijo del rey.",
+"OH Dios, da tus juicios al rey, y tu justicia al hijo del rey."
+],
+[
+"PSA 73:1",
+"Salmo de Asaph. CIERTAMENTE bueno es Dios á Israel, á los limpios de corazón.",
+"CIERTAMENTE bueno es Dios á Israel, á los limpios de corazón."
+],
+[
+"PSA 74:1",
+"Masquil de Asaph. ¿POR qué, oh Dios, [nos] has desechado para siempre? ¿por qué ha humeado tu furor contra las ovejas de tu dehesa?",
+"¿POR qué, oh Dios, nos has desechado para siempre? ¿por qué ha humeado tu furor contra las ovejas de tu dehesa?"
+],
+[
+"PSA 75:1",
+"Al Músico principal: sobre No destruyas: Salmo de Asaph: Cántico. ALABARÉMOSTE, oh Dios, alabaremos; que cercano está tu nombre: cuenten tus maravillas.",
+"ALABARÉMOSTE, oh Dios, alabaremos; que cercano está tu nombre: cuenten tus maravillas."
+],
+[
+"PSA 76:1",
+"Al Músico principal: sobre Neginoth: Salmo de Asaph: Canción. DIOS es conocido en Judá: en Israel es grande su nombre.",
+"DIOS es conocido en Judá: en Israel es grande su nombre."
+],
+[
+"PSA 77:1",
+"Al Músico principal: para Jeduthún: Salmo de Asaph. CON mi voz clamé á Dios, á Dios clamé, y él me escuchará.",
+"CON mi voz clamé á Dios, á Dios clamé, y él me escuchará."
+],
+[
+"PSA 78:1",
+"Masquil de Asaph. ESCUCHA, pueblo mío, mi ley: inclinad vuestro oído á las palabras de mi boca.",
+"ESCUCHA, pueblo mío, mi ley: inclinad vuestro oído á las palabras de mi boca."
+],
+[
+"PSA 79:1",
+"Salmo de Asaph. OH Dios, vinieron las gentes á tu heredad; el templo de tu santidad han contaminado; pusieron á Jerusalem en montones.",
+"OH Dios, vinieron las gentes á tu heredad; el templo de tu santidad han contaminado; pusieron á Jerusalem en montones."
+],
+[
+"PSA 80:1",
+"Al Músico principal: sobre Sosannim Eduth: Salmo de Asaph. OH Pastor de Israel, escucha: tú que pastoreas como á ovejas á José, que estás entre querubines, resplandece.",
+"OH Pastor de Israel, escucha: tú que pastoreas como á ovejas á José, que estás entre querubines, resplandece."
+],
+[
+"PSA 81:1",
+"Al Músico principal: sobre Gittith: Salmo de Asaph. CANTAD á Dios, fortaleza nuestra: al Dios de Jacob celebrad con júbilo.",
+"CANTAD á Dios, fortaleza nuestra: al Dios de Jacob celebrad con júbilo."
+],
+[
+"PSA 82:1",
+"Salmo de Asaph. DIOS está en la reunión de los dioses; en medio de los dioses juzga.",
+"DIOS está en la reunión de los dioses; en medio de los dioses juzga."
+],
+[
+"PSA 83:1",
+"Canción: Salmo de Asaph. OH Dios, no tengas silencio: no calles, oh Dios, ni te estés quieto.",
+"OH Dios, no tengas silencio: no calles, oh Dios, ni te estés quieto."
+],
+[
+"PSA 84:1",
+"Al Músico principal: sobre Gittith: Salmo para los hijos de Coré. ¡CUÁN amables son tus moradas, oh Jehová de los ejércitos!",
+"¡CUÁN amables son tus moradas, oh Jehová de los ejércitos!"
+],
+[
+"PSA 85:1",
+"Al Músico principal: Salmo para los hijos de Coré. FUISTE propicio á tu tierra, oh Jehová: volviste la cautividad de Jacob.",
+"FUISTE propicio á tu tierra, oh Jehová: volviste la cautividad de Jacob."
+],
+[
+"PSA 86:1",
+"Oración de David. INCLINA, oh Jehová, tu oído, y óyeme; porque estoy afligido y menesteroso.",
+"INCLINA, oh Jehová, tu oído, y óyeme; porque estoy afligido y menesteroso."
+],
+[
+"PSA 87:1",
+"A los hijos de Coré: Salmo: Canción. SU cimiento es en montes de santidad.",
+"SU cimiento es en montes de santidad."
+],
+[
+"PSA 88:1",
+"Canción: Salmo para los hijos de Coré: al Músico principal: para cantar sobre Mahalath: Masquil de Hemán Ezrahita. OH Jehová, Dios de mi salud, día y noche clamo delante de ti.",
+"OH Jehová, Dios de mi salud, día y noche clamo delante de ti."
+],
+[
+"PSA 89:1",
+"Masquil de Ethán Ezrahita. LAS misericordias de Jehová cantaré perpetuamente: en generación y generación haré notoria tu verdad con mi boca.",
+"LAS misericordias de Jehová cantaré perpetuamente: en generación y generación haré notoria tu verdad con mi boca."
+],
+[
+"PSA 90:1",
+"Oración de Moisés varón de Dios. SEÑOR, tú nos has sido refugio en generación y en generación.",
+"SEÑOR, tú nos has sido refugio en generación y en generación."
+],
+[
+"PSA 92:1",
+"Salmo: Canción para el día del Sábado. BUENO es alabar á Jehová, y cantar salmos á tu nombre, oh Altísimo;",
+"BUENO es alabar á Jehová, y cantar salmos á tu nombre, oh Altísimo;"
+],
+[
+"PSA 98:1",
+"Salmo. CANTAD á Jehová canción nueva; porque ha hecho maravillas: su diestra lo ha salvado, y su santo brazo.",
+"CANTAD á Jehová canción nueva; porque ha hecho maravillas: su diestra lo ha salvado, y su santo brazo."
+],
+[
+"PSA 100:1",
+"Salmo de alabanza. CANTAD alegres á Dios, [habitantes de] toda la tierra.",
+"CANTAD alegres á Dios, habitantes de toda la tierra."
+],
+[
+"PSA 101:1",
+"Salmo de David. MISERICORDIA y juicio cantaré: á ti cantaré yo, oh Jehová.",
+"MISERICORDIA y juicio cantaré: á ti cantaré yo, oh Jehová."
+],
+[
+"PSA 102:1",
+"Oración del pobre, cuando estuviere angustiado, y delante de Jehová derramare su lamento. JEHOVÁ, oye mi oración, y venga mi clamor á ti.",
+"JEHOVÁ, oye mi oración, y venga mi clamor á ti."
+],
+[
+"PSA 103:1",
+"Salmo de David. BENDICE, alma mía, á Jehová; y [bendigan] todas mis entrañas su santo nombre.",
+"BENDICE, alma mía, á Jehová; y bendigan todas mis entrañas su santo nombre."
+],
+[
+"PSA 108:1",
+"Canción: Salmo de David. MI corazón está dispuesto, oh Dios; cantaré y salmearé todavía en mi gloria.",
+"MI corazón está dispuesto, oh Dios; cantaré y salmearé todavía en mi gloria."
+],
+[
+"PSA 109:1",
+"Al Músico principal: Salmo de David. OH Dios de mi alabanza, no calles;",
+"OH Dios de mi alabanza, no calles;"
+],
+[
+"PSA 110:1",
+"Salmo de David. JEHOVÁ dijo á mi Señor: Siéntate á mi diestra, en tanto que pongo tus enemigos por estrado de tus pies.",
+"JEHOVÁ dijo á mi Señor: Siéntate á mi diestra, en tanto que pongo tus enemigos por estrado de tus pies."
+],
+[
+"PSA 111:1",
+"Aleluya. ALABARÉ á Jehová con todo el corazón, en la compañía y congregación de los rectos.",
+"ALABARÉ á Jehová con todo el corazón, en la compañía y congregación de los rectos."
+],
+[
+"PSA 112:1",
+"Aleluya. BIENAVENTURADO el hombre que teme á Jehová, [y] en sus mandamientos se deleita en gran manera.",
+"BIENAVENTURADO el hombre que teme á Jehová, y en sus mandamientos se deleita en gran manera."
+],
+[
+"PSA 113:1",
+"Aleluya. ALABAD, siervos de Jehová, alabad el nombre de Jehová.",
+"ALABAD, siervos de Jehová, alabad el nombre de Jehová."
+],
+[
+"PSA 120:1",
+"Cántico gradual. A JEHOVÁ llamé estando en angustia, y él me respondió.",
+"A JEHOVÁ llamé estando en angustia, y él me respondió."
+],
+[
+"PSA 121:1",
+"Cántico gradual. ALZARÉ mis ojos á los montes, de donde vendrá mi socorro.",
+"ALZARÉ mis ojos á los montes, de donde vendrá mi socorro."
+],
+[
+"PSA 122:1",
+"Cántico gradual: de David. YO me alegré con los que me decían: A la casa de Jehová iremos.",
+"YO me alegré con los que me decían: A la casa de Jehová iremos."
+],
+[
+"PSA 123:1",
+"Cántico gradual. A TI que habitas en los cielos, alcé mis ojos.",
+"A TI que habitas en los cielos, alcé mis ojos."
+],
+[
+"PSA 124:1",
+"Cántico gradual: de David. A NO haber estado Jehová por nosotros, diga ahora Israel;",
+"A NO haber estado Jehová por nosotros, diga ahora Israel;"
+],
+[
+"PSA 125:1",
+"Cántico gradual. LOS que confían en Jehová son como el monte de Sión, que no deslizará: estará para siempre.",
+"LOS que confían en Jehová son como el monte de Sión, que no deslizará: estará para siempre."
+],
+[
+"PSA 126:1",
+"Cántico gradual. CUANDO Jehová hiciere tornar la cautividad de Sión, seremos como los que sueñan.",
+"CUANDO Jehová hiciere tornar la cautividad de Sión, seremos como los que sueñan."
+],
+[
+"PSA 127:1",
+"Cántico gradual: para Salomón. SI Jehová no edificare la casa, en vano trabajan los que la edifican: si Jehová no guardare la ciudad, en vano vela la guarda.",
+"SI Jehová no edificare la casa, en vano trabajan los que la edifican: si Jehová no guardare la ciudad, en vano vela la guarda."
+],
+[
+"PSA 128:1",
+"Cántico gradual. BIENAVENTURADO todo aquel que teme á Jehová, que anda en sus caminos.",
+"BIENAVENTURADO todo aquel que teme á Jehová, que anda en sus caminos."
+],
+[
+"PSA 129:1",
+"Cántico gradual. MUCHO me han angustiado desde mi juventud, puede decir ahora Israel;",
+"MUCHO me han angustiado desde mi juventud, puede decir ahora Israel;"
+],
+[
+"PSA 130:1",
+"Cántico gradual. DE los profundos, oh Jehová, á ti clamo.",
+"DE los profundos, oh Jehová, á ti clamo."
+],
+[
+"PSA 131:1",
+"Cántico gradual: de David. JEHOVÁ, no se ha envanecido mi corazón, ni mis ojos se enaltecieron; ni anduve en grandezas, ni en cosas para mí demasiado sublimes.",
+"JEHOVÁ, no se ha envanecido mi corazón, ni mis ojos se enaltecieron; ni anduve en grandezas, ni en cosas para mí demasiado sublimes."
+],
+[
+"PSA 132:1",
+"Cántico gradual. ACUÉRDATE, oh Jehová, de David, [y] de toda su aflicción;",
+"ACUÉRDATE, oh Jehová, de David, y de toda su aflicción;"
+],
+[
+"PSA 133:1",
+"Cántico gradual: de David. ¡MIRAD cuán bueno y cuán delicioso es habitar los hermanos igualmente en uno!",
+"¡MIRAD cuán bueno y cuán delicioso es habitar los hermanos igualmente en uno!"
+],
+[
+"PSA 134:1",
+"Cántico gradual. MIRAD, bendecid á Jehová, vosotros todos los siervos de Jehová, los que en la casa de Jehová estáis por las noches.",
+"MIRAD, bendecid á Jehová, vosotros todos los siervos de Jehová, los que en la casa de Jehová estáis por las noches."
+],
+[
+"PSA 135:1",
+"Aleluya. ALABAD el nombre de Jehová; alabad[le], siervos de Jehová;",
+"ALABAD el nombre de Jehová; alabadle, siervos de Jehová;"
+],
+[
+"PSA 138:1",
+"Salmo de David. ALABARTE he con todo mi corazón: delante de los dioses te cantaré salmos.",
+"ALABARTE he con todo mi corazón: delante de los dioses te cantaré salmos."
+],
+[
+"PSA 139:1",
+"Al Músico principal: Salmo de David. OH Jehová, tú me has examinado y conocido.",
+"OH Jehová, tú me has examinado y conocido."
+],
+[
+"PSA 140:1",
+"Al Músico principal: Salmo de David. LÍBRAME, oh Jehová, de hombre malo: guárdame de hombre violento;",
+"LÍBRAME, oh Jehová, de hombre malo: guárdame de hombre violento;"
+],
+[
+"PSA 141:1",
+"Salmo de David. JEHOVÁ, á ti he clamado: apresúrate á mí; escucha mi voz, cuando te invocare.",
+"JEHOVÁ, á ti he clamado: apresúrate á mí; escucha mi voz, cuando te invocare."
+],
+[
+"PSA 142:1",
+"Masquil de David: Oración que hizo cuando estaba en la cueva. CON mi voz clamaré á Jehová, con mi voz pediré á Jehová misericordia.",
+"CON mi voz clamaré á Jehová, con mi voz pediré á Jehová misericordia."
+],
+[
+"PSA 143:1",
+"Salmo de David. OH Jehová, oye mi oración, escucha mis ruegos: respóndeme por tu verdad, por tu justicia.",
+"OH Jehová, oye mi oración, escucha mis ruegos: respóndeme por tu verdad, por tu justicia."
+],
+[
+"PSA 144:1",
+"Salmo de David. BENDITO sea Jehová, mi roca, que enseña mis manos á la batalla, y mis dedos á la guerra:",
+"BENDITO sea Jehová, mi roca, que enseña mis manos á la batalla, y mis dedos á la guerra:"
+],
+[
+"PSA 145:1",
+"Salmo de alabanza: de David. ENSALZARTE he, mi Dios, mi Rey; y bendeciré tu nombre por siglo y para siempre.",
+"ENSALZARTE he, mi Dios, mi Rey; y bendeciré tu nombre por siglo y para siempre."
+],
+[
+"PSA 146:1",
+"Aleluya. ALABA, oh alma mía, á Jehová.",
+"ALABA, oh alma mía, á Jehová."
+],
+[
+"PSA 148:1",
+"Aleluya. ALABAD á Jehová desde los cielos: alabadle en las alturas.",
+"ALABAD á Jehová desde los cielos: alabadle en las alturas."
+],
+[
+"PSA 149:1",
+"Aleluya. CANTAD á Jehová canción nueva: su alabanza [sea] en la congregación de los santos.",
+"CANTAD á Jehová canción nueva: su alabanza sea en la congregación de los santos."
+],
+[
+"PSA 150:1",
+"Aleluya. ALABAD á Dios en su santuario: alabadle en la extensión de su fortaleza.",
+"ALABAD á Dios en su santuario: alabadle en la extensión de su fortaleza."
+]
+]
+}

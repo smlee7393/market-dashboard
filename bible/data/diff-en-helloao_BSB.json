@@ -1,0 +1,7 @@
+{
+"base": "berean:bsb.txt",
+"other": "helloao:BSB",
+"only_base": [],
+"only_other": [],
+"diff": []
+}
