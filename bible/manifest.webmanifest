@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "읽어 주는 성경",
+  "short_name": "듣는 성경",
+  "description": "누르거나 말하면 성경을 천천히 읽어 줍니다. 한국어 · English · Español",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#5c1420",
+  "theme_color": "#5c1420",
+  "categories": ["books", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
