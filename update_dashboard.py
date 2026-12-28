@@ -90,6 +90,7 @@ MY_SYMBOLS = [
     dict(sym="SPYI", name="SPYI", desc="S&P500 월배당 커버드콜 (NEOS)",              market="US", kind="etf",   group="us", account="토스 모으기",   color="#fb923c"),
     dict(sym="JEPQ", name="JEPQ", desc="나스닥 월배당 커버드콜 (JPMorgan)",          market="US", kind="etf",   group="us", account="토스 모으기",   color="#0ea5e9"),
     dict(sym="KNG",  name="KNG",  desc="배당귀족 커버드콜 (FT Vest)",                market="US", kind="etf",   group="us", account="토스 모으기",   color="#e879f9"),
+    dict(sym="SPCX", name="스페이스X", desc="SPCX — 로켓·스타링크 위성통신 (2026년 6월 상장)", market="US", kind="stock", group="us", account="", color="#64748b"),
     # ---- 내 한국 종목 (종목코드) ----
     dict(sym="005380", name="현대차",          desc="현대자동차 (005380)",                                market="KR", kind="stock", group="kr", account="삼성증권·카카오페이증권", color="#2563eb"),
     dict(sym="454910", name="두산로보틱스",     desc="두산로보틱스 (454910)",                              market="KR", kind="stock", group="kr", account="종합계좌", color="#db2777"),
