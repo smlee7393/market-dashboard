@@ -1,5 +1,5 @@
 """휴대폰 크기 크롬에서 실제로 눌러 보는 점검. 목소리와 마이크는 가짜로 바꿔 '무엇을 어떤 순서로 읽는지'를 기록한다."""
-import sys, json, time, threading, functools, http.server, os
+import sys, re, json, time, threading, functools, http.server, os
 from playwright.sync_api import sync_playwright
 ROOT=sys.argv[1]; SHOT=sys.argv[2] if len(sys.argv)>2 else None
 class H(http.server.SimpleHTTPRequestHandler):
@@ -13,7 +13,7 @@ MOCK="""
  let q=[],cur=null; const V=[['Google 한국의','ko-KR'],['유나','ko-KR'],['Samantha','en-US'],['Mónica','es-ES']].map(([name,lang])=>({name,lang,voiceURI:name,localService:true,default:false}));
  const sy={paused:false,get speaking(){return !!cur},pending:false,getVoices:()=>window.__novoice?[]:V,addEventListener(){},resume(){},
   cancel(){const o=[cur,...q].filter(Boolean);q=[];if(cur)clearTimeout(cur.__t);cur=null;setTimeout(()=>o.forEach(u=>u.onerror&&u.onerror({error:'canceled'})),0)},
-  speak(u){q.push(u);go()}};
+  speak(u){if(window.__silent)return;q.push(u);go()}};
  function go(){ if(cur||!q.length)return; const u=cur=q.shift(); if(u.volume>0)window.__say.push({t:u.text,l:u.lang,r:u.rate,v:u.voice&&u.voice.name});
   const err=window.__fail; u.__t=setTimeout(()=>{cur=null; if(err)u.onerror&&u.onerror({error:err}); else u.onend&&u.onend({}); go()}, window.__hold?1e7:Math.max(60,u.text.length*window.__fast)); }
  Object.defineProperty(window,'speechSynthesis',{value:sy,configurable:true});
@@ -46,7 +46,7 @@ with sync_playwright() as p:
     pg=page(); check('66권이 두 묶음에 모두 있음', pg.locator('#books button').count()==27 and (pg.click('#tests button:nth-child(1)') or pg.locator('#books button').count()==39)); pg.click('#tests button:nth-child(2)')
     pg.click('#books button[data-b="39"]'); wait(pg,4); s=says(pg)
     check('"마태복음 1장"이라고 먼저 말함', s[0]['t']=='마태복음 1장',s[:2]); check('천천히(0.75배)·한국어로 읽음', s[0]['r']==0.75 and s[0]['l']=='ko-KR',s[0])
-    d=json.load(open(ROOT+'/data/ko.json')); norm=lambda x:x.replace(',','').replace(' ','')
+    d=json.load(open(ROOT+'/data/ko.json')); norm=lambda x:re.sub(r'[^가-힣]','',x)
     check('1장 1절부터 차례로 읽음', norm(''.join(x['t'] for x in s[1:]))[:12]==norm(d['books'][39][0][0]+d['books'][39][0][1])[:12],s[1:3])
     check('읽는 절에 표시', pg.locator('.v.on').count()==1); check('단추가 "멈춤"', '멈춤' in pg.inner_text('#play'))
     pg.click('#play'); n=len(says(pg)); pg.wait_for_timeout(900); check('멈춤 누르면 멈춤', len(says(pg))==n and '듣기' in pg.inner_text('#play'))
@@ -90,9 +90,12 @@ with sync_playwright() as p:
     pg.fill('#q','마태복음 1장 40절'); pg.click('.go'); pg.wait_for_selector('.v'); check('없는 절은 마지막 절로', '25절까지 있어요' in pg.inner_text('#range'),pg.inner_text('#range')); pg.click('#back'); pg.wait_for_timeout(150)
     pg.fill('#q','여호와는 나의 목자시니'); pg.click('.go'); pg.wait_for_selector('#results button'); check('말씀 한 구절로도 찾음', '시편 23편 1절' in pg.inner_text('#results'),pg.inner_text('#results')[:80]); pg.click('#results button'); pg.wait_for_selector('.v.on'); check('그 절부터 읽음', pg.evaluate('BIBLE_APP.state.at')['v']==1 and pg.evaluate('BIBLE_APP.state.at.c')==23)
     pg.click('#back'); pg.wait_for_timeout(150); pg.fill('#q','마태복음 17장 20절부터 22절'); pg.click('.go'); pg.wait_for_selector('#endcard',timeout=15000); check('"(없음)"으로 비어 있는 절은 읽지 않음', not any('없음' in x['t'] for x in says(pg)))
+    pg.click('#back'); pg.wait_for_timeout(150); pg.fill('#q','예레미야 32장 4절'); pg.click('.go'); pg.wait_for_selector('.v.on'); note=pg.inner_text('#range'); real='(3절' in d['books'][23][31][3]; check('앞 절에 묶인 절은 묶인 절을 읽음', (not real) or ('한데 묶인' in note and pg.evaluate('BIBLE_APP.state.at.v')==3),note)
     pg.click('#back'); pg.wait_for_timeout(150); pg.fill('#q','유다서'); pg.click('.go'); pg.wait_for_selector('.v'); pg.evaluate("BIBLE_APP.set.spd=3;window.__fast=0.01"); pg.wait_for_selector('#endcard',timeout=40000); check('책이 끝나면 다음 책 단추','다음 책 듣기: 요한계시록' in pg.inner_text('#endcard'),pg.inner_text('#endcard'))
     pg.click('#where'); check('장 고르기', pg.locator('#chgrid button').count()==1); pg.go_back(); pg.wait_for_timeout(100); check('뒤로 단추는 창만 닫음', pg.is_visible('#reader') and not pg.is_visible('#chaps')); check('오류 없음',not pg.errs,pg.errs); pg.context.close()
     pg=page(); pg.evaluate("window.__fail='voice-unavailable'"); pg.click('#books button[data-b="39"]'); pg.wait_for_selector('#endcard',timeout=8000); check('목소리가 없는 휴대폰이면 알려 주고 멈춤','한국어 목소리' in pg.inner_text('#endcard') and not pg.evaluate('BIBLE_APP.state.on'),pg.inner_text('#endcard')); pg.context.close()
+    pg=page(); pg.evaluate("window.__silent=1"); pg.click('#books button[data-b="39"]'); pg.wait_for_selector('#endcard',timeout=9000); check('소리가 막힌 휴대폰이면 "듣기"를 누르라고 알려 줌','듣기' in pg.inner_text('#endcard') and not pg.evaluate('BIBLE_APP.state.on'),pg.inner_text('#endcard')); pg.evaluate("window.__silent=0"); pg.click('#play'); wait(pg,2); check('누르면 이어서 읽음', says(pg)[0]['t']=='마태복음 1장',says(pg)[:2]); pg.click('#next'); pg.click('#next'); pg.click('#next'); pg.evaluate("window.__fail='not-allowed'"); pg.wait_for_selector('#endcard',timeout=9000); v=pg.evaluate('BIBLE_APP.state.at.v'); pg.evaluate("window.__fail=null"); pg.click('#play'); pg.wait_for_timeout(200); check('중간에 끊겨도 그 절부터 다시', v>1 and pg.evaluate('BIBLE_APP.state.at.v')>=v,v); pg.context.close()
+    pg=page(fast=6); pg.click('#langs button:nth-child(4)'); pg.fill('#q','요한복음 3장 16절부터 18절'); pg.click('.go'); pg.wait_for_function("BIBLE_APP.state.at&&BIBLE_APP.state.at.k===2",timeout=15000); pg.wait_for_timeout(700); r=pg.evaluate("(()=>{const s=document.querySelector('.v.on span[data-k=\"2\"]').getBoundingClientRect(),b=document.querySelector('.player').getBoundingClientRect();return [s.top,b.top]})()"); check('함께 듣기: 읽는 언어가 화면에 보임', 60<=r[0]<r[1]-60,r); pg.context.close()
     pg=page(locale='es-MX'); check('스페인어 휴대폰은 스페인어로 시작', 'La Biblia' in pg.inner_text('h1')); pg.context.close()
     pg=page(locale='en-US'); check('영어 휴대폰은 영어로 시작', 'Read-Aloud' in pg.inner_text('h1')); pg.context.close()
 

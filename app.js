@@ -122,7 +122,7 @@
   function loadAll() { return Promise.all(langs().map(load)); }
   // '(없음)', '(3절에 포함되어 있음)'처럼 안내만 적힌 절은 화면에 보여 주기만 하고 읽지 않음
   var NOTE = /^\s*\(?\s*(없\s*음|상\s*동|(앞|윗|뒷|\d+)\s*절(과|에|의)?.*(같음|동일|상동|있음))\s*\.?\s*\)?\s*$/;
-  function raw(l, b, c, v) { var bk = DATA[l] && DATA[l][b], ch = bk && bk[c - 1]; return (ch && ch[v - 1]) || ''; }
+  function raw(l, b, c, v) { var bk = DATA[l] && DATA[l][b], ch = bk && bk[c - 1]; var x = (ch && ch[v - 1]) || ''; return l === 'es' ? x.replace(/[\[\]]/g, '') : x; }   // 스페인어의 [ ]는 옮긴이가 보탠 말 표시라 지움
   function verse(l, b, c, v) { var x = raw(l, b, c, v); return NOTE.test(x) ? '' : x; }
   function anyVerse(b, c, v) { return langs().some(function (l) { return verse(l, b, c, v); }); }
   function lastV(b, c) {
@@ -241,18 +241,25 @@
     var hits = a.filter(function (r) { return r[0].indexOf(whole) >= 0; });
     if (!hits.length && words.length > 1) hits = a.filter(function (r) { return words.every(function (w) { return r[0].indexOf(l === 'ko' ? w : w.trim()) >= 0; }); });
     if (hits.length) return { hits: hits, near: false };
-    // 다른 번역본으로 외운 말씀도 찾게: 겹치는 말이 많은 절부터
-    var stem = words.map(function (w) { return l === 'ko' && w.length > 2 ? w.slice(0, w.length - 1) : w.trim(); });
-    var sc = [];
-    if (stem.length > 1) a.forEach(function (r) { var n = 0, len = 0; stem.forEach(function (w) { if (r[0].indexOf(w) >= 0) { n++; len += w.length; } }); if (n > 1 && n >= stem.length / 2) sc.push([n + len / 100, r]); });
-    sc.sort(function (x, y) { return y[0] - x[0]; });
-    return { hits: sc.slice(0, 12).map(function (x) { return x[1]; }), near: true };
+    // 다른 번역본(개역개정 등)으로 외운 말씀도 찾게: 낱말 앞부분이 겹치는 절을, 드문 낱말이 겹칠수록 앞에
+    var stem = words.map(function (w) { w = w.trim(); return l === 'ko' ? w.slice(0, w.length > 3 ? 3 : 2) : w.length > 5 ? w.slice(0, w.length - 2) : w; });
+    stem = stem.filter(function (w, i) { return stem.indexOf(w) === i; });
+    if (stem.length < 2) return { hits: [], near: true };
+    var df = stem.map(function () { return 0; }), cand = [];
+    a.forEach(function (r) { var m = 0, n = 0; stem.forEach(function (w, i) { if (r[0].indexOf(w) >= 0) { m |= 1 << (i % 30); df[i]++; n++; } }); if (n > 1 && n >= stem.length / 2) cand.push([m, r]); });
+    cand.forEach(function (x) { var s = 0; stem.forEach(function (w, i) { if (x[0] & (1 << (i % 30))) s += Math.log(a.length / (df[i] + 1)); }); x[0] = s; });
+    cand.sort(function (x, y) { return y[0] - x[0]; });
+    return { hits: cand.slice(0, 12).map(function (x) { return x[1]; }), near: true };
   }
   function textSearch(q) {
-    var l = /[가-힣]/.test(q) ? 'ko' : ui() === 'ko' ? 'en' : ui();
+    var order = /[가-힣]/.test(q) ? ['ko'] : ui() === 'es' ? ['es', 'en'] : ['en', 'es'], l = order[0];
     message(t('loading'));
     load(l).then(function () {
-      var f = findWords(q, l); message('');
+      var f = findWords(q, l);
+      if (!order[1] || (f.hits.length && !f.near)) return f;
+      return load(order[1]).then(function () { var g = findWords(q, order[1]); if (g.hits.length && (!g.near || !f.hits.length)) { l = order[1]; return g; } return f; }, function () { return f; });
+    }).then(function (f) {
+      message('');
       if (!f.hits.length) return message(t('none'));
       var box = $('results'); box.textContent = '';
       box.appendChild(el('h2', null, f.near ? t('near') : t('found')(f.hits.length)));
@@ -388,9 +395,10 @@
     Array.prototype.forEach.call(e.querySelectorAll('span[data-k]'), function (s) { s.classList.toggle('off', P.on && +s.getAttribute('data-k') !== at.k); });
     drawWhere();
     if (!jump && Date.now() - touched < 5000) return;       // 손으로 넘겨 보는 중이면 따라가지 않음
-    var r = e.getBoundingClientRect(), top = 84, bot = window.innerHeight - $('reader').querySelector('.player').offsetHeight - 16;
-    if (jump ? (r.top < top || r.bottom > bot) : (r.top < top || r.bottom > bot)) {
-      var first = REF.cmp(at, P.pass.start) === 0;
+    var part = at.k ? e.querySelector('span[data-k="' + at.k + '"]') || e : e;      // 함께 듣기에서는 지금 읽는 언어가 보이게
+    var r = part.getBoundingClientRect(), top = 84, bot = window.innerHeight - $('reader').querySelector('.player').offsetHeight - 16;
+    if (r.top < top || (r.bottom > bot && r.top > top + 40)) {
+      var first = REF.cmp(at, P.pass.start) === 0 && !at.k;
       window.scrollTo({ top: first ? 0 : Math.max(0, window.scrollY + r.top - top - Math.min(60, (bot - top) * 0.15)), behavior: jump ? 'auto' : 'smooth' });
     }
   }
@@ -418,7 +426,7 @@
       var t0 = Date.now();
       SAY.one(Q[i][0], Q[i][1], voiceOpt(Q[i][1]), function (why) {
         if (tok !== P.tok) return;
-        if (/not-allowed/.test(why)) { halt(); notice(t('tap')); return; }
+        if (/not-allowed|silent/.test(why)) { halt(); notice(t('tap')); return; }
         var fail = /^error/.test(why) || why === 'none' || (Q[i][0].length > 12 && Date.now() - t0 < 50);
         P.bad = fail ? P.bad + 1 : 0;
         if (P.bad >= 3) { halt(); notice(SAY.ok ? T[l].noVoice : t('noTTS')); return; }
@@ -500,7 +508,7 @@
     setTimeout(function () { if (P.on && SAY.engine && !SAY.engine.speaking) play(P.at, false); }, 700);
   });
 
-  $('play').onclick = function () { SAY.unlock(); if (P.on) halt(); else if ($('endcard')) play({ b: P.pass.start.b, c: P.pass.start.c, v: P.pass.start.v, k: 0 }); else play(P.at, P.at.v === 1 ? undefined : false); };
+  $('play').onclick = function () { SAY.unlock(); if (P.on) halt(); else if ($('endcard') && !$('endcard').hasAttribute('data-note')) play({ b: P.pass.start.b, c: P.pass.start.c, v: P.pass.start.v, k: 0 }); else play(P.at, P.at.v === 1 ? undefined : false); };
   function hop(n) { if (!n) return; if (!has(n.b, n.c)) { P.secs = []; $('text').textContent = ''; P.at = n; grow(n); } if (P.on) play(n, false); else { P.at = n; mark(n, true); } }
   $('prev').onclick = function () { if (P.at) hop(before(P.at)); };
   $('next').onclick = function () { if (P.at) { var a = { b: P.at.b, c: P.at.c, v: P.at.v, k: 99 }; hop(after(a)); } };
@@ -588,7 +596,8 @@
     try { r = new SR(); } catch (e) { return micOff(); }
     rec = r; LS.fin = ''; LS.now = ''; LS.alts = []; LS.err = '';
     r.lang = SAY.TAG[ui()]; r.interimResults = true; r.continuous = false; r.maxAlternatives = 5;
-    r.onstart = function () { if (LS.open) $('listen').classList.add('live'); };
+    var wd = setTimeout(function () { if (LS.open && rec === r) { r.onend = null; try { r.abort(); } catch (e) {} micOff(); } }, 20000);   // 아무 반응이 없는 휴대폰
+    r.onstart = function () { clearTimeout(wd); if (LS.open) $('listen').classList.add('live'); };
     r.onresult = function (e) {
       var fin = '', now = '', alts = [];
       for (var i = 0; i < e.results.length; i++) {
@@ -599,7 +608,7 @@
       $('heard').textContent = (LS.base + ' ' + fin + now).trim();
     };
     r.onerror = function (e) { LS.err = e.error || 'unknown'; };
-    r.onend = function () { clearTimeout(LS.quiet); $('listen').classList.remove('live'); if (LS.open && rec === r) decide(); };
+    r.onend = function () { clearTimeout(wd); clearTimeout(LS.quiet); $('listen').classList.remove('live'); if (LS.open && rec === r) decide(); };
     // 두 번째로 들을 때는 말씀이 없으면 바로 읽기 시작
     if (LS.round) LS.quiet = setTimeout(function () { try { r.abort(); } catch (e) {} }, 3200);
     try { r.start(); } catch (e) { LS.err = 'start'; decide(); }
@@ -631,7 +640,7 @@
   function notice(m, link) {
     var n = $('notice'); n.hidden = !m; n.textContent = m || '';
     if (m && link) n.appendChild(el('a', { href: link }, t('openOut')));
-    if (m && !$('reader').hidden) { var d = el('div', { 'class': 'endcard', id: 'endcard' }, m); killEnd(); $('text').insertBefore(d, $('text').firstChild); d.scrollIntoView({ block: 'center' }); }
+    if (m && !$('reader').hidden) { var d = el('div', { 'class': 'endcard', id: 'endcard', 'data-note': '1' }, m); killEnd(); $('text').insertBefore(d, $('text').firstChild); d.scrollIntoView({ block: 'center' }); }
   }
   function checkPlace() {
     var ua = navigator.userAgent || '';
@@ -648,6 +657,9 @@
 
   $('find').onsubmit = function (e) { e.preventDefault(); SAY.unlock(); $('q').blur(); search($('q').value); };
   $('q').oninput = function () { message(''); if (!$('q').value) hideResults(); };
+
+  // 화면을 처음 만지는 순간 소리를 켜 둠 (아이폰)
+  document.addEventListener('touchend', function () { SAY.unlock(); }, { once: true, passive: true });
 
   drawTexts(); checkPlace();
   loadAll().catch(function () {});       // 누르기 전에 미리 받아 둠

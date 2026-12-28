@@ -15,7 +15,7 @@
 | 영어 | Berean Standard Bible | 2023-04-30 퍼블릭 도메인으로 공개 |
 | 스페인어 | Reina-Valera 1909 | 퍼블릭 도메인 |
 
-`tools/build_bible.py`가 공개 자료 여러 곳에서 받아 절마다 맞춰 보고 `data/`에 저장합니다. 결과는 `data/report.md`. (Actions 탭 → 「성경 본문 받기」 → Run workflow)
+`tools/build_bible.py`가 공개 자료 여러 곳에서 받아 절마다 맞춰 보고 `data/`에 저장합니다. 결과는 `data/report.md`. 한국어는 두 자료 가운데 말이 빠지지 않고 대한성서공회 누리집의 개역한글(창세기 1장)과 맞춤법이 같은 쪽(bolls:KRV)을 씁니다. 다른 쪽(getbible)은 150절쯤에서 말이 빠져 있어 비교용으로만 받습니다. (Actions 탭 → 「성경 본문 받기」 → Run workflow)
 
 ## 파일
 
@@ -33,6 +33,7 @@
 
 ```bash
 node test/ref.test.js                    # 찾는 말 알아듣기
+node test/say.test.js                    # 전체 본문을 '읽는 소리'로 바꿔 보기 (-v: 발음을 다듬은 곳 보기)
 python3 test/build.test.py               # 본문 자료 읽기
 python3 test/app.test.py .               # 휴대폰 크기 화면에서 눌러 보기 (playwright 필요)
 python3 test/offline.test.py .           # 인터넷 끊고 열기

@@ -111,8 +111,9 @@ def main():
                     for b, c, v, w in MUST[l]: print('   ', label(b, c, v), (B[b][c-1] + [''] * 200)[v-1][:90])
                 if n > 30000 and not holes: got.append((name, B, not miss))
             except Exception as e: rep.append('- %s : 받지 못함 (%s)' % (name, str(e)[:160])); print(rep[-1])
-        good = [g for g in got if g[2]] or got
-        if not good: rep += ['', '**쓸 수 있는 자료가 없음**', '']; ok_all = False; continue
+        # 확인 구절이 모두 맞는 자료만 씀. 하나도 없으면 지금 있는 본문을 그대로 둠 (말이 빠진 자료로 덮어쓰지 않게)
+        good = [g for g in got if g[2]]
+        if not good: rep += ['', '**쓸 수 있는 자료를 받지 못해 지금 있는 본문을 그대로 둠**', '']; ok_all = False; continue
         name, B, _ = good[0]; rep += ['', '사용: **%s**' % name]
         for n2, B2, _ in good[1:]:
             diff, only1, only2 = [], [], []

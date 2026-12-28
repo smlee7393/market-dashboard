@@ -97,7 +97,10 @@
     u.rate = opt.rate; u.pitch = 1; u.volume = opt.volume === undefined ? 1 : opt.volume;
     // 끝났다는 신호가 안 오는 휴대폰이 있어서, 넉넉히 기다린 뒤 다음으로 넘어감
     var guard = setTimeout(function () { end('timeout'); }, 5000 + text.length * (lang === 'ko' ? 380 : 150) / opt.rate);
-    function end(why) { if (over) return; over = true; clearTimeout(guard); u.onend = u.onerror = null; done(why); }
+    // 아이폰은 '누른 순간'이 아니면 아무 신호 없이 소리를 안 내기도 함 → 4초 안에 시작하지 않으면 알려 줌
+    var begun = setTimeout(function () { if (!SY.speaking) { stop(); end('error:silent'); } }, 4000);
+    function end(why) { if (over) return; over = true; clearTimeout(guard); clearTimeout(begun); u.onend = u.onerror = u.onstart = null; done(why); }
+    u.onstart = function () { clearTimeout(begun); };
     u.onend = function () { end('end'); };
     u.onerror = function (e) { end('error:' + ((e && e.error) || '')); };
     keep = u;

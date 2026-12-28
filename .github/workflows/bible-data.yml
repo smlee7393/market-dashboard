@@ -4,8 +4,6 @@ name: 성경 본문 받기
 # 본문은 바뀌지 않으므로 자동으로 되풀이하지 않습니다. 필요할 때 Actions 탭에서 Run workflow.
 on:
   workflow_dispatch:
-  push:
-    paths: ['tools/build_bible.py', '.github/workflows/bible-data.yml']
 
 permissions:
   contents: write

@@ -2,7 +2,7 @@
  * - 화면 파일: 인터넷 먼저, 안 되면 저장해 둔 것 (고치면 바로 새것으로 바뀜)
  * - 성경 본문(data/*.json): 한 번 받으면 저장해 두고 그것을 씀 (인터넷이 없어도 읽을 수 있음)
  * 화면 파일을 고칠 때는 VERSION, 본문을 고칠 때는 app.js의 DATA_VER를 올리면 됩니다. */
-var VERSION = 'v1-2026-12-28', SHELL = 'bible-shell-' + VERSION, DATA = 'bible-data';
+var VERSION = 'v1-2026-12-28b', SHELL = 'bible-shell-' + VERSION, DATA = 'bible-data';
 var FILES = ['./', 'index.html', 'style.css', 'books.js', 'ref.js', 'say.js', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
