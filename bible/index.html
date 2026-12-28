@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>읽어 주는 성경</title>
+<meta name="description" content="성경 66권을 천천히 읽어 주는 앱. 책 이름을 누르거나 '마태복음 1장 1절부터 4장 2절'이라고 말하면 찾아서 읽어 줍니다. 한국어·영어·스페인어.">
+<meta name="theme-color" content="#5c1420">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="듣는 성경">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta property="og:title" content="읽어 주는 성경">
+<meta property="og:description" content="누르거나 말하면 성경을 천천히 읽어 줍니다. 한국어 · English · Español">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ① 첫 화면: 찾기 + 66권 -->
+<main id="home">
+  <header class="cover">
+    <div class="wrap">
+      <h1><svg class="mark" viewBox="0 0 64 48" aria-hidden="true"><path d="M32 10C26 5 16 4 5 6v32c11-2 21-1 27 4 6-5 16-6 27-4V6c-11-2-21-1-27 4z" fill="#fff"/><path d="M32 10v32" stroke="#5c1420" stroke-width="2"/><path d="M11 15c5-.6 10 0 15 2M11 22c5-.6 10 0 15 2M11 29c5-.6 10 0 15 2M53 15c-5-.6-10 0-15 2M53 22c-5-.6-10 0-15 2M53 29c-5-.6-10 0-15 2" stroke="#5c1420" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span data-t="title">읽어 주는 성경</span></h1>
+      <div class="langs" id="langs" role="group" aria-label="언어 · Language · Idioma"></div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="notice" id="notice" hidden></div>
+
+    <form class="find" id="find" autocomplete="off">
+      <label for="q" data-t="findLabel">어디를 읽어 드릴까요?</label>
+      <input id="q" type="search" enterkeyhint="search" inputmode="text">
+      <div class="two">
+        <button type="button" class="big mic" id="mic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="2" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8.5 22h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-t="mic">말로 찾기</span></button>
+        <button type="submit" class="big go" data-t="go">찾기</button>
+      </div>
+      <p class="msg" id="msg" role="status" hidden></p>
+      <div class="egs" id="egs"></div>
+    </form>
+
+    <button class="resume" id="resume" hidden></button>
+
+    <div class="results" id="results" hidden></div>
+
+    <div id="shelf">
+      <div class="tests" role="tablist" id="tests"></div>
+      <div id="books"></div>
+    </div>
+
+    <footer>
+      <button class="line" id="install" hidden data-t="install">휴대폰에 앱으로 설치하기</button>
+      <button class="line" id="openSet1" data-t="settings">글자 크기 · 속도 · 목소리</button>
+      <p id="credits"></p>
+    </footer>
+  </div>
+</main>
+
+<!-- ② 읽는 화면 -->
+<main id="reader" hidden>
+  <header class="bar">
+    <button id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="back">목록</span></button>
+    <button id="where" aria-haspopup="dialog"></button>
+  </header>
+  <div class="range" id="range" hidden></div>
+  <article id="text" aria-live="off"></article>
+  <div id="more" aria-hidden="true"></div>
+  <div class="player">
+    <div class="keys">
+      <button id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14l-10-7zM5 5h2.6v14H5z" fill="currentColor"/></svg><span data-t="prev">앞 절</span></button>
+      <button id="play" class="main"></button>
+      <button id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14l10-7zM16.4 5H19v14h-2.6z" fill="currentColor"/></svg><span data-t="next">뒤 절</span></button>
+    </div>
+    <div class="opts">
+      <button id="spd"></button>
+      <button id="siz"></button>
+    </div>
+  </div>
+</main>
+
+<!-- ③ 말로 찾기 -->
+<div class="listen" id="listen" role="dialog" aria-modal="true" aria-labelledby="ltitle" hidden>
+  <div class="ring" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="8.5" y="2" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8.5 22h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+  <h2 id="ltitle"></h2>
+  <p class="heard" id="heard" aria-live="polite"></p>
+  <p class="eg" id="leg"></p>
+  <div class="two">
+    <button class="big" id="lagain" hidden data-t="again">다시 말하기</button>
+    <button class="big ghost" id="lstop" data-t="stop">그만두기</button>
+  </div>
+</div>
+
+<!-- ④ 장 고르기 -->
+<div class="sheet" id="chaps" role="dialog" aria-modal="true" hidden>
+  <div class="in">
+    <div class="shead"><h2 id="chtitle"></h2><button class="x" data-close aria-label="닫기">×</button></div>
+    <div class="chgrid" id="chgrid"></div>
+  </div>
+</div>
+
+<!-- ⑤ 설정 -->
+<div class="sheet" id="sets" role="dialog" aria-modal="true" hidden>
+  <div class="in">
+    <div class="shead"><h2 data-t="settings">글자 크기 · 속도 · 목소리</h2><button class="x" data-close aria-label="닫기">×</button></div>
+    <h3 data-t="speed">읽는 속도</h3><div class="pick" id="pspd"></div>
+    <h3 data-t="size">글자 크기</h3><div class="pick" id="psiz"></div>
+    <h3 data-t="num">절 번호도 읽기</h3><div class="pick" id="pnum"></div>
+    <h3 data-t="voice">목소리</h3><div id="pvoice"></div>
+    <p class="hint" data-t="voiceHint"></p>
+  </div>
+</div>
+
+<script src="books.js"></script>
+<script src="ref.js"></script>
+<script src="say.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
